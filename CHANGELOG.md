@@ -1,5 +1,16 @@
 # Změny
 
+## 2026.12.5
+- Nová karta **Story**: lineární příběhy z questů a dialogů. Dialogy jako scénář (text) i graf, volby s podmínkami,
+  proměnné, dabing a zvuky, šablony, kontrola chyb, Play from here (F7).
+- Nové uzly Story: NPC (model, animace, hlídkování / procházka / následování, navigace), Trigger Zone (zvuky,
+  náhodné zvuky, jumpscare, dialog, událost, signál) a Quest Target. Při rozhovoru se NPC zastaví a dívá se na hráče,
+  kamera se zamkne na NPC.
+- Vzhled dialogů: titulky („Jméno: "text"“), tmavý pruh se strojopisem, panel s portrétem, visual novel, bublina;
+  aktuální cíl na obrazovce. Ukládání a načítání postupu.
+- Brikk: export budovy (.tscn / .glb), střechy se kreslí na výšce zdí a kliknutím vyplní tvar místnosti (i L a jiné).
+- Opraveno: okno s uzly (Scene, Inspector…) zůstávalo schované po přepnutí z nástrojů.
+
 ## 2026.12.4
 - Multiplayer bez kódu: nové uzly Network Sync, Spawn Point, Spawner, Menu a Events (Add Child Node › APGE › Multiplayer) a přehlednější Project Settings › Multiplayer s rychlým startem a testem ve dvou oknech.
 - Editor terénu (Landscape) vždy přes celé okno; tlačítko Nodes / klávesa Tab přepne na strom uzlů a zpět.
