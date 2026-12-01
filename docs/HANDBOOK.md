@@ -1,7 +1,7 @@
 # APGE – příručka pro AI modely (předávací dokument)
 
 > Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
-> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 1. 12. 2026 (ADR-312).
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 1. 12. 2026 (ADR-314).
 > Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
 
 ---
@@ -48,7 +48,7 @@ vypnout), realistický i stylizovaný vzhled, **profesionální anglické UI** e
 | Zdroje Godotu | `engine/godot-4.7.2-stable.zip` na PC; v cloudu `/home/claude/eng/godot-4.7.2-stable` |
 | C++ modul APGE | PC: `tools/engine_build/apge_native/module/` → do stromu Godotu jako `modules/apge/` |
 | Patche Godotu | `tools/engine_build/apge_native/apply_apge_native.py` (`patch(rel, old, new)` přes `.apge_orig`) |
-| Vestavěné GDScript nástroje | `tools/engine_build/apge_native/{klay,pixel,brikk,story,tools_hub}/` → generátory `gen_*.py` → `module/apge_*_files.gen.h` |
+| Vestavěné GDScript nástroje | `tools/engine_build/apge_native/{klay,pixel,brikk,story,sky,tools_hub}/` → generátory `gen_*.py` → `module/apge_*_files.gen.h` |
 | Testy nástrojů | `tests/{klay,pixel,brikk,tools_hub}/*_test.gd` |
 | Hlavní dokumentace | `docs/APGE.md` (zrcadlo artefaktu Claude Docs), rozhodnutí `docs/DECISIONS.md` (ADR-1…307) |
 | Vydávání | `tools/engine_build/release/` (`apge_setup.nsi`, `make_release.sh`, `apge_icon.ico`), zde v repu také `tools/release/` |
@@ -76,9 +76,9 @@ Pravidla na PC:
 
 ```
 Hry a datové projekty (GDScript)            ◄── Python geo pipeline (DEM/OSM/ČÚZK → regiony)
-Vestavěné nástroje (GDScript v exe): Klay, Pixel Studio, Brikk, Story, Tools hub
+Vestavěné nástroje (GDScript v exe): Klay, Pixel Studio, Brikk, Story, Sky, Tools hub
 Nativní modul modules/apge (C++, ~35k řádků): terén, streaming, LOD/Nanite-like, voda, atmosféra, GI/RT,
-   tráva, lesy, látky, vlasy, audio, síť, hráč, editory (World/Landscape, Megascans, Tools, Klay/Pixel/Brikk/Story host)
+   tráva, lesy, látky, vlasy, audio, síť, hráč, editory (World/Landscape, Megascans, Tools, Klay/Pixel/Brikk/Story/Sky host)
 Godot 4.7.2 + patche (značka APGE, výchozí nastavení editoru)
 ```
 
@@ -89,7 +89,8 @@ Godot 4.7.2 + patche (značka APGE, výchozí nastavení editoru)
 - **Klay** (modely/sculpt), **Pixel Studio** (pixel art jako Aseprite), **Brikk** (budovy jako Sims: zdi, místnosti,
   okna, schody, nábytek jako instance scén, části zdí, dekály, střechy libovolného tvaru), **World** (mapa světa,
   terén jako Unreal Landscape, pokládání objektů), **Megascans** (import Bridge/Fab), **Story** (questy, dialogy
-  scénářem i grafem, NPC, trigger zóny, ukládání).
+  scénářem i grafem, NPC, trigger zóny, ukládání), **Sky** (návrh oblohy a zapečení do textury), uzel **Retro FX**
+  (PS1 / VHS / CRT vzhled).
 - Podrobně: `docs/project/APGE.md` sekce 3–6.
 
 ---
@@ -142,7 +143,7 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 20).
+Číslo N roste (poslední použité: 21).
 
 ---
 
@@ -203,6 +204,11 @@ Nedávné kroky (podrobnosti v DECISIONS):
 - **ADR-312** Story: runtime `APGEStory` + uzly APGENPC / APGETriggerZone / APGEQuestTarget (kategorie Story),
   styly dialogů (titulky, caption box…), cíl na obrazovce; karta Story (`apge_native/story/`, `gen_story.py`,
   `module/apge_story_files.gen.h`) – questy, scénář + graf dialogů, Play from here, Bake navigation. Vydání 2026.12.5.
+- **ADR-313** Retro FX (`APGERetroFX`): postprocess PS1/VHS/CRT + PS1 geometrie ve StandardMaterial3D (patch
+  `scene/resources/material.cpp` v `apply_apge_native.py`, globální parametry `apge_ps1_*`).
+- **ADR-314** Sky (`apge_native/sky/`, `gen_sky.py`, `APGESkyBaker`): obloha z APGE atmosféry → panorama PNG + Sky.
+  Vydání 2026.12.6. Pozn.: v cloudu jde testovat Vulkan přes lavapipe (`apt-get install mesa-vulkan-drivers`,
+  `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json`, `--rendering-driver vulkan`) – atmosféra/mraky v OpenGL nejsou.
 
 Otevřené / čeká na uživatele: GUI ověření většiny ADR-240+ na Windows/GPU; další funkce hráče; Megascans povrch
 jako vrstva terénu; přepis zbývajících GDScript systémů do C++ (viz `docs/project/APGE.md` sekce 7).

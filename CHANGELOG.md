@@ -1,5 +1,13 @@
 # Změny
 
+## 2026.12.6
+- Nový uzel **Retro FX** (Add Child Node › APGE › Rendering) pro PS1 / VHS / CRT vzhled: rozpixelování, méně barev
+  s ditheringem, CRT obrazovka (zakřivení, řádky, maska), chromatická aberace, film grain, VHS páska s REC overlayem,
+  vinětace, zkreslení, rozmazání, bloom a PS1 chvění vrcholů a pokřivené textury. Předvolby PS1, VHS, CRT TV,
+  Lo-fi Horror, Found Footage. Náhled i v editoru.
+- Nová karta **Sky**: návrh oblohy s objemovými mraky, sluncem, měsícem a hvězdami, mlhou, siluetami hor, lesa
+  a města a retro vzhledem – zapečení do jedné textury (levná obloha) a použití ve scéně jedním tlačítkem.
+
 ## 2026.12.5
 - Nová karta **Story**: lineární příběhy z questů a dialogů. Dialogy jako scénář (text) i graf, volby s podmínkami,
   proměnné, dabing a zvuky, šablony, kontrola chyb, Play from here (F7).
