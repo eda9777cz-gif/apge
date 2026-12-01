@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.7
+- Story: **hudba na pozadí** pro quest, krok (♪), dialog i Trigger zone a akce `[music …]` / `[music stop]`
+  ve scénáři. Skladby hrají dokola, plynule se prolínají, po dialogu se vrátí předchozí a ukládají se s hrou.
+
 ## 2026.12.6
 - Nový uzel **Retro FX** (Add Child Node › APGE › Rendering) pro PS1 / VHS / CRT vzhled: rozpixelování, méně barev
   s ditheringem, CRT obrazovka (zakřivení, řádky, maska), chromatická aberace, film grain, VHS páska s REC overlayem,
