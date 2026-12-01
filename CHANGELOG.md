@@ -1,5 +1,12 @@
 # Změny
 
+## 2026.12.9
+- Nová karta **Cutscenes**: cutscény ze záběrů kamery (storyboard) a časové osy – pohyby kamery z pohledu editoru,
+  hotové pohyby (přiblížení, objetí, jeřáb, ruční kamera…), dráha (Path3D), zoom a ostření; dialogy, postavy
+  (chůze, animace, otočení), zvuk a hudba, stmívání, titulky kapitol, třes, zpomalení, události. Náhled v editoru,
+  Play in game (F6), přeskočení podržením Esc a export do videa.
+- Story: krok „Watch cutscene“, akce `[cutscene id]`, Trigger zone spustí cutscénu.
+
 ## 2026.12.8
 - Brikk: **vlastní dveře, okna a schody z Klay** – výběr modelu u nástroje, „New in Klay“ ze šablony, model se
   roztáhne na otvor / schody, otočení, kolize zůstává.
