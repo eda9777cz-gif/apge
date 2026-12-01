@@ -1,7 +1,7 @@
 # APGE – příručka pro AI modely (předávací dokument)
 
 > Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
-> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 1. 12. 2026 (ADR-308).
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 1. 12. 2026 (ADR-310).
 > Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
 
 ---
@@ -141,7 +141,7 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 18).
+Číslo N roste (poslední použité: 19).
 
 ---
 
@@ -193,6 +193,10 @@ Nedávné kroky (podrobnosti v DECISIONS):
   libovolného tvaru (11 předvoleb, hrany po jedné, L/T/U půdorysy), místnosti z mnohoúhelníku/kruhu; Brikk pohled
   v plné kvalitě (bez mesh LOD). Vydání 2026.12.2.
 - **ADR-308** nabídka aktualizace hned ve výběru projektů (stáhne, nainstaluje, spustí novou verzi). Vydání 2026.12.3.
+- **ADR-309** Landscape vždy přes celé okno + tlačítko Nodes / Tab; oprava pádů Brikku (panely se přestavují až po signálu);
+  log editoru `user://logs/editor.log` (výpis pádů → `%APPDATA%\Godot\app_userdata\<projekt>\logs\`).
+- **ADR-310** multiplayer: uzly APGENetworkSync / SpawnPoint / Spawner / Menu / Events (kategorie Multiplayer, ikony),
+  Project Settings › Multiplayer s Quick start. Vydání 2026.12.4.
 
 Otevřené / čeká na uživatele: GUI ověření většiny ADR-240+ na Windows/GPU; další funkce hráče; Megascans povrch
 jako vrstva terénu; přepis zbývajících GDScript systémů do C++ (viz `docs/project/APGE.md` sekce 7).

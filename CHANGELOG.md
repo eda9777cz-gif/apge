@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.4
+- Multiplayer bez kódu: nové uzly Network Sync, Spawn Point, Spawner, Menu a Events (Add Child Node › APGE › Multiplayer) a přehlednější Project Settings › Multiplayer s rychlým startem a testem ve dvou oknech.
+- Editor terénu (Landscape) vždy přes celé okno; tlačítko Nodes / klávesa Tab přepne na strom uzlů a zpět.
+- Brikk: opraveny pády při výběru textur, cedulí a dalších voleb.
+- Editor zapisuje log (včetně případného pádu) do user://logs/editor.log.
+
 ## 2026.12.3
 - Nová verze se nabídne hned ve výběru projektů po spuštění enginu: Update Now ji stáhne, nainstaluje a spustí (Later / Skip This Version).
 
