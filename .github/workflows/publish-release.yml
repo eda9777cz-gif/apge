@@ -1,0 +1,26 @@
+# APGE: zveřejnění vydání. Claude nahraje soubory do větve upload/<verze> (release/VERSION, NOTES.md,
+# APGE-Setup-<verze>.exe, APGE-update.zip, SHA256SUMS.txt); workflow z nich udělá GitHub Release a větev smaže.
+name: Publish APGE release
+on:
+  push:
+    branches: ['upload/**']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          VER=$(tr -d '[:space:]' < release/VERSION)
+          gh release create "v$VER" "release/APGE-Setup-$VER.exe" release/APGE-update.zip release/SHA256SUMS.txt \
+            --title "APGE $VER" --notes-file release/NOTES.md --target main --latest
+      - name: Remove upload branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git push origin --delete "$GITHUB_REF_NAME" || true
