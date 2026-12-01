@@ -1,5 +1,12 @@
 # Změny
 
+## 2026.12.8
+- Brikk: **vlastní dveře, okna a schody z Klay** – výběr modelu u nástroje, „New in Klay“ ze šablony, model se
+  roztáhne na otvor / schody, otočení, kolize zůstává.
+- Klay: šablony **Door, Window, Stairs (Brikk)**.
+- Klay: **malování na model** – štětec už nepřetéká na jiné díly, tah bez mezer, guma nedělá díry, nastavení
+  detailu textury; nové štětce **Spray, Dither, Shade**, kulatý štětec do 16 px, rovná čára Shift+klik.
+
 ## 2026.12.7
 - Story: **hudba na pozadí** pro quest, krok (♪), dialog i Trigger zone a akce `[music …]` / `[music stop]`
   ve scénáři. Skladby hrají dokola, plynule se prolínají, po dialogu se vrátí předchozí a ukládají se s hrou.
