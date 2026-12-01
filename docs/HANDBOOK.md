@@ -1,7 +1,7 @@
 # APGE – příručka pro AI modely (předávací dokument)
 
 > Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
-> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 1. 12. 2026 (ADR-307).
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 1. 12. 2026 (ADR-308).
 > Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
 
 ---
@@ -141,7 +141,7 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 17).
+Číslo N roste (poslední použité: 18).
 
 ---
 
@@ -160,6 +160,8 @@ printf '<verze>' > apge_version.txt
 
 - Verze: `RRRR.MM.N` (např. `2026.12.2`), tag `vRRRR.MM.N`. Nové číslo = +1 v N (nový měsíc → N=1).
 - Engine zná svou verzi ze souboru `apge_version.txt` vedle exe (instalace i dev PC).
+- **Nabídka ve výběru projektů (ADR-308)**: nativní `APGEUpdater` po startu zjistí poslední vydání; okno
+  Update Now / Later / Skip This Version; Update Now stáhne, vymění exe a spustí novou verzi.
 - **Aktualizace v enginu**: karta Tools → „Check for updates“ (`tools_hub/core/th_updater.gd`): GitHub API
   `repos/eda9777cz-gif/apge/releases/latest` → asset `APGE-update.zip` (APGE.exe + apge_version.txt) → stáhne,
   běžící exe přejmenuje na `.old`, nové na místo, „Restart now“. Kontrola sama max. 1× denně. Bez reinstalace.
@@ -189,7 +191,8 @@ Nedávné kroky (podrobnosti v DECISIONS):
   mřížka, oblíbené), instalátor a aktualizace z GitHubu.
 - **ADR-307** Pixel Studio Outline (Shift+O), Brikk: části zdí (oblast, pás, štětec), dekály/nápisy/cedule, střechy
   libovolného tvaru (11 předvoleb, hrany po jedné, L/T/U půdorysy), místnosti z mnohoúhelníku/kruhu; Brikk pohled
-  v plné kvalitě (bez mesh LOD).
+  v plné kvalitě (bez mesh LOD). Vydání 2026.12.2.
+- **ADR-308** nabídka aktualizace hned ve výběru projektů (stáhne, nainstaluje, spustí novou verzi). Vydání 2026.12.3.
 
 Otevřené / čeká na uživatele: GUI ověření většiny ADR-240+ na Windows/GPU; další funkce hráče; Megascans povrch
 jako vrstva terénu; přepis zbývajících GDScript systémů do C++ (viz `docs/project/APGE.md` sekce 7).

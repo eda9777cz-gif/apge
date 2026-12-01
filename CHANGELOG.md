@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.3
+- Nová verze se nabídne hned ve výběru projektů po spuštění enginu: Update Now ji stáhne, nainstaluje a spustí (Later / Skip This Version).
+
 ## 2026.12.2
 - Pixel Studio: Outline (Shift+O) jako v Aseprite.
 - Brikk: různé textury na částech zdi (oblast, pás/sokl/římsa, štětec s prolnutím); grafity, nápisy a cedule;
