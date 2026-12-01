@@ -1,0 +1,195 @@
+# APGE – příručka pro AI modely (předávací dokument)
+
+> Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 1. 12. 2026 (ADR-307).
+> Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
+
+---
+
+## 1. Co je APGE a co uživatel chce
+
+**APGE (Arnie Production Game Engine)** je vlastní herní engine: přímo upravený zdrojový kód **Godotu 4.7.2-stable**
+(ne plugin, ne hra). Hry se v něm píší v GDScriptu jako v Godotu; engine přidává technologie pro obří otevřené světy,
+AAA vizuál a vestavěné nástroje na tvorbu obsahu.
+
+Pilíře (podle nich se posuzuje každá změna):
+
+1. **Godot 1:1 + rozšíření.** Projekt Godotu se musí otevřít a běžet stejně. APGE funkce = nové uzly, zdroje,
+   sekce Inspektoru, karty editoru.
+2. **Funkce jako RAGE (Rockstar)** – streaming obřího světa, LOD/HLOD, atmosféra, počasí, voda, populace, fyzika
+   látek/vlasů. Zdroj jen veřejné patenty a přednášky (`docs/project/RAGE_RESEARCH.md`), nikdy uniklý kód.
+3. **Fidelita přírody jako Chlorophyll Engine** – husté lesy a tráva k horizontu, voxelové LOD, hybridní GI.
+4. **Světy z reálných dat 1:1** (DEM, OSM, ČÚZK…) i ručně stavěné světy.
+5. **Level design co nejjednodušší** – nástroje uvnitř editoru (World/Landscape, Brikk, Klay, Pixel Studio,
+   Megascans) s ovládáním jako známé profesionální nástroje (Unreal, Blockbench, Aseprite, Sims).
+
+Průřezově: **maximální výkon** (60 FPS / 1080p na GTX 1070, < 3 000 draw calls), **modularita** (každá funkce jde
+vypnout), realistický i stylizovaný vzhled, **profesionální anglické UI** editoru se značkou APGE.
+
+### Uživatel
+
+- Píše **česky** a chce **stručné odpovědi**. Odpovídej česky, krátce, bez vaty.
+- Dává velké dávky požadavků najednou (často se snímky obrazovky). Když je něco opravdu nejasné, zeptej se
+  (nabídni volby), jinak pracuj samostatně. Často odchází a chce, aby práce běžela dál.
+- Ověřuje výsledky sám v enginu. **Co jsi neověřil v GUI na Windows, napiš „neověřeno v GUI“.** Nikdy nevydávej
+  placeholder za hotovou věc.
+- Vzory, které má rád: Unreal (Landscape, Nanite), Aseprite (Pixel Studio), Blockbench/Nomad (Klay), The Sims
+  (Brikk), Steam knihovna (Tools hub).
+
+---
+
+## 2. Kde co je
+
+| Co | Kde |
+| --- | --- |
+| **Celý vývojový repozitář** (zdroje modulu, nástroje, docs, testy, `APGE.exe`) | PC uživatele: `C:\Users\edabr\Documents\zombie-survival` (lokální git, **není na GitHubu**) |
+| Projekty her | `Dokumenty\APGE Projects\` (benesov_z, apge_world_demo, apge_benchmark, nova_hra) |
+| **Veřejný GitHub `eda9777cz-gif/apge`** | Jen **vydání** (instalátor + balík aktualizace), tato dokumentace a automatizace vydávání. **Žádný zdrojový kód enginu, žádné projekty, žádné assety uživatele.** |
+| Zdroje Godotu | `engine/godot-4.7.2-stable.zip` na PC; v cloudu `/home/claude/eng/godot-4.7.2-stable` |
+| C++ modul APGE | PC: `tools/engine_build/apge_native/module/` → do stromu Godotu jako `modules/apge/` |
+| Patche Godotu | `tools/engine_build/apge_native/apply_apge_native.py` (`patch(rel, old, new)` přes `.apge_orig`) |
+| Vestavěné GDScript nástroje | `tools/engine_build/apge_native/{klay,pixel,brikk,tools_hub}/` → generátory `gen_*.py` → `module/apge_*_files.gen.h` |
+| Testy nástrojů | `tests/{klay,pixel,brikk,tools_hub}/*_test.gd` |
+| Hlavní dokumentace | `docs/APGE.md` (zrcadlo artefaktu Claude Docs), rozhodnutí `docs/DECISIONS.md` (ADR-1…307) |
+| Vydávání | `tools/engine_build/release/` (`apge_setup.nsi`, `make_release.sh`, `apge_icon.ico`), zde v repu také `tools/release/` |
+
+---
+
+## 3. Pracovní prostředí AI (jak se k tomu dostat)
+
+Typická session (Claude): **cloudový Linux** (build, testy) + **most na PC uživatele** (nástroje
+`mcp__remote-devices__*`: `device_bash` = shell v připojené složce (Linuxový sandbox nad složkou PC, cesta
+`$HOME/mnt/zombie-survival`), `device_stage_files` = PC → cloud, `device_commit_files` = cloud → PC (max 25 MB/soubor,
+větší dělit `split -b 20m`)). Na PC běží také **vestavěný prohlížeč** (přihlášený GitHub uživatele) a Godot pro Linux
+v sandboxu: `$HOME/godot/Godot_v4.7.2-stable_linux.x86_64` + testovací projekt `$HOME/klaytest` se symlinky
+`addons/apge_klay|apge_pixel|apge_brikk|apge_tools` a `tests/*` (může být nutné vytvořit znovu).
+
+Pravidla na PC:
+- **Mazání**: bez povolení nejde → přesouvat do `temp/_to_delete/` (nebo požádat o povolení mazání).
+- `APGE.exe` nejde přepsat, když engine běží → požádej uživatele o zavření.
+- V kořeni smí být jediný spouštěcí `APGE.exe` (+ `apge_version.txt`). Žádné zálohy `*_novy.exe`.
+- Hesla, tokeny a kódy nikdy nepíšeš ty – přihlašuje se uživatel.
+
+---
+
+## 4. Architektura (zkráceně)
+
+```
+Hry a datové projekty (GDScript)            ◄── Python geo pipeline (DEM/OSM/ČÚZK → regiony)
+Vestavěné nástroje (GDScript v exe): Klay, Pixel Studio, Brikk, Tools hub
+Nativní modul modules/apge (C++, ~35k řádků): terén, streaming, LOD/Nanite-like, voda, atmosféra, GI/RT,
+   tráva, lesy, látky, vlasy, audio, síť, hráč, editory (World/Landscape, Megascans, Tools, Klay/Pixel/Brikk host)
+Godot 4.7.2 + patche (značka APGE, výchozí nastavení editoru)
+```
+
+- **Vestavěné nástroje**: UI v GDScriptu, generátor zabalí `.gd/.svg` do `apge_*_files.gen.h`; nativní EditorPlugin
+  je při otevření karty rozbalí do `res://.godot/apge/<nástroj>/<hash>/` (skryté, nic do projektu). Karty: **Tools**
+  (knihovna ve stylu Steamu, `th_registry.gd` = seznam nástrojů) + vždy jen **naposledy použitý nástroj** vpravo od ní.
+- **APGEStudioFocus**: při práci v nástroji schová doky, záložky scén a spodní panel.
+- **Klay** (modely/sculpt), **Pixel Studio** (pixel art jako Aseprite), **Brikk** (budovy jako Sims: zdi, místnosti,
+  okna, schody, nábytek jako instance scén, části zdí, dekály, střechy libovolného tvaru), **World** (mapa světa,
+  terén jako Unreal Landscape, pokládání objektů), **Megascans** (import Bridge/Fab).
+- Podrobně: `docs/project/APGE.md` sekce 3–6.
+
+---
+
+## 5. Pravidla kódu
+
+1. Výkonově citlivé a obecné věci → **C++ modul**. Nástroje a hry → GDScript.
+2. **GDScript staticky typovaný, 0 chyb a 0 varování** (projekt má varování jako chyby: netypovaná proměnná = chyba).
+   Lambdy zachytávají hodnotou → pro čítače pole `[0]`. `match` uvnitř lambdy nepoužívat. Typovaná pole plnit `assign()`.
+3. Nová funkce = nový uzel / zdroj / sekce Inspektoru / karta, s přepínačem a rozumnými výchozími hodnotami.
+4. Godot nerozbít – patche jen přes `apply_apge_native.py`.
+5. Rozšiřuj existující systémy, nestav paralelní (nejdřív hledej v modulu a nástrojích).
+6. Identifikátory anglicky, komentáře a docs česky, **UI enginu anglicky**.
+7. 1 jednotka = 1 m, +Y nahoru. Žádná vymyšlená geodata.
+8. Windows makra `near`/`far` nikdy jako jména proměnných; `class_db.h` include pro `D_METHOD`; enumy RenderingServeru `RSE::`.
+9. V C++ textech pro `TTR()` s ne-ASCII znaky používej `TTR(String::utf8("…"))`.
+
+---
+
+## 6. Build (cloud) – přesné kroky
+
+Strom: `/home/claude/eng/godot-4.7.2-stable` (nová session ho nemá → rozbalit zip z PC, aplikovat
+`apply_apge_native.py`, MinGW posix; první build ~1,5–2 h, pak minuty). `custom_modules` ukazuje na
+`/home/claude/apge_src/engine/modules` (kopie modulu); měněné soubory kopíruj do **obou**: `modules/apge/` a
+`/home/claude/apge_src/tools/engine_build/apge_native/module/`.
+
+```bash
+# Windows editor (nasazovaný APGE.exe)
+scons -j2 platform=windows use_mingw=yes target=editor production=no debug_symbols=no scu_build=yes winrt=no \
+  angle=no d3d12=no accesskit=no module_openxr_enabled=no module_text_server_adv_enabled=no \
+  module_text_server_fb_enabled=yes module_mono_enabled=no module_webrtc_enabled=no module_theora_enabled=no \
+  custom_modules=/home/claude/apge_src/engine/modules
+# Linux editor (testy, snímky): stejné volby, platform=linuxbsd (bez use_mingw/winrt/angle/d3d12)
+# spuštění: xvfb-run -a -s "-screen 0 1600x900x24" bin/godot.linuxbsd.editor.x86_64 -e --path P --rendering-driver opengl3
+```
+
+Postup změny: upravit zdroj na PC (nebo v cloudu a zapsat zpět na PC) → vygenerovat `gen_*.py` (u GDScript
+nástrojů) → testy → build → nasazení → docs → **vydání**.
+
+---
+
+## 7. Nasazení na PC (dev exe)
+
+```bash
+xz -T2 -6 -c bin/godot.windows.editor.x86_64.exe > /tmp/apgeN.xz
+split -b 20m /tmp/apgeN.xz /mnt/user-data/outputs/exeparts/apgeN.xz.part   # → device_commit_files do temp\exepartsN\
+# na PC (device_bash):
+cat temp/exepartsN/apgeN.xz.part* | xz -d > APGE_novy.exe && md5sum APGE_novy.exe && mv -f APGE_novy.exe APGE.exe
+mv temp/exepartsN temp/_to_delete/
+printf '<verze>' > apge_version.txt
+```
+
+Číslo N roste (poslední použité: 17).
+
+---
+
+## 8. Testy
+
+- GDScript nástroje: na PC v sandboxu `cd $HOME/klaytest && xvfb-run -a … Godot … --path . --rendering-driver opengl3
+  -s res://tests/<nástroj>/<test>.gd [-- --shot /tmp/x.png]`. Testy tisknou `… TEST: OK (0 chyb)`.
+  Sady: klay_ui/sculpt/gizmo, pixel_core/ui/select/outline, brikk_core/ui/v2/v3, tools_hub, updater.
+- C++: headless skripty v Linux buildu, snímky přes Xvfb (OpenGL/lavapipe). GPU v cloudu není → výkon ověřuje uživatel.
+
+---
+
+## 9. Verze, vydání a aktualizace (DŮLEŽITÉ)
+
+**Pravidlo uživatele (1. 12. 2026): po každém nasazení nového APGE.exe se automaticky zveřejní nová verze na GitHubu.**
+
+- Verze: `RRRR.MM.N` (např. `2026.12.2`), tag `vRRRR.MM.N`. Nové číslo = +1 v N (nový měsíc → N=1).
+- Engine zná svou verzi ze souboru `apge_version.txt` vedle exe (instalace i dev PC).
+- **Aktualizace v enginu**: karta Tools → „Check for updates“ (`tools_hub/core/th_updater.gd`): GitHub API
+  `repos/eda9777cz-gif/apge/releases/latest` → asset `APGE-update.zip` (APGE.exe + apge_version.txt) → stáhne,
+  běžící exe přejmenuje na `.old`, nové na místo, „Restart now“. Kontrola sama max. 1× denně. Bez reinstalace.
+- **Instalátor**: NSIS, instalace pro uživatele do `%LOCALAPPDATA%\Programs\APGE` (bez admina, aby šla výměna exe),
+  zástupci Plocha + Start, odinstalace v Aplikacích. Obsahuje jen engine. Nový projekt = jen `project.godot`,
+  `icon.svg`, `.editorconfig`.
+- **Postup vydání** → `docs/RELEASING.md`.
+
+---
+
+## 10. Dokumentace – jak ji udržovat
+
+- Hlavní dokument `docs/APGE.md` na PC (a artefakt Claude Docs, pokud jsou nástroje): sekce 7 (otevřené body,
+  první řádek „Poslední úprava …“) přepisovat; hotové → sekce 8 jedním řádkem; opravy → sekce 9.
+- Každá větší změna = nové **ADR** na konec `docs/DECISIONS.md` (číslo +1; poslední 307).
+- Při každém vydání aktualizuj zrcadlo v tomto repu (`docs/project/`) a tuto příručku (sekce 11).
+
+---
+
+## 11. Aktuální stav (1. 12. 2026)
+
+Nedávné kroky (podrobnosti v DECISIONS):
+- **ADR-303** Klay sculpt · **ADR-304** Nanite-like LOD + HLOD · **ADR-305** Brikk textury/okna/schody/nábytek,
+  Pixel Studio výběr barev a barevný sloupec jako Aseprite, knihovna Tools.
+- **ADR-306** lišta (poslední nástroj vpravo od Tools), Megascans samostatně, hra v samostatném okně, terén jako
+  Unreal Landscape (předvolby, HUD, skrytí panelů), pokládání objektů (krok otočení, přichycení na objekty, sklon,
+  mřížka, oblíbené), instalátor a aktualizace z GitHubu.
+- **ADR-307** Pixel Studio Outline (Shift+O), Brikk: části zdí (oblast, pás, štětec), dekály/nápisy/cedule, střechy
+  libovolného tvaru (11 předvoleb, hrany po jedné, L/T/U půdorysy), místnosti z mnohoúhelníku/kruhu; Brikk pohled
+  v plné kvalitě (bez mesh LOD).
+
+Otevřené / čeká na uživatele: GUI ověření většiny ADR-240+ na Windows/GPU; další funkce hráče; Megascans povrch
+jako vrstva terénu; přepis zbývajících GDScript systémů do C++ (viz `docs/project/APGE.md` sekce 7).
