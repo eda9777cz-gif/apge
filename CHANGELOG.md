@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.11
+- **Vlastní kód hráče a NPC:** bez skriptu fungují stejně jako dosud. Po připojení skriptu (Attach Script) je
+  předvybraná šablona **APGE Player – full code** / **APGE NPC – full code** s celou logikou v GDScriptu
+  (pohyb, kamera, skok, přelez, plavání, animace, interakce; u NPC cesta, hlídka, bloumání, sledování, rozhovor).
+- Nová vlastnost `native_logic` u APGECharacter a APGENPC.
+
 ## 2026.12.10
 - Klay: **generátor low-poly postav** (Rig › New character…) – člověk, zombie, zvíře na 4 nohách, pták; styl,
   proporce, vlasy, lokty a kolena, obličej, barvy. Postava má rovnou kostru.
