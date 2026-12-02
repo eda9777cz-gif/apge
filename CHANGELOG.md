@@ -1,5 +1,13 @@
 # Změny
 
+## 2026.12.10
+- Klay: **generátor low-poly postav** (Rig › New character…) – člověk, zombie, zvíře na 4 nohách, pták; styl,
+  proporce, vlasy, lokty a kolena, obličej, barvy. Postava má rovnou kostru.
+- Klay: **kostra** – kost = skupina, kloub = pivot; Auto-rig humanoid z volných dílů, kost z výběru, kosti vidět v pohledu.
+- Klay: **režim Animate** – animace s názvy pro NPC (idle, walk, run…), časová osa s klíči, otáčení kostí gizmem
+  nebo čísly s automatickým klíčem, přehrávání, zrcadlení pózy (levá ↔ pravá), onion skin.
+- Export z Klay s kostrou a animacemi (Skeleton3D + AnimationPlayer v .glb i ve scéně).
+
 ## 2026.12.9
 - Nová karta **Cutscenes**: cutscény ze záběrů kamery (storyboard) a časové osy – pohyby kamery z pohledu editoru,
   hotové pohyby (přiblížení, objetí, jeřáb, ruční kamera…), dráha (Path3D), zoom a ostření; dialogy, postavy
