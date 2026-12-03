@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.21
+- ADR-331 Knihovna Tools: mřížka nástrojů vyplní šířku okna (víc karet na řádek).
+
 ## 2026.12.20
 - ADR-330 Vozidla: APGEVehicle a APGEVehicleProfile (12 předloh), jízda jako v GTA, nastupování dveřmi, světla, zvuky,
   poškození, AI provoz po silnicích (APGETrafficSpawner), šablona „APGE Vehicle – full code“, Klay › Car, nástroj Vehicles.
