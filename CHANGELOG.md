@@ -1,5 +1,14 @@
 # Změny
 
+## 2026.12.24
+- ADR-333 Occlusion culling zapnutý výchozím stavem + automatické occludery (i bez LOD), face culling uzavřených sítí
+  s oboustranným materiálem; FileSystem ukazuje ZIP / 7z / rar.
+- ADR-334 Megascans: import OBJ (textury z .mtl), odhad albeda, ZIP povrchu s pomocnou plochou jako materiál,
+  vlastní jméno assetu, ZIP po importu do Koše (volba).
+
+## 2026.12.23
+- (interní nasazení ADR-333, vydáno s 2026.12.24)
+
 ## 2026.12.22
 - ADR-332 Megascans: nová karta přes celé okno – Source (knihovna Bridge / Fab s náhledy, předvolby kvality, import)
   a Project (3D náhled importovaných assetů, Place in scene, Apply to selected, Add to terrain foliage).
