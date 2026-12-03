@@ -1,7 +1,7 @@
 # APGE – příručka pro AI modely (předávací dokument)
 
 > Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
-> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 3. 12. 2026 (ADR-325).
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 3. 12. 2026 (ADR-327).
 > Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
 
 ---
@@ -76,9 +76,9 @@ Pravidla na PC:
 
 ```
 Hry a datové projekty (GDScript)            ◄── Python geo pipeline (DEM/OSM/ČÚZK → regiony)
-Vestavěné nástroje (GDScript v exe): Klay, Pixel Studio, Brikk, Story, Sky, Cutscenes, Tools hub
+Vestavěné nástroje (GDScript v exe): Klay, Pixel Studio, Brikk, Story, Sky, Cutscenes, Particles, Tools hub
 Nativní modul modules/apge (C++, ~35k řádků): terén, streaming, LOD/Nanite-like, voda, atmosféra, GI/RT,
-   tráva, lesy, látky, vlasy, audio, síť, hráč, editory (World/Landscape, Megascans, Tools, Klay/Pixel/Brikk/Story/Sky/Cutscenes host)
+   tráva, lesy, látky, vlasy, audio, síť, hráč, editory (World/Landscape, Megascans, Tools, Klay/Pixel/Brikk/Story/Sky/Cutscenes/Particles host)
 Godot 4.7.2 + patche (značka APGE, výchozí nastavení editoru)
 ```
 
@@ -143,7 +143,7 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 31).
+Číslo N roste (poslední použité: 34).
 
 ---
 
@@ -207,7 +207,7 @@ Nedávné kroky (podrobnosti v DECISIONS):
 - **ADR-313** Retro FX (`APGERetroFX`): postprocess PS1/VHS/CRT + PS1 geometrie ve StandardMaterial3D (patch
   `scene/resources/material.cpp` v `apply_apge_native.py`, globální parametry `apge_ps1_*`).
 - **ADR-314** Sky (`apge_native/sky/`, `gen_sky.py`, `APGESkyBaker`): obloha z APGE atmosféry → panorama PNG + Sky.
-  Vydání 2026.12.6. ADR-315 hudba na pozadí ve Story (vydání 2026.12.7). ADR-316 Brikk díly z Klay, ADR-317 malování v Klay (vydání 2026.12.8). ADR-318 Cutscenes (`apge_native/cutscene/`, `gen_cutscene.py`, runtime `APGECutscenes`; vydání 2026.12.9). ADR-319 Klay postavy, kostra a animace (`klay/core/klay_character.gd`, `klay_anim.gd`, `klay/ui/klay_anim_panel.gd`, test `tests/klay/klay_anim_test.gd`; vydání 2026.12.10). ADR-320 hráč a NPC: `native_logic` + šablony skriptů „full code“ (`apge_native/script_templates/`, kopíruje je `apply_apge_native.py`, `template_builders.py` přes `String::utf8`; test `tests/tools/scripted_logic_test.gd`; vydání 2026.12.11). ADR-321 knihovna budov Brikku (`res://buildings`), srovnání terénu pod objektem, oprava kolečka, Shift 8× (patch `view_3d_controller.cpp`), obálky Tools z `apge_native/gen_covers.py`; vydání 2026.12.12). ADR-322 obálky Tools z obrázků (`cover_art/source/`, `compose_covers.py`, JPG v `tools_hub/covers/`); vydání 2026.12.13. ADR-323 Cutscenes: let volné kamery náhledu (pravé tlačítko + WASD, Q/E, Shift 3×, kolečko = rychlost; `cutscene/ui/cs_screen.gd`); vydání 2026.12.14 (celý Windows build v nové session trval 46 min). ADR-324 Cutscenes: dráha kamery z klíčů, nahrání letu, kreslení trasy shora, UI jako Unreal Sequencer (`cutscene/ui/cs_view.gd`, `cs_topview.gd`, `cs_timeline.gd`, `cs_style.gd`; runtime režim `path`, `APGECutscenes.evaluate_path`; testy `tests/cutscene/cs_path_test.gd`, `cs_fly_test.gd`; snímky UI z Linux buildu s X11 přes `xvfb-run` + lavapipe); vydání 2026.12.15. ADR-325 Pixel Studio: Ctrl/Shift přidá oblast výběru, pravé tlačítko/Alt ubírá, nový sprite Custom podle výběru (`pixel/ui/px_tools.gd`, `px_home.gd`; test `tests/pixel/pixel_select_test.gd`); vydání 2026.12.16. Pozor: před nasazením zkontroluj `apge_version.txt` a změny v `apge_native/` od posledního sestavení – jiná session mohla mezitím vydat verzi (tak se stalo s ADR-323/324). Pozn.: v cloudu jde testovat Vulkan přes lavapipe (`apt-get install mesa-vulkan-drivers`,
+  Vydání 2026.12.6. ADR-315 hudba na pozadí ve Story (vydání 2026.12.7). ADR-316 Brikk díly z Klay, ADR-317 malování v Klay (vydání 2026.12.8). ADR-318 Cutscenes (`apge_native/cutscene/`, `gen_cutscene.py`, runtime `APGECutscenes`; vydání 2026.12.9). ADR-319 Klay postavy, kostra a animace (`klay/core/klay_character.gd`, `klay_anim.gd`, `klay/ui/klay_anim_panel.gd`, test `tests/klay/klay_anim_test.gd`; vydání 2026.12.10). ADR-320 hráč a NPC: `native_logic` + šablony skriptů „full code“ (`apge_native/script_templates/`, kopíruje je `apply_apge_native.py`, `template_builders.py` přes `String::utf8`; test `tests/tools/scripted_logic_test.gd`; vydání 2026.12.11). ADR-321 knihovna budov Brikku (`res://buildings`), srovnání terénu pod objektem, oprava kolečka, Shift 8× (patch `view_3d_controller.cpp`), obálky Tools z `apge_native/gen_covers.py`; vydání 2026.12.12). ADR-322 obálky Tools z obrázků (`cover_art/source/`, `compose_covers.py`, JPG v `tools_hub/covers/`); vydání 2026.12.13. ADR-323 Cutscenes: let volné kamery náhledu (pravé tlačítko + WASD, Q/E, Shift 3×, kolečko = rychlost; `cutscene/ui/cs_screen.gd`); vydání 2026.12.14 (celý Windows build v nové session trval 46 min). ADR-324 Cutscenes: dráha kamery z klíčů, nahrání letu, kreslení trasy shora, UI jako Unreal Sequencer (`cutscene/ui/cs_view.gd`, `cs_topview.gd`, `cs_timeline.gd`, `cs_style.gd`; runtime režim `path`, `APGECutscenes.evaluate_path`; testy `tests/cutscene/cs_path_test.gd`, `cs_fly_test.gd`; snímky UI z Linux buildu s X11 přes `xvfb-run` + lavapipe); vydání 2026.12.15. ADR-325 Pixel Studio: Ctrl/Shift přidá oblast výběru, pravé tlačítko/Alt ubírá, nový sprite Custom podle výběru (`pixel/ui/px_tools.gd`, `px_home.gd`; test `tests/pixel/pixel_select_test.gd`); vydání 2026.12.16. ADR-326 Klay: lineární posun gizmem (`klay/ui/klay_viewport.gd` `_axis_amount`); nasazeno jako 2026.12.17, vydáno až s 2026.12.18. ADR-327 Particles – karta na efekty částic (`apge_native/particles/` core: `pt_effect.gd` moduly, `pt_library.gd` 32 předloh, `pt_builder.gd` stavba GPUParticles3D/2D + uložení .tscn, `pt_sprites.gd`; ui: `pt_screen.gd`; `gen_particles.py` → `module/apge_particles_files.gen.h`; C++ `apge_particles_editor.{h,cpp}` a runtime `apge_particles.{h,cpp}` = `APGEParticles.spawn`; test `tests/particles/particles_test.gd`); vydání 2026.12.18. Další v pořadí podle návrhu https://claude.ai/artifact/D2ikqgjRFSwuhHiUB5gguV: UI Theme → Zvířata + Food Chain → Vozidla (zdroje obálek už v `cover_art/source/`). Pozor: před nasazením zkontroluj `apge_version.txt` a změny v `apge_native/` od posledního sestavení – jiná session mohla mezitím vydat verzi (tak se stalo s ADR-323/324). Pozn.: v cloudu jde testovat Vulkan přes lavapipe (`apt-get install mesa-vulkan-drivers`,
   `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json`, `--rendering-driver vulkan`) – atmosféra/mraky v OpenGL nejsou.
 
 Otevřené / čeká na uživatele: GUI ověření většiny ADR-240+ na Windows/GPU; další funkce hráče; Megascans povrch

@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.18
+- Particles (nový nástroj, VFX Studio): knihovna 32 hotových efektů, jednoduché moduly a rychlá nastavení, živý náhled
+  3D i 2D, PS1/pixel vzhled, vlastní sprite z Pixel Studia; uložení do `res://particles/<název>.tscn`,
+  ve hře `APGEParticles.spawn("název", pozice)`.
+- Klay: posun gizmem je lineární a přesný (ADR-326, nasazeno už jako 2026.12.17).
+
 ## 2026.12.16
 - Pixel Studio: levé tlačítko vybírá, Ctrl/Shift + tah přidá další oblast, pravé tlačítko/Alt + tah ubírá
   (obdélník, laso, kouzelná hůlka).
