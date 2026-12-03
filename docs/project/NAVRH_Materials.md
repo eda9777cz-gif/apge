@@ -28,3 +28,11 @@ Obálky v knihovně Tools: capsule 2:3 (na výšku) a hero (široká), zdroj `to
 
 Prompt (anglicky):
 > Key art for a game-engine tool called "Materials". A dark, moody studio scene: a row of glossy material spheres floating above a sculpted terrain patch, each sphere wearing a different realistic PBR surface – wet cobblestone, mossy rock, sand with ripples, brushed metal, cracked mud, fresh grass. Behind them, translucent floating texture swatches (albedo, normal map in purple-blue, roughness in greyscale, height map) are arranged like cards, connected by thin glowing lines to the spheres, suggesting texture channels being combined. The terrain patch below shows smooth painted blends between grass, rock and soil layers. Cinematic lighting with a warm key light and cool rim light, shallow depth of field, high detail, photorealistic, deep charcoal background with a subtle teal accent glow. No text, no logos, no UI. Composition with free space in the lower third for a title. Provide a vertical 2:3 version and a wide 16:9 version.
+
+## Rozhodnutí uživatele (4. 12. 2026 00:05)
+- **Terén:** kreslení vlastních vrstev štětcem (Landscape) **i** nahrazení výchozích vrstev APGETerrain.
+- **Kategorie:** jen **vlastní kategorie** (na začátku prázdné, uživatel si je tvoří); materiály z kategorií musí jít použít i v **Brikk** (zdi, podlahy, střechy…) a **Klay** (panel textur / malování).
+- **UV:** anti-repeat (stochastic tiling), makro variace na dálku, detail textura zblízka. **Triplanar ne.**
+- **Pomocníci textur:** bezešvá textura (make tileable), normála z výšky / albeda, drsnost a AO z albeda, jas / kontrast / barva.
+- **Narovnání ze screenshotu** (jako sken dokumentu na telefonu, např. fasáda budovy): automatický návrh 4 rohů (detekce čtyřúhelníku) + ruční doladění tažením rohů, perspektivní narovnání na obdélník, pak volitelně rovnou bezešvá textura.
+- **Megascans:** importované povrchy se ukážou v knihovně Materials (jdou upravit i dát na terén).

@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.25
+- ADR-335 Megascans: rostliny s víc materiály (kůra / listí) z OBJ, glTF i FBX – vlastní materiál a textury pro každou část.
+
 ## 2026.12.24
 - ADR-333 Occlusion culling zapnutý výchozím stavem + automatické occludery (i bez LOD), face culling uzavřených sítí
   s oboustranným materiálem; FileSystem ukazuje ZIP / 7z / rar.
