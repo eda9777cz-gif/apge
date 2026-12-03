@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.14
+- Cutscenes: volná kamera náhledu létá jako v editoru – drž pravé tlačítko myši, WASD pohyb, Q / E dolů / nahoru,
+  Shift 3× rychleji, kolečko při drženém pravém tlačítku mění rychlost. Pravé tlačítko zapne volnou kameru samo.
+
 ## 2026.12.13
 - APGE Tools: nové obálky nástrojů z ilustrací s logem, názvem a krátkým popisem.
 
