@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.26
+- ADR-336 Materials (fáze 1): knihovna s vlastními kategoriemi, import textur, narovnání textury z fotky, bezešvé
+  textury, normála / drsnost / AO z albeda, barevné úpravy, anti-repeat, makro variace, detail, vrstvy terénu,
+  Brikk „From Materials…“, Klay vidí PNG materiálů.
+
 ## 2026.12.25
 - ADR-335 Megascans: rostliny s víc materiály (kůra / listí) z OBJ, glTF i FBX – vlastní materiál a textury pro každou část.
 

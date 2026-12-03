@@ -36,3 +36,13 @@ Prompt (anglicky):
 - **Pomocníci textur:** bezešvá textura (make tileable), normála z výšky / albeda, drsnost a AO z albeda, jas / kontrast / barva.
 - **Narovnání ze screenshotu** (jako sken dokumentu na telefonu, např. fasáda budovy): automatický návrh 4 rohů (detekce čtyřúhelníku) + ruční doladění tažením rohů, perspektivní narovnání na obdélník, pak volitelně rovnou bezešvá textura.
 - **Megascans:** importované povrchy se ukážou v knihovně Materials (jdou upravit i dát na terén).
+
+## Plán implementace (Claude, 4. 12. 2026)
+Zjištěno: APGETerrain má 4 pevné vrstvy (tráva, hlína, skála, písek) – `set_layer_texture / _normal / _hra (výška, drsnost, AO) / _scale`; shader terénu už míchá dvě UV proti opakování.
+- **Fáze 1 (ADR-336):** C++ `APGETextureTools` (rychlé operace s obrázky): bezešvá textura, normála z výšky / albeda, drsnost a AO z albeda, jas / kontrast / sytost / odstín, automatické nalezení čtyřúhelníku + perspektivní narovnání, balení ORM a HRA. Karta **Materials** (GDScript): knihovna `res://materials/<kategorie>/` s vlastními kategoriemi + povrchy z Megascans, import textur (kanály podle názvu), editor materiálu (povrch, UV, anti-repeat, makro variace, detail zblízka – vlastní shader jen když je některá z těchto voleb zapnutá), náhled koule / plocha / krychle + dlaždice 3×3, „Apply to selected“, **Terrain layers**: nahrazení 4 výchozích vrstev + Paint (přepne do Landscape). Brikk a Klay: výběr materiálů z knihovny podle kategorií.
+- **Fáze 2:** víc než 4 vrstvy terénu (Texture2DArray + rozšíření splatmapy a štětce v Landscape) – zásah do shaderu a formátu terénu, samostatně.
+
+### Průběh fáze 1
+- **Hotovo (4. 12. 00:40):** C++ `module/apge_texture_tools.{h,cpp}` = `APGETextureTools` (statické: make_seamless, normal_from_height/albedo, height_from_albedo, roughness_from_albedo, ao_from_height, adjust, find_quad, rectified_size, warp_perspective, pack_rgb, seam_error), registrováno v `register_types.cpp`; test `tests/materials/texture_tools_test.gd` (syntetická fasáda: rohy ±2 px, narovnání, šev 4,47 → 1,02). Zatím nesestaveno pro Windows.
+- **Hotovo (00:55):** `apge_native/materials/core/mt_material.gd` (nastavení → zpracování textur → StandardMaterial3D/ORMMaterial3D nebo ShaderMaterial, uložení `res://materials/<kategorie>/<jméno>.tres` + `<jméno>_textures/` albedo/normal/orm/hra, meta `apge_material`, `apply_to_terrain`), `mt_shader.gd` (anti-repeat, makro, detail, world UV; soubor `res://materials/apge_material.gdshader`); C++ + `combine_alpha`, `flip_green`.
+- **Fáze 1 hotová (ADR-336, vydání 2026.12.26).** Zbývá fáze 2 (víc vrstev terénu).
