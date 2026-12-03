@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.15
+- Cutscenes: dráha kamery přímo v nástroji – klíče z volné kamery (K), nahrání letu (R), kreslení průletu
+  shora (Draw route); klíče jde tahat v náhledu, na mapě i v sekvenceru.
+- Cutscenes: nové UI ve stylu Unreal Sequenceru (Details se sekcemi, transport s časovým kódem, stopy s ikonami, Znovu).
+
 ## 2026.12.14
 - Cutscenes: volná kamera náhledu létá jako v editoru – drž pravé tlačítko myši, WASD pohyb, Q / E dolů / nahoru,
   Shift 3× rychleji, kolečko při drženém pravém tlačítku mění rychlost. Pravé tlačítko zapne volnou kameru samo.
