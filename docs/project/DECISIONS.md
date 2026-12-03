@@ -3427,3 +3427,8 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 **Brikk / Klay:** Brikk › Textures › **From Materials…** (nabídka po kategoriích, přidá do palety přes `BkMaterials.import_texture`); Klay najde PNG albeda v panelu textur (prohledává res://).
 **Fáze 2 (zbývá):** víc než 4 vrstvy terénu (Texture2DArray, splatmapa, štětec v Landscape), anti-repeat i ve shaderu terénu.
 **Ověření:** Linux build APGE: `tests/materials/texture_tools_test.gd` (fasáda: rohy ±2 px, narovnání, šev 4,47 → 1,02), `materials_core_test.gd` (uložení ~0,2 s, ORM, shaderová varianta, nastavení zpět, vrstva terénu), `materials_tool_test.gd` (karta, knihovna, narovnání, snímek); Brikk testy OK. Nasazeno 2026.12.26 (N=42). Neověřeno v GUI na Windows.
+
+## ADR-337: Megascans – textury ve vnořeném ZIPu, další formáty, výpis balíčku v logu (2026-12-04)
+
+**Problém (snímek uživatele):** EU43 kaštan z Fabu (OBJ) – síť načtena (985 k trojúhelníků), ale „Textures 0“ a import „failed“ – v balíčku se nenašel žádný obrázek.
+**Řešení (`apge_megascans.cpp`):** po rozbalení se rozbalí i vnořené ZIPy (např. `Textures.zip`, dvě úrovně, značka `.apge_done`; běží i pro balíčky rozbalené starší verzí z mezipaměti); obrázky i `.dds`, `.ktx`, `.hdr`; když se albedo nenajde, log vypíše přípony souborů v balíčku a prvních 12 souborů (kromě sítí). Skutečný ZIP uživatele neověřen (přístup ke složce zamítnut). Nasazeno 2026.12.27 (N=43).

@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.27
+- ADR-337 Megascans: textury ve vnořeném ZIPu (Fab), formáty .dds / .ktx / .hdr, výpis obsahu balíčku v logu.
+
 ## 2026.12.26
 - ADR-336 Materials (fáze 1): knihovna s vlastními kategoriemi, import textur, narovnání textury z fotky, bezešvé
   textury, normála / drsnost / AO z albeda, barevné úpravy, anti-repeat, makro variace, detail, vrstvy terénu,
