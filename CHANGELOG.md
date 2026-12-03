@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.16
+- Pixel Studio: levé tlačítko vybírá, Ctrl/Shift + tah přidá další oblast, pravé tlačítko/Alt + tah ubírá
+  (obdélník, laso, kouzelná hůlka).
+- Pixel Studio: nový sprite Custom nabídne velikost vybrané oblasti (jde přepsat).
+
 ## 2026.12.15
 - Cutscenes: dráha kamery přímo v nástroji – klíče z volné kamery (K), nahrání letu (R), kreslení průletu
   shora (Draw route); klíče jde tahat v náhledu, na mapě i v sekvenceru.
