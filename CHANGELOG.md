@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.22
+- ADR-332 Megascans: nová karta přes celé okno – Source (knihovna Bridge / Fab s náhledy, předvolby kvality, import)
+  a Project (3D náhled importovaných assetů, Place in scene, Apply to selected, Add to terrain foliage).
+
 ## 2026.12.21
 - ADR-331 Knihovna Tools: mřížka nástrojů vyplní šířku okna (víc karet na řádek).
 
