@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.20
+- ADR-330 Vozidla: APGEVehicle a APGEVehicleProfile (12 předloh), jízda jako v GTA, nastupování dveřmi, světla, zvuky,
+  poškození, AI provoz po silnicích (APGETrafficSpawner), šablona „APGE Vehicle – full code“, Klay › Car, nástroj Vehicles.
+- ADR-329 Zvířata (APGEAnimal, 14 předloh, spawn zóny) a nástroj Food Chain.
+- ADR-328 UI Theme: vzhled UI hry a 9 hotových obrazovek.
+
 ## 2026.12.18
 - Particles (nový nástroj, VFX Studio): knihovna 32 hotových efektů, jednoduché moduly a rychlá nastavení, živý náhled
   3D i 2D, PS1/pixel vzhled, vlastní sprite z Pixel Studia; uložení do `res://particles/<název>.tscn`,
