@@ -1,5 +1,13 @@
 # Změny
 
+## 2026.12.12
+- Brikk: nová budova se uloží do knihovny (`res://buildings`) a objeví se v Landscape › Objects; úpravy se ukládají
+  samy a projeví se u všech položených kusů.
+- Pokládání objektů: volba **Flatten terrain under object** (+ měkký okraj) srovná terén pod objektem.
+- Oprava: Shift / Alt + kolečko už neoddaluje kameru editoru.
+- Kamera editoru: Shift při létání je 8× rychlejší.
+- APGE Tools: nové obálky všech nástrojů.
+
 ## 2026.12.11
 - **Vlastní kód hráče a NPC:** bez skriptu fungují stejně jako dosud. Po připojení skriptu (Attach Script) je
   předvybraná šablona **APGE Player – full code** / **APGE NPC – full code** s celou logikou v GDScriptu
