@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.13
+- APGE Tools: nové obálky nástrojů z ilustrací s logem, názvem a krátkým popisem.
+
 ## 2026.12.12
 - Brikk: nová budova se uloží do knihovny (`res://buildings`) a objeví se v Landscape › Objects; úpravy se ukládají
   samy a projeví se u všech položených kusů.

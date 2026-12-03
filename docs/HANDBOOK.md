@@ -1,7 +1,7 @@
 # APGE – příručka pro AI modely (předávací dokument)
 
 > Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
-> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 3. 12. 2026 (ADR-321).
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 3. 12. 2026 (ADR-322).
 > Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
 
 ---
@@ -143,7 +143,7 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 27).
+Číslo N roste (poslední použité: 28).
 
 ---
 
@@ -207,7 +207,7 @@ Nedávné kroky (podrobnosti v DECISIONS):
 - **ADR-313** Retro FX (`APGERetroFX`): postprocess PS1/VHS/CRT + PS1 geometrie ve StandardMaterial3D (patch
   `scene/resources/material.cpp` v `apply_apge_native.py`, globální parametry `apge_ps1_*`).
 - **ADR-314** Sky (`apge_native/sky/`, `gen_sky.py`, `APGESkyBaker`): obloha z APGE atmosféry → panorama PNG + Sky.
-  Vydání 2026.12.6. ADR-315 hudba na pozadí ve Story (vydání 2026.12.7). ADR-316 Brikk díly z Klay, ADR-317 malování v Klay (vydání 2026.12.8). ADR-318 Cutscenes (`apge_native/cutscene/`, `gen_cutscene.py`, runtime `APGECutscenes`; vydání 2026.12.9). ADR-319 Klay postavy, kostra a animace (`klay/core/klay_character.gd`, `klay_anim.gd`, `klay/ui/klay_anim_panel.gd`, test `tests/klay/klay_anim_test.gd`; vydání 2026.12.10). ADR-320 hráč a NPC: `native_logic` + šablony skriptů „full code“ (`apge_native/script_templates/`, kopíruje je `apply_apge_native.py`, `template_builders.py` přes `String::utf8`; test `tests/tools/scripted_logic_test.gd`; vydání 2026.12.11). ADR-321 knihovna budov Brikku (`res://buildings`), srovnání terénu pod objektem, oprava kolečka, Shift 8× (patch `view_3d_controller.cpp`), obálky Tools z `apge_native/gen_covers.py`; vydání 2026.12.12). Pozn.: v cloudu jde testovat Vulkan přes lavapipe (`apt-get install mesa-vulkan-drivers`,
+  Vydání 2026.12.6. ADR-315 hudba na pozadí ve Story (vydání 2026.12.7). ADR-316 Brikk díly z Klay, ADR-317 malování v Klay (vydání 2026.12.8). ADR-318 Cutscenes (`apge_native/cutscene/`, `gen_cutscene.py`, runtime `APGECutscenes`; vydání 2026.12.9). ADR-319 Klay postavy, kostra a animace (`klay/core/klay_character.gd`, `klay_anim.gd`, `klay/ui/klay_anim_panel.gd`, test `tests/klay/klay_anim_test.gd`; vydání 2026.12.10). ADR-320 hráč a NPC: `native_logic` + šablony skriptů „full code“ (`apge_native/script_templates/`, kopíruje je `apply_apge_native.py`, `template_builders.py` přes `String::utf8`; test `tests/tools/scripted_logic_test.gd`; vydání 2026.12.11). ADR-321 knihovna budov Brikku (`res://buildings`), srovnání terénu pod objektem, oprava kolečka, Shift 8× (patch `view_3d_controller.cpp`), obálky Tools z `apge_native/gen_covers.py`; vydání 2026.12.12). ADR-322 obálky Tools z obrázků (`cover_art/source/`, `compose_covers.py`, JPG v `tools_hub/covers/`); vydání 2026.12.13. Pozn.: v cloudu jde testovat Vulkan přes lavapipe (`apt-get install mesa-vulkan-drivers`,
   `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json`, `--rendering-driver vulkan`) – atmosféra/mraky v OpenGL nejsou.
 
 Otevřené / čeká na uživatele: GUI ověření většiny ADR-240+ na Windows/GPU; další funkce hráče; Megascans povrch

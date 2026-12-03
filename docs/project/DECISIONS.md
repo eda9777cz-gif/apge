@@ -3311,3 +3311,9 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 **Kamera editoru:** Shift při létání (pravé tlačítko + WASD) = 8× rychleji místo 3× (patch `scene/debugger/view_3d_controller.cpp`).
 **APGE Tools – obálky:** nové obálky všech nástrojů (capsule 600×900, hero 920×430) v jednotném stylu: tmavé pozadí s barvou nástroje, ilustrace toho, co nástroj dělá (postava s kostrou a gizmem, pixel sprite s paletou, izometrický půdorys domu, quest a dialog, obloha k zapečení, záběr a časová osa, mapa s řekou a cestami, assety s importem), logo nástroje (maskoti Klay / Brikk / Pixel ponechány), název a podtitul jako křivky (Inter) a dvouřádkový popis. Generátor `apge_native/gen_covers.py` (fontTools + Inter); staré obálky v `temp/_to_delete/old_covers_321`.
 **Ověření:** Linux build; Brikk testy (6 sad) OK; obálky vykreslené přes ThorVG enginu. Neověřeno v GUI na Windows: knihovna budov (otevření / automatické ukládání), srovnání terénu, kolečko, rychlost kamery.
+
+## ADR-322: Obálky APGE Tools z obrázků (Gemini) (2026-12-03)
+
+**Požadavek:** použít obrázky vygenerované uživatelem v Gemini (`Downloads\APGE Tools`, 8× 848×1264, bez textu) jako obálky nástrojů.
+**Řešení:** obálky jsou předem složené JPG v `tools_hub/covers/<id>_capsule.jpg` (848×1272) a `<id>_hero.jpg` (1380×645): obrázek jako pozadí + překryv s logem, názvem, podtitulem a popisem (`gen_covers.py <out> <icons> --overlays`). Hero = horní část obrázku vpravo, levý a spodní okraj lineárně prolnutý do barvy pozadí. Skládá `apge_native/compose_covers.py` (ImageMagick + rsvg-convert); zdrojové obrázky v `apge_native/cover_art/source/<id>.jpg`. `th_screen._cover` bere nejdřív `.jpg`, jinak `.svg` (zůstává „More tools“); `gen_tools.py` balí i `.jpg`. Vektorové obálky z ADR-321 v `temp/_to_delete/svg_covers_322`.
+**Ověření:** Windows build; obálky zkontrolované jako obrázky; JPG se v enginu načte (848×1272). Neověřeno v GUI na Windows (karta Tools).
