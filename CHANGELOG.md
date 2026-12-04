@@ -1,5 +1,13 @@
 # Změny
 
+## 2026.12.51
+- ADR-364 UI Theme kompletní: herní komponenty (progress bary – pruh / dílky / kruh / prstenec, inventář – mřížka /
+  seznam / kufr, HUD, dialogy s volbami, titulky, oznámení, nápovědy s ikonami tlačítek Xbox / PS / klávesnice,
+  zaměřovač, kompas, ukazatel zásahu, minimapa) s pojmenovanými styly; editor se záložkami Theme / Components /
+  Input & access / Library, testovací hodnoty v náhledu, tažení prvků HUD myší; ovládání gamepadem, přístupnost
+  (velikost UI a písma, filtr pro barvoslepé, vysoký kontrast), knihovna motivů; Install components = komponenty
+  v Add Node.
+
 ## 2026.12.50
 - ADR-363 Klay: posun rozdělené plochy už neotevře díru u sousedních ploch (vrcholy na hranách se vloží i do sousedů,
   i u starších modelů); Split – Rows (vodorovně) a Columns (svisle) na 2–16 dílů; nástroje sítě v přehledné kartě

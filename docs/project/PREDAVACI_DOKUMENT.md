@@ -1,4 +1,4 @@
-# Předávací dokument – APGE (stav 4. 12. 2026, 23:50)
+# Předávací dokument – APGE (stav 5. 12. 2026, po ADR-364)
 
 Pro další model / sezení. Kompletní kontext je v `docs/HANDBOOK.md` (co je APGE, kde je kód, build, nasazení,
 pravidla), `docs/RELEASING.md` (vydání), `docs/APGE.md` (živý stav) a `docs/DECISIONS.md` (všechna ADR).
@@ -34,7 +34,7 @@ Tento dokument shrnuje poslední sezení (ADR-347 až ADR-364) a rozdělanou pr�
 7. Docs na PC za každou funkci: ADR do `docs/DECISIONS.md`, řádek do `docs/APGE.md` (za „Poslední úprava …“),
    `docs/HANDBOOK.md` (Stav k …, poslední použité ADR, řádek vydání).
 
-## 3. Co se udělalo v tomto sezení (ADR-347 – ADR-363, vydání 2026.12.36 – 2026.12.50)
+## 3. Co se udělalo v tomto sezení (ADR-347 – ADR-364, vydání 2026.12.36 – 2026.12.51)
 
 | ADR | Vydání | Obsah |
 |---|---|---|
@@ -55,52 +55,30 @@ Tento dokument shrnuje poslední sezení (ADR-347 až ADR-364) a rozdělanou pr�
 | 361 | .48 | Náhled prostředí jde vypnout i se WorldEnvironment (patch Node3DEditor), vlastní siluety v Sky, World přes celé okno, Cutscenes „End with“, Pixel Studio podbarvený výběr |
 | 362 | .49 | Klay – mazání / přejmenování / duplikace modelů na úvodní obrazovce, přetažení textury na plochu (pick podle myši) |
 | 363 | .50 | Klay – T-spoje (díry po posunu rozdělené plochy), Split Rows / Columns, karta nástrojů sítě |
+| 364 | .51 | UI Theme kompletní – komponenty (bary, inventář, HUD, dialogy, titulky…), pojmenované styly, gamepad, přístupnost, knihovna motivů, Install components |
 
-Aktuální `APGE.exe` na PC = **2026.12.50** (build N=66). Další volné ADR: **364**.
+Aktuální `APGE.exe` na PC = **2026.12.51** (build N=67). Další volné ADR: **365**, další build N=68, verze 2026.12.52.
 
-## 4. Rozdělaná práce: ADR-364 – UI Theme „kompletní nástroj“
+## 4. UI Theme (ADR-364) – hotovo, co vědět
 
-**Požadavek uživatele (vše zaškrtnuto):** návrh progress barů, inventáře, HUD, dialogů a titulků; pojmenované styly
-(HealthBar, StaminaBar, BossBar…); textury a 9-slice; animace a stavy; živý náhled ve hře (testovací hodnoty);
-ovládání gamepadem (focus, navigace, ikony tlačítek Xbox/PS/klávesnice); škálování a přístupnost; knihovna motivů;
-komponenty do scény (Add Node).
-
-**Hotovo (jen v cloudu + záloha `temp/wip/ui_theme_wip.tgz` na PC, NENÍ v živém zdroji ani v enginu):**
-- `ui_theme/runtime/components/ui_comp.gd` – druhy komponent (`KINDS`: bar, inventory, crosshair, dialogue, subtitles,
-  toast, prompt, compass, damage, minimap) s vlastnostmi pro automatický editor, výchozí pojmenované styly (`DEFAULTS`),
-  `resolve(name, kind)`, barvy rolí (`@accent`, `@warning`, `@good`, `@track`…), ikony tlačítek (`glyph_for`, `draw_glyph`,
-  `track` – poslední ovladač), 9-slice (`nine`), `anim()`, `set_preview_style()` pro náhled v nástroji.
-- Komponenty (vše `@tool`, kreslí samy, skupina `apge_ui_comp`, `_restyle()`): `ui_bar.gd` (pruh / dílky / kruh / prstenec,
-  gradient, textury, ikona, číslo, ghost, pulz), `ui_inventory.gd` (grid / list / case, rarity, počty, karta, váha, gamepad),
-  `ui_crosshair.gd`, `ui_dialogue.gd` (jmenovka, portrét, psaní, volby), `ui_subtitles.gd`, `ui_toasts.gd`, `ui_prompt.gd`,
-  `ui_compass.gd`, `ui_damage.gd`, `ui_minimap.gd`. Všechny se parsují; snímek galerie vypadal dobře (titulky opraveny po snímku).
-- `core/ut_style.gd` – nové klíče stylu (`components`, `anim`, `focus`, `access`, `glyphs`, `hud`, `good`, `name`),
-  `normalize` slučuje vnořené, `accessible(style, text_scale, high_contrast)`, focus styl pro gamepad v `build_theme`.
-- `core/ut_templates.gd` – `COMPONENTS` (soubor → class_name), `HUD_ELEMENTS` (kotvy, posuny), `_comp()`, `place()`,
-  `hud_offset()`, HUD z komponent, inventář z `UIInventory`, nová předloha `dialogue`, záložka Accessibility v Settings,
-  `install_components()` (kopie do `res://ui/components` s doplněným `class_name` + `res://ui/scripts/ut_style.gd`).
-- `runtime/ui_kit.gd` – `active_style`, animace tlačítek (hover / stisk), `focus_first` (gamepad), `animate_open`,
-  `themes()`, `set_theme()`, `apply_access()` (velikost UI, písma, vysoký kontrast, ikony), `set_colorblind()` (shader).
-- `runtime/hud.gd`, `inventory.gd`, nový `dialogue.gd`, `settings_menu.gd` (záložka Accessibility).
-
-**Zbývá:**
-1. Editor `ui/ut_screen.gd`: levý panel jako záložky **Theme / Components / Input & access / Library**;
-   Components = seznam pojmenovaných stylů (přidat podle druhu, duplikovat, přejmenovat, smazat) + automatický editor
-   vlastností z `UiComp.KINDS` (color s „Auto“, float, int, bool, enum, path, string, vec2); animace + focus v Theme;
-   Library = motivy v `res://ui/themes` (nový, duplikovat, přejmenovat, smazat, nastavit aktivní, export / import JSON).
-   V náhledu: předloha „Components“ (galerie), lišta testovacích hodnot (život, zásah, plný inventář, ovladač pro ikony,
-   filtr pro barvoslepé), HUD – tažení prvků myší ukládá `style["hud"][název] = {"offset": Vector2, "visible": bool}`,
-   pozadí „3D view (live)“ = `EditorInterface.get_editor_viewport_3d(0).get_texture()`, tlačítko „Install components“.
-   Náhled musí volat `UiComp.set_preview_style(style)` a komponentám `set_animate_in_editor(true)` (UIBar).
-2. Test: parse všech skriptů, snímky (galerie, HUD, inventář, dialog), `tests/ui_theme/ui_theme_test.gd` (na PC) spustit a upravit
-   (HUD už nemá ProgressBar / CompassText), install_components + uložená předloha HUD v testovacím projektu (`--headless`).
-3. Sync na PC (porovnat s `ut_orig` = stav PC před změnami), `gen_ui_theme.py`, build, nasazení, vydání **2026.12.51**,
-   ADR-364 do docs.
-
-Pracovní kopie v cloudu (pokud sezení přetrvá): `/home/claude/ut/ui_theme`, originál `/home/claude/ut_orig`,
-testovací projekt `/home/claude/uttest`. Pokud cloud zmizí: rozbal `temp/wip/ui_theme_wip.tgz` z PC.
+Detaily v ADR-364. Komponenty jsou v `ui_theme/runtime/components/` (`ui_comp.gd` = druhy `KINDS`, výchozí styly
+`DEFAULTS`, `resolve`, role barev, ikony tlačítek `glyph_for` / `draw_glyph`, `set_preview_style` pro náhled).
+Editor `ui/ut_screen.gd`: záložky Theme / Components / Input & access / Library, předloha Components, lišta Test
+(`_apply_test_values`, `_apply_colorblind`), tažení HUD (`_setup_hud_drag` → `style.hud`), Install components.
+Testy: `tests/ui_theme/ui_theme_test.gd` a `ui_theme_v2_test.gd` (projekt s `ui_theme` jako `res://addons/apge_ui_theme`,
+spouštět přes `xvfb-run … --rendering-driver opengl3`). Neověřeno v GUI na Windows – čekat na hlášení uživatele.
+Možná vylepšení: náhled vlastních textur 9-slice s ořezem myší, víc předloh inventáře, nápovědy pro Steam Deck.
 
 ## 5. Další plán (z HANDBOOK)
 
 Materials fáze 2 (víc vrstev terénu), voda Fluid Flux, DDGI čeká na test uživatele (RTX).
-Otevřené / neověřené v GUI: prakticky všechny funkce ADR-347–363 (uživatel testuje průběžně a hlásí chyby).
+Otevřené / neověřené v GUI: prakticky všechny funkce ADR-347–364 (uživatel testuje průběžně a hlásí chyby).
+
+## 6. Nedokončené práce na enginu (pokračovat)
+
+Uživatel chce, aby další model pokračoval v nedokončených pracích. Podle `docs/APGE.md` (sekce 7 a otevřené body) a HANDBOOK:
+- **Materials fáze 2** – víc vrstev terénu (teď 4), viz `docs/NAVRH_Materials.md`.
+- **Voda Fluid Flux** – simulace proudění / vlny (zatím nezačato).
+- **DDGI (ADR-345)** – čeká na test uživatele na RTX; po hlášení ladit.
+- Chyby, které uživatel nahlásí z GUI testů posledních vydání (ADR-347–364).
+Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti.
