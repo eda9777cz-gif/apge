@@ -3593,3 +3593,10 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 **Příčina:** mazání šlo přes Koš Windows (`OS.move_to_trash` = SHFileOperation); u složek v Dokumentech to shell hlásí jako chybějící oprávnění (Controlled Folder Access / otevřené soubory).
 **Oprava:** `mt_library.remove_file` / `remove_tree` mažou přímo (DirAccess), včetně `.import` a vygenerovaných souborů v `.godot/imported`. Co je právě zamčené, zapíše se do `materials/_pending_delete.txt` a smaže se při dalším otevření Materials (`finish_pending`). Potvrzovací okno v APGE zůstává (text: soubory se smažou, ne do Koše). Totéž pro úklid fotek z `_photos`.
 **Ověření:** `library_test` (smazání materiálu i složky textur, strom s .import a podsložkou, odložené mazání) PASS. Na Windows neověřeno v GUI.
+
+
+## ADR-357: Pixel Studio – pravé tlačítko na spritu; Tools – police Experimental (2026-12-04)
+
+**Pixel Studio:** pravé tlačítko na kartě spritu na úvodní obrazovce → menu Open, Duplicate (`<jméno>_copy.aseprite`), Rename…, Show in FileSystem, Open folder in Explorer, Delete… (potvrzení v APGE; maže se rovnou, ne přes Koš Windows – viz ADR-356). Exporty PNG / textury Klay zůstávají. Otevřený sprite: po přejmenování se mu cesta přepíše, po smazání zůstane v okně jako neuložený. Kód `px_home.gd` (`duplicate_sprite`, `rename_sprite`, `delete_sprite`, signály `sprite_renamed` / `sprite_deleted`), `px_screen.gd`.
+**Tools:** záznam v `th_registry.gd` může mít `"experimental": true`; takové nástroje nejsou v All Tools, ale v samostatné polici **Experimental (N)** pod ní (popisek „Work in progress…“, vlastní sbalení). Teď: UI Theme, Food Chain, Vehicles. Nedávné (Recent) je ukazují dál.
+**Ověření:** test duplikát / přejmenování / obsazené jméno / smazání / 3 experimentální PASS; snímek knihovny s policí Experimental a menu spritu v cloudu. Na Windows neověřeno v GUI.

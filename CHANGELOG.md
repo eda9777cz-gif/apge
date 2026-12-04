@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.45
+- ADR-357 Pixel Studio: pravé tlačítko na spritu (otevřít, duplikovat, přejmenovat, ukázat v souborech, smazat).
+  Tools: nová police Experimental pod All Tools – UI Theme, Food Chain, Vehicles.
+
 ## 2026.12.44
 - ADR-356 Materials: smazání materiálu jde rovnou, bez okna Windows „Folder Access Denied“ (maže se přímo, ne
   přes Koš; zamčené soubory se dosmažou při dalším otevření Materials).
