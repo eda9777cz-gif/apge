@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.43
+- ADR-355 Klay: opakovaný export upraveného modelu už nehlásí „Unable to write … _albedo.png, file in use“ – textura
+  zůstane uvnitř GLB (import „Embed as Uncompressed“), vedle modelu se netvoří PNG.
+
 ## 2026.12.42
 - ADR-354 Klay: výřez zóny na ploše (Cut zone – obdélník, Cut shape – obkreslený tvar) a Deepen / Raise (okna,
   dveře, římsy s bočními stěnami, kresba zůstane); Tile m s výškou, posunem, libovolným úhlem a náhodným posunem
