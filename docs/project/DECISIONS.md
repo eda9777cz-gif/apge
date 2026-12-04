@@ -3546,3 +3546,13 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 - **Značení:** přechod (pruhy po 1 m napříč, 4 m), stopčára (jen pruhy ve směru jízdy), šipky v každém pruhu (pravostranný provoz – levé pruhy otočené), vlastní textura. Lišta v 3D pohledu u vybrané silnice: druh + „Place Marking“ – klik na silnici vloží značení na nejbližší místo osy (Undo), „Clear Markings“.
 - **Terrain editor › Road:** nové předvolby s povrchem + volby **Lanes**, **Line between directions** (styl / vlastní textura) a **Sidewalks with curbs**; šířka se dopočítá z profilu.
 **Ověření:** `tests/world/road_test.gd` (předvolby, šířka koridoru = vozovka + chodníky, 7 povrchů, oblouk, paprsek: vozovka y = 0,04 m, chodník o obrubník výš, vlastní textura čáry mezi pruhy, změna profilu mění šířku) PASS; snímek (lavapipe): vozovka, přerušovaná čára, přechod přeruší čáru, šipky v protisměru, obrubníky a dlažba. Lišta značení, panel Terrain editoru a chování na skutečném terénu neověřeny v GUI.
+
+
+## ADR-352: Nové UI karty World – přehlednější, ve stylu enginu (2026-12-04)
+
+**Zadání (uživatel 4. 12.):** „UI Worlds ať vypadá mnohem lépe, profesionálněji a přehledněji a sedí do stylu enginu“.
+**Řešení:** karta World dostala vlastní `Theme` (`we_theme()` v `apge_world_editor.cpp`) se stejným jazykem jako Klay / Brikk: akcent #4ab5c4, tmavé karty #232a2d se zaoblením 10 px a jemným okrajem, pole #161b1d s akcentovým okrajem při psaní, tlačítka s jemným rámečkem (najetí = akcent), hlavní akce plným akcentem (`APGEPrimaryButton`: Stream in terrain, Build world, Generate world), přepínače jako záložky Klay (`APGEToggle`: 3D, Paint biome, Erase paint), seznamy se zvýrazněním akcentem, průběh akcentem; zaškrtávátka bez rámečku.
+- **Levý panel:** ikona + „World“ + podtitul, karta stavu terénu (jméno, „streamed“), navigace s ikonami (větší písmo, vybraná položka plným akcentem). Opravena ikona sekce Generate world (dřív dostala ikonu Megascans).
+- **Stránky:** nadpis 22 px, popis tlumeně, obsah v kartách; číslované kroky a skupiny (1. Pipeline, Regions…) akcentem.
+- **Generate world (GDScript):** pravý panel po kartách (World generator, Climate, Floating islands & caves, Biomes, Build), lišta mapy jako panel s přepínači; styly přes typové varianty tématu (`APGECard`, `APGESection`, `APGESubheader`, `APGEHint`), takže sedí s C++ částí.
+**Ověření:** snímky editoru (xvfb, OpenGL) všech sekcí; `wg_ui_test.gd` PASS. Na skutečném monitoru a se škálováním editoru neověřeno v GUI.

@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.40
+- ADR-352 Nové UI karty World: styl enginu (jako Klay) – karty, akcentní nadpisy, navigace s ikonami, hlavní
+  akce zvýrazněné, Generate world přehledně po kartách.
+
 ## 2026.12.39
 - ADR-351 Silnice (Terrain editor › Road): skutečný povrch silnice s pruhy, čarami mezi pruhy a směry (styl nebo
   vlastní textura), chodníky s obrubníky, materiály i z Brikku / Materials, modely podél okraje a značení
