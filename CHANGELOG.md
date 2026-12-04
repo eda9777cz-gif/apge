@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.39
+- ADR-351 Silnice (Terrain editor › Road): skutečný povrch silnice s pruhy, čarami mezi pruhy a směry (styl nebo
+  vlastní textura), chodníky s obrubníky, materiály i z Brikku / Materials, modely podél okraje a značení
+  (přechod, stopčára, šipky, vlastní textura – „Place Marking“ v 3D pohledu). Předvolby Street, Road, Highway,
+  Boulevard, Alley.
+
 ## 2026.12.38
 - ADR-349 Klay: Export uloží i model .klay; Merge v režimu Face spojí sousední plochy v jedné rovině do jedné;
   textury na štítech a šikmých plochách už nejsou zkroucené; nový režim Tile m – textura se opakuje v metrech
