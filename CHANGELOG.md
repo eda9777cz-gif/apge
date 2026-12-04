@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.29
+- ADR-339 Rychlejší načítání: start hry a `change_scene_to_file` načítají textury, sítě, materiály a zvuky scény
+  paralelně ve vláknech (~1,5× na 2 jádrech, víc na vícejádrových CPU); vypínač `application/run/apge_parallel_loading`.
+
 ## 2026.12.28
 - ADR-338 APGE Parallax: Curved Silhouette POM ve StandardMaterial3D (sekce Height: ořez obrysu, zakřivení, stíny
   reliéfu od slunce, hloubka), v nástroji Materials (sekce Relief), Megascans (stíny reliéfu) a terénu (`relief_depth`).
