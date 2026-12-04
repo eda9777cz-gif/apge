@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.33
+- ADR-343 Bake Lighting přidá i environment probe (ReflectionProbe přes celou scénu) – odrazy okolí na lesklých površích.
+
 ## 2026.12.32
 - ADR-342 Materials: interior mapping – falešné 3D místnosti za okny fasád, v noci část oken svítí.
 
