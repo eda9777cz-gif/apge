@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.32
+- ADR-342 Materials: interior mapping – falešné 3D místnosti za okny fasád, v noci část oken svítí.
+
 ## 2026.12.31
 - ADR-341 Materials: sekce „Light & glass“ – podpovrchový rozptyl (kůže, listí, vosk), průsvitnost a refrakce (sklo, led).
 
