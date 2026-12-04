@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.37
+- ADR-348 Generátor světa: létající ostrovy a jeskyně z 3D Perlinova šumu (World › Generate › Floating islands & caves).
+  Ostrovy visí nad nejvyšším terénem, jeskynní chodby sledují terén, vstupy jsou šikmé chodby (30°) s dírou v terénu
+  (průchozí s Jolt Physics). Ostrovy viditelné do 9 km, jeskyně do 600 m.
+
 ## 2026.12.36
 - ADR-346 Generátor světa (karta World › Generate): biomy podle pravidel (teplota, vlhkost, výška, sklon) + ruční malba
   biomů do mapy, 11 předvoleb, náhled mapy a 3D náhled, až 48 biomů s vlastními vrstvami a barvou terénu.
