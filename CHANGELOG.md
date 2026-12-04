@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.34
+- ADR-344 Decaly: Klay – nástroj Decal (razítko obrázku z pohledu, přes hrany ploch); Brikk – Bake into walls / Unbake
+  (obrázky a nápisy vpálené do textury zdí); dok Decals – knihovna decalů z obrázků a materiálů, přetažením na povrch.
+
 ## 2026.12.33
 - ADR-343 Bake Lighting přidá i environment probe (ReflectionProbe přes celou scénu) – odrazy okolí na lesklých površích.
 
