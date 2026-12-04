@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.30
+- ADR-340 Bake Lighting: tlačítko v liště 3D editoru – sám vytvoří LightmapGI, připraví statické objekty (UV2, GI Static)
+  a zapeče odražené světlo; světla zůstávají dynamická (baterka, světla aut fungují).
+
 ## 2026.12.29
 - ADR-339 Rychlejší načítání: start hry a `change_scene_to_file` načítají textury, sítě, materiály a zvuky scény
   paralelně ve vláknech (~1,5× na 2 jádrech, víc na vícejádrových CPU); vypínač `application/run/apge_parallel_loading`.
