@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.50
+- ADR-363 Klay: posun rozdělené plochy už neotevře díru u sousedních ploch (vrcholy na hranách se vloží i do sousedů,
+  i u starších modelů); Split – Rows (vodorovně) a Columns (svisle) na 2–16 dílů; nástroje sítě v přehledné kartě
+  (Edit / Split / Zone).
+
 ## 2026.12.49
 - ADR-362 Klay: pravé tlačítko na modelu na úvodní obrazovce (otevřít, duplikovat, přejmenovat, ukázat v souborech,
   smazat – volitelně i s exportem .glb); přetažená textura jde na plochu pod kurzorem (dřív se při netrefení
