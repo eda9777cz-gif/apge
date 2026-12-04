@@ -1,5 +1,12 @@
 # Změny
 
+## 2026.12.47
+- ADR-360 Brikk: přehledný výběr textur (skupiny, hledání, velké náhledy se jmény, materiály z Materials přímo
+  a celé – normal, roughness, hloubka); tilování jako v Klay (šířka/výška, posun, otočení, náhodný posun na plochu);
+  panel Floors (výška každého patra, všech pater, kopie patra nahoru, odebrání patra); „From model…“ – upravitelná
+  budova z modelu z Klay nebo .glb (patra, zdi, podlahy, střecha, vzhled zapečený z modelu); obrázky a nápisy se
+  promítají i přes vystouplé římsy, pásy a rohy (Wrap depth).
+
 ## 2026.12.46
 - ADR-358 Silnice: užší pruh nástrojů v liště 3D pohledu (Apply / Snap / Place / Clear) – Inspector jde zase roztáhnout.
 - ADR-359 Terrain editor › Place: ručně nastavená velikost a rotace platí i pro další pokládaný objekt; T = zase náhodně.
