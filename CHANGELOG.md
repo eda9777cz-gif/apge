@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.31
+- ADR-341 Materials: sekce „Light & glass“ – podpovrchový rozptyl (kůže, listí, vosk), průsvitnost a refrakce (sklo, led).
+
 ## 2026.12.30
 - ADR-340 Bake Lighting: tlačítko v liště 3D editoru – sám vytvoří LightmapGI, připraví statické objekty (UV2, GI Static)
   a zapeče odražené světlo; světla zůstávají dynamická (baterka, světla aut fungují).
