@@ -1,5 +1,12 @@
 # Změny
 
+## 2026.12.38
+- ADR-349 Klay: Export uloží i model .klay; Merge v režimu Face spojí sousední plochy v jedné rovině do jedné;
+  textury na štítech a šikmých plochách už nejsou zkroucené; nový režim Tile m – textura se opakuje v metrech
+  a plynule navazuje přes hrany sousedních ploch.
+- ADR-350 Materials z fotek (Street View, web): vyrovnání světla, Seamless „Smart cut“ (řez spárami místo prolnutí),
+  Generate depth – hloubka z fotky (zapne reliéf).
+
 ## 2026.12.37
 - ADR-348 Generátor světa: létající ostrovy a jeskyně z 3D Perlinova šumu (World › Generate › Floating islands & caves).
   Ostrovy visí nad nejvyšším terénem, jeskynní chodby sledují terén, vstupy jsou šikmé chodby (30°) s dírou v terénu
