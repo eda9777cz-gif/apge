@@ -3556,3 +3556,14 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 - **Stránky:** nadpis 22 px, popis tlumeně, obsah v kartách; číslované kroky a skupiny (1. Pipeline, Regions…) akcentem.
 - **Generate world (GDScript):** pravý panel po kartách (World generator, Climate, Floating islands & caves, Biomes, Build), lišta mapy jako panel s přepínači; styly přes typové varianty tématu (`APGECard`, `APGESection`, `APGESubheader`, `APGEHint`), takže sedí s C++ částí.
 **Ověření:** snímky editoru (xvfb, OpenGL) všech sekcí; `wg_ui_test.gd` PASS. Na skutečném monitoru a se škálováním editoru neověřeno v GUI.
+
+
+## ADR-353: Materials – knihovna: pravé tlačítko, kategorie jako složky, mazání fotek (2026-12-04)
+
+**Zadání (uživatel 4. 12.):** pravým tlačítkem na materiál menu (např. smazat), vytvářet kategorie (složky v souborech) a rovnou je nastavit materiálu, mazat obrázky, ze kterých se textury tvoří (`res://materials/_photos`).
+**Řešení (`materials/core/mt_library.gd` + `mt_screen.gd`):**
+- **Menu materiálu (pravé tlačítko):** Open, Duplicate, Rename…, Move to category ▸ (kategorie, „(none)“, New category…), Show in FileSystem, Delete… (potvrzení; materiál, jeho textury a fotky, ze kterých vznikl, jdou do koše). Povrch z Megascans: Open as a new material.
+- **Menu kategorie:** Rename… (materiály se přesunou), Delete (materiály do „All materials“, prázdná složka pryč).
+- **Kategorie = složka** `res://materials/<kategorie>/`; nová kategorie i z výběru Category ve vlastnostech („New category…“). Změna kategorie / jména a Uložit = **přesun** souboru .tres i složky `<jméno>_textures` (soubory se přejmenují, UID zůstanou → objekty ve scénách materiál dál najdou; cesty v .tres a kategorie / jméno v nastavení se upraví) – dřív vznikla kopie a stará zůstala.
+- **Fotky:** zdrojové obrázky si materiál nese ve své složce (`<jméno>_textures/source_<kanál>.*`), takže jde kdykoli znovu uložit nebo přesunout. Dočasná fotka z „From photo…“ v `_photos` se po uložení smaže; při otevření karty Materials se existující materiály převezmou (přepis cesty) a nepoužité fotky smažou (do koše). Originály mimo projekt (např. Stažené soubory) se nemažou.
+**Ověření:** `tests/tools/materials_library_test.gd` (kategorie = složka, uložení převezme fotku a smaže ji z _photos, přesun do kategorie i se složkou textur, cesty a kategorie v nastavení, přejmenování, duplikát, úklid nepoužité fotky, smazání) PASS; UI skript se načte bez chyb. Menu a dialogy neověřeny v GUI.

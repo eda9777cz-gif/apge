@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.41
+- ADR-353 Materials – knihovna: pravé tlačítko na materiál (otevřít, duplikovat, přejmenovat, přesunout do kategorie,
+  ukázat v souborech, smazat) i na kategorii (přejmenovat, smazat); kategorie = složky; změna kategorie materiál
+  přesune; fotky z „From photo…“ se po uložení mažou (materiál si zdroje nese ve své složce).
+
 ## 2026.12.40
 - ADR-352 Nové UI karty World: styl enginu (jako Klay) – karty, akcentní nadpisy, navigace s ikonami, hlavní
   akce zvýrazněné, Generate world přehledně po kartách.
