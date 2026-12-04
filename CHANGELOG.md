@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.48
+- ADR-361: náhled prostředí v liště 3D jde vypnout i se WorldEnvironment ve scéně (schová prostředí scény v editoru);
+  Sky – vlastní siluety z obrázku (PNG), opakování dokola; karta World přes celé okno; Cutscenes – „End with: Fade
+  to black“ u záběru; Pixel Studio – vybrané pixely podbarvené, průhledné pixely si rovny, tolerance 255 = vše.
+
 ## 2026.12.47
 - ADR-360 Brikk: přehledný výběr textur (skupiny, hledání, velké náhledy se jmény, materiály z Materials přímo
   a celé – normal, roughness, hloubka); tilování jako v Klay (šířka/výška, posun, otočení, náhodný posun na plochu);
