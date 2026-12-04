@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.36
+- ADR-346 Generátor světa (karta World › Generate): biomy podle pravidel (teplota, vlhkost, výška, sklon) + ruční malba
+  biomů do mapy, 11 předvoleb, náhled mapy a 3D náhled, až 48 biomů s vlastními vrstvami a barvou terénu.
+- ADR-347 Mraky, déšť a barva vody podle biomu (nad pouští jasno, nad pralesem zataženo a přeháňky); opravy tříd
+  povrchu nad 14 a posunu světa u lichého počtu regionů.
+
 ## 2026.12.35
 - ADR-345 DDGI: sondy ozáření kolem kamery (3 kaskády do ~200 m) aktualizované ray tracingem – odražené světlo
   s více odrazy, bez šumu, i do dálky (irradiance cache). Environment › APGE RT › DDGI (jen GPU s ray tracingem).
