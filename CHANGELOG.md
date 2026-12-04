@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.28
+- ADR-338 APGE Parallax: Curved Silhouette POM ve StandardMaterial3D (sekce Height: ořez obrysu, zakřivení, stíny
+  reliéfu od slunce, hloubka), v nástroji Materials (sekce Relief), Megascans (stíny reliéfu) a terénu (`relief_depth`).
+
 ## 2026.12.27
 - ADR-337 Megascans: textury ve vnořeném ZIPu (Fab), formáty .dds / .ktx / .hdr, výpis obsahu balíčku v logu.
 
