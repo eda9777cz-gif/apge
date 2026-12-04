@@ -3636,3 +3636,10 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 **Cutscenes – End with:** u záběru „End with: Cut / Fade to black“ + End fade time; `evaluate_camera` ztmaví posledních end_time sekund záběru (v náhledu i ve hře), na časové ose trojúhelník vpravo.
 **Pixel Studio – výběr podle barvy / hůlka:** při vysoké toleranci se vybíralo správně víc, ale kreslil se jen obrys hranic – u výběru skoro celého obrázku jen kolem pár děr, takže to vypadalo, že se vybírá méně. Vybrané pixely jsou teď podbarvené; průhledné pixely jsou si rovny bez ohledu na barvu pod nimi a tolerance 255 vybere vše (jako Aseprite).
 **Ověření:** build; snímek Pixel Studia (výběr podbarvený, tolerance 255 = 1024/1024 px); ostatní neověřeno v GUI.
+
+
+## ADR-362: Klay – mazání modelů z úvodní obrazovky, přetažení textury na plochu (2026-12-04)
+
+**Mazání:** pravé tlačítko na kartě modelu → Open, Duplicate, Rename… (přejmenuje i export .glb), Show in FileSystem, Open folder in Explorer, Delete… (potvrzení; volitelně „Also delete the exported model“ – .glb, .import, vytažené PNG). Maže se rovnou, ne přes Koš Windows (ADR-356). Otevřený model: po přejmenování nová cesta, po smazání zůstane neuložený. `klay_home.gd` (`exported_files`, `duplicate_model`, `rename_model`, `delete_model`).
+**Textura přetažením (uživatel: „aplikuje se jen na vršek kostky“):** když při puštění nenašel `pick(at)` plochu, Klay nanesl texturu na aktuální výběr (u nového modelu z kostky typicky jen vybraná horní plocha / celý díl). Teď se plocha hledá podle polohy myši v pohledu (`get_local_mouse_position`), pak podle `at`, pak podle poslední plochy pod kurzorem během tahu; když nic, jen hláška (žádné nanesení na výběr). Seznam textur v panelu má minimální šířku 220 px (na menším okně se smrskl na proužek).
+**Ověření:** test domovské obrazovky (export patří k modelu, duplikát, přejmenování s .glb, obsazené jméno, smazání, smazání s exportem) OK, `klay_ui_test` OK; přetažení na boční plochu neověřeno v GUI.

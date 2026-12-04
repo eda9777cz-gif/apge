@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.49
+- ADR-362 Klay: pravé tlačítko na modelu na úvodní obrazovce (otevřít, duplikovat, přejmenovat, ukázat v souborech,
+  smazat – volitelně i s exportem .glb); přetažená textura jde na plochu pod kurzorem (dřív se při netrefení
+  nanesla jen na vybranou / horní plochu).
+
 ## 2026.12.48
 - ADR-361: náhled prostředí v liště 3D jde vypnout i se WorldEnvironment ve scéně (schová prostředí scény v editoru);
   Sky – vlastní siluety z obrázku (PNG), opakování dokola; karta World přes celé okno; Cutscenes – „End with: Fade
