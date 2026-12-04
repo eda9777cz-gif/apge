@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.35
+- ADR-345 DDGI: sondy ozáření kolem kamery (3 kaskády do ~200 m) aktualizované ray tracingem – odražené světlo
+  s více odrazy, bez šumu, i do dálky (irradiance cache). Environment › APGE RT › DDGI (jen GPU s ray tracingem).
+
 ## 2026.12.34
 - ADR-344 Decaly: Klay – nástroj Decal (razítko obrázku z pohledu, přes hrany ploch); Brikk – Bake into walls / Unbake
   (obrázky a nápisy vpálené do textury zdí); dok Decals – knihovna decalů z obrázků a materiálů, přetažením na povrch.
