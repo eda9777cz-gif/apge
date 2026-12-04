@@ -3600,3 +3600,18 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 **Pixel Studio:** pravé tlačítko na kartě spritu na úvodní obrazovce → menu Open, Duplicate (`<jméno>_copy.aseprite`), Rename…, Show in FileSystem, Open folder in Explorer, Delete… (potvrzení v APGE; maže se rovnou, ne přes Koš Windows – viz ADR-356). Exporty PNG / textury Klay zůstávají. Otevřený sprite: po přejmenování se mu cesta přepíše, po smazání zůstane v okně jako neuložený. Kód `px_home.gd` (`duplicate_sprite`, `rename_sprite`, `delete_sprite`, signály `sprite_renamed` / `sprite_deleted`), `px_screen.gd`.
 **Tools:** záznam v `th_registry.gd` může mít `"experimental": true`; takové nástroje nejsou v All Tools, ale v samostatné polici **Experimental (N)** pod ní (popisek „Work in progress…“, vlastní sbalení). Teď: UI Theme, Food Chain, Vehicles. Nedávné (Recent) je ukazují dál.
 **Ověření:** test duplikát / přejmenování / obsazené jméno / smazání / 3 experimentální PASS; snímek knihovny s policí Experimental a menu spritu v cloudu. Na Windows neověřeno v GUI.
+
+
+## ADR-358: Silnice – Inspector nešel roztáhnout (široký pruh v liště 3D pohledu) (2026-12-04)
+
+**Chyba (uživatel 4. 12.):** při úpravě silnice byl Inspector úzký, obsah uříznutý a dok nešel roztáhnout.
+**Příčina:** pruh nástrojů silnice (ADR-351) v liště 3D pohledu měl dlouhé popisky („Apply to Terrain“, „Snap Points to Ground“, „Place Marking“, „Clear Markings“ + výběr textury 110 px); lišta je jedna řada (kontextový panel Node3DEditoru), takže minimální šířka středu editoru narostla a boční dok neměl kam růst.
+**Oprava:** krátké popisky Apply / Snap / Place / Clear (plné názvy a popis v tooltipech), výběr druhu značení bez roztažení na nejdelší položku, výběr textury 80 px. Pruh je zhruba o polovinu užší.
+**Ověření:** build OK; neověřeno v GUI.
+
+## ADR-359: Terrain editor Place – ručně nastavená velikost a rotace platí i pro další objekt (2026-12-04)
+
+**Požadavek (uživatel 4. 12.):** po položení objektu s vlastní velikostí / rotací měl další náhled zase náhodnou velikost a otočení.
+**Oprava:** `ghost_yaw_custom` / `ghost_scale_custom` – jakmile uživatel změní rotaci (R, Shift+kolečko) nebo velikost (Alt+kolečko), `_roll_ghost` je po položení (ani při výběru jiného modelu) nepřelosuje; náhodná zůstává jen ta část, kterou neměnil. T = zase náhodně podle Size min/max a Random rotation (nápověda „T = random again“).
+**Ověření:** build OK; neověřeno v GUI.
+

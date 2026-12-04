@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.46
+- ADR-358 Silnice: užší pruh nástrojů v liště 3D pohledu (Apply / Snap / Place / Clear) – Inspector jde zase roztáhnout.
+- ADR-359 Terrain editor › Place: ručně nastavená velikost a rotace platí i pro další pokládaný objekt; T = zase náhodně.
+
 ## 2026.12.45
 - ADR-357 Pixel Studio: pravé tlačítko na spritu (otevřít, duplikovat, přejmenovat, ukázat v souborech, smazat).
   Tools: nová police Experimental pod All Tools – UI Theme, Food Chain, Vehicles.
