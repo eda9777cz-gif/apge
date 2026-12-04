@@ -3585,3 +3585,11 @@ Opravy: štětec se ořízne na plochu, na kterou se kreslí (dřív přetékal 
 **Příčina:** import GLB v Godotu má výchozí „Extract Textures“ – při každém reimportu přepisuje vytaženou PNG `<model>_<obrázek>.png`, kterou má editor (náhled, materiál ve scéně) otevřenou; na Windows je soubor zamčený.
 **Oprava:** Klay při exportu nastaví v `<model>.glb.import` `gltf/embedded_image_handling=3` (Embed as Uncompressed) – textura zůstane uvnitř importované scény, žádná PNG vedle modelu, nic k zamknutí. Existující .import se jen upraví (ostatní volby zůstanou), nový se založí s tímto parametrem. Nekomprimovaně kvůli ostrým PS1 pixelům. Stará vytažená PNG zůstane ležet (nepoužívá se, jde smazat).
 **Ověření:** export GLB + `godot --import` v cloudu: v `models/` jen `m.glb` a `.import` (žádná PNG), import bez chyb; `klay_ui_test` OK. Na Windows s otevřeným modelem neověřeno v GUI.
+
+
+## ADR-356: Materials – mazání materiálu rovnou, bez okna Windows „Folder Access Denied“ (2026-12-04)
+
+**Chyba (uživatel 4. 12.):** smazání materiálu (pravé tlačítko › Delete) vždy otevřelo okno Windows „Folder Access Denied – You'll need to provide administrator permission to delete this folder“ (složka `<materiál>_textures`).
+**Příčina:** mazání šlo přes Koš Windows (`OS.move_to_trash` = SHFileOperation); u složek v Dokumentech to shell hlásí jako chybějící oprávnění (Controlled Folder Access / otevřené soubory).
+**Oprava:** `mt_library.remove_file` / `remove_tree` mažou přímo (DirAccess), včetně `.import` a vygenerovaných souborů v `.godot/imported`. Co je právě zamčené, zapíše se do `materials/_pending_delete.txt` a smaže se při dalším otevření Materials (`finish_pending`). Potvrzovací okno v APGE zůstává (text: soubory se smažou, ne do Koše). Totéž pro úklid fotek z `_photos`.
+**Ověření:** `library_test` (smazání materiálu i složky textur, strom s .import a podsložkou, odložené mazání) PASS. Na Windows neověřeno v GUI.

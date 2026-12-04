@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.44
+- ADR-356 Materials: smazání materiálu jde rovnou, bez okna Windows „Folder Access Denied“ (maže se přímo, ne
+  přes Koš; zamčené soubory se dosmažou při dalším otevření Materials).
+
 ## 2026.12.43
 - ADR-355 Klay: opakovaný export upraveného modelu už nehlásí „Unable to write … _albedo.png, file in use“ – textura
   zůstane uvnitř GLB (import „Embed as Uncompressed“), vedle modelu se netvoří PNG.
