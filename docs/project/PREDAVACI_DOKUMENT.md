@@ -1,4 +1,4 @@
-# Předávací dokument – APGE (stav 5. 12. 2026, po ADR-364)
+# Předávací dokument – APGE (stav 5. 12. 2026, po ADR-365)
 
 Pro další model / sezení. Kompletní kontext je v `docs/HANDBOOK.md` (co je APGE, kde je kód, build, nasazení,
 pravidla), `docs/RELEASING.md` (vydání), `docs/APGE.md` (živý stav) a `docs/DECISIONS.md` (všechna ADR).
@@ -34,7 +34,7 @@ Tento dokument shrnuje poslední sezení (ADR-347 až ADR-364) a rozdělanou pr�
 7. Docs na PC za každou funkci: ADR do `docs/DECISIONS.md`, řádek do `docs/APGE.md` (za „Poslední úprava …“),
    `docs/HANDBOOK.md` (Stav k …, poslední použité ADR, řádek vydání).
 
-## 3. Co se udělalo v tomto sezení (ADR-347 – ADR-364, vydání 2026.12.36 – 2026.12.51)
+## 3. Co se udělalo v tomto sezení (ADR-347 – ADR-365, vydání 2026.12.36 – 2026.12.52)
 
 | ADR | Vydání | Obsah |
 |---|---|---|
@@ -56,10 +56,11 @@ Tento dokument shrnuje poslední sezení (ADR-347 až ADR-364) a rozdělanou pr�
 | 362 | .49 | Klay – mazání / přejmenování / duplikace modelů na úvodní obrazovce, přetažení textury na plochu (pick podle myši) |
 | 363 | .50 | Klay – T-spoje (díry po posunu rozdělené plochy), Split Rows / Columns, karta nástrojů sítě |
 | 364 | .51 | UI Theme kompletní – komponenty (bary, inventář, HUD, dialogy, titulky…), pojmenované styly, gamepad, přístupnost, knihovna motivů, Install components |
+| 365 | .52 | UI Theme – čistý minimalistický vzhled komponent (tenké pruhy, bez rámečků, stíny textu) |
 
-Aktuální `APGE.exe` na PC = **2026.12.51** (build N=67). Další volné ADR: **365**, další build N=68, verze 2026.12.52.
+Aktuální `APGE.exe` na PC = **2026.12.52** (build N=68). Další volné ADR: **366**, další build N=69, verze 2026.12.53.
 
-## 4. UI Theme (ADR-364) – hotovo, co vědět
+## 4. UI Theme (ADR-364, 365) – hotovo, co vědět
 
 Detaily v ADR-364. Komponenty jsou v `ui_theme/runtime/components/` (`ui_comp.gd` = druhy `KINDS`, výchozí styly
 `DEFAULTS`, `resolve`, role barev, ikony tlačítek `glyph_for` / `draw_glyph`, `set_preview_style` pro náhled).
@@ -67,12 +68,12 @@ Editor `ui/ut_screen.gd`: záložky Theme / Components / Input & access / Librar
 (`_apply_test_values`, `_apply_colorblind`), tažení HUD (`_setup_hud_drag` → `style.hud`), Install components.
 Testy: `tests/ui_theme/ui_theme_test.gd` a `ui_theme_v2_test.gd` (projekt s `ui_theme` jako `res://addons/apge_ui_theme`,
 spouštět přes `xvfb-run … --rendering-driver opengl3`). Neověřeno v GUI na Windows – čekat na hlášení uživatele.
-Možná vylepšení: náhled vlastních textur 9-slice s ořezem myší, víc předloh inventáře, nápovědy pro Steam Deck.
+Vzhled komponent je od ADR-365 minimalistický (výchozí hodnoty v `ui_comp.gd`). Možná vylepšení: náhled vlastních textur 9-slice s ořezem myší, víc předloh inventáře, nápovědy pro Steam Deck.
 
 ## 5. Další plán (z HANDBOOK)
 
 Materials fáze 2 (víc vrstev terénu), voda Fluid Flux, DDGI čeká na test uživatele (RTX).
-Otevřené / neověřené v GUI: prakticky všechny funkce ADR-347–364 (uživatel testuje průběžně a hlásí chyby).
+Otevřené / neověřené v GUI: prakticky všechny funkce ADR-347–365 (uživatel testuje průběžně a hlásí chyby).
 
 ## 6. Nedokončené práce na enginu (pokračovat)
 
@@ -80,5 +81,5 @@ Uživatel chce, aby další model pokračoval v nedokončených pracích. Podle 
 - **Materials fáze 2** – víc vrstev terénu (teď 4), viz `docs/NAVRH_Materials.md`.
 - **Voda Fluid Flux** – simulace proudění / vlny (zatím nezačato).
 - **DDGI (ADR-345)** – čeká na test uživatele na RTX; po hlášení ladit.
-- Chyby, které uživatel nahlásí z GUI testů posledních vydání (ADR-347–364).
+- Chyby, které uživatel nahlásí z GUI testů posledních vydání (ADR-347–365).
 Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti.

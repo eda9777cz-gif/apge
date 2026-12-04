@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.52
+- ADR-365 UI Theme: čistší, profesionální vzhled herních komponent (minimalistický AAA) – tenké pruhy života a
+  výdrže, sloty inventáře bez rámečků, dialog s linkou akcentu, titulky / nápovědy / kompas bez podkladu se stínem
+  textu, větší okraje HUD, cíl questu vlevo nahoře.
+
 ## 2026.12.51
 - ADR-364 UI Theme kompletní: herní komponenty (progress bary – pruh / dílky / kruh / prstenec, inventář – mřížka /
   seznam / kufr, HUD, dialogy s volbami, titulky, oznámení, nápovědy s ikonami tlačítek Xbox / PS / klávesnice,
