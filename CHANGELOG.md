@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.42
+- ADR-354 Klay: výřez zóny na ploše (Cut zone – obdélník, Cut shape – obkreslený tvar) a Deepen / Raise (okna,
+  dveře, římsy s bočními stěnami, kresba zůstane); Tile m s výškou, posunem, libovolným úhlem a náhodným posunem
+  na plochu; nový panel textur pod 3D pohledem (kategorie a složky, velké náhledy, celá jména, materiály
+  z Materials), v Rig / Animate se sám sklopí.
+
 ## 2026.12.41
 - ADR-353 Materials – knihovna: pravé tlačítko na materiál (otevřít, duplikovat, přejmenovat, přesunout do kategorie,
   ukázat v souborech, smazat) i na kategorii (přejmenovat, smazat); kategorie = složky; změna kategorie materiál
