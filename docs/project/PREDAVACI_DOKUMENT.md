@@ -1,4 +1,4 @@
-# Předávací dokument – APGE (stav 5. 12. 2026, po ADR-365)
+# Předávací dokument – APGE (stav 5. 12. 2026, po ADR-366)
 
 Pro další model / sezení. Kompletní kontext je v `docs/HANDBOOK.md` (co je APGE, kde je kód, build, nasazení,
 pravidla), `docs/RELEASING.md` (vydání), `docs/APGE.md` (živý stav) a `docs/DECISIONS.md` (všechna ADR).
@@ -58,7 +58,11 @@ Tento dokument shrnuje poslední sezení (ADR-347 až ADR-364) a rozdělanou pr�
 | 364 | .51 | UI Theme kompletní – komponenty (bary, inventář, HUD, dialogy, titulky…), pojmenované styly, gamepad, přístupnost, knihovna motivů, Install components |
 | 365 | .52 | UI Theme – čistý minimalistický vzhled komponent (tenké pruhy, bez rámečků, stíny textu) |
 
-Aktuální `APGE.exe` na PC = **2026.12.52** (build N=68). Další volné ADR: **366**, další build N=69, verze 2026.12.53.
+| 366 | .53 | Materials fáze 2 – až 28 vlastních vrstev terénu (mapa indexů, Texture2DArray), Landscape › Paint › Custom layers, Materials › Terrain layers › Custom layers (sezení 5. 12. večer) |
+
+Aktuální `APGE.exe` na PC = **2026.12.53** (build N=69). Další volné ADR: **367**, další build N=70, verze 2026.12.54.
+
+Pozn. (5. 12.): cloudový strom byl ve stavu ADR-332 – na začátku sezení se celé `tools/engine_build/apge_native` a `tests/` stáhly z PC a znovu se spustil `apply_apge_native.py` (opraven druhý patch ADR-361, viz ADR-366); Windows build pak běžel celý.
 
 ## 4. UI Theme (ADR-364, 365) – hotovo, co vědět
 
@@ -78,8 +82,8 @@ Otevřené / neověřené v GUI: prakticky všechny funkce ADR-347–365 (uživa
 ## 6. Nedokončené práce na enginu (pokračovat)
 
 Uživatel chce, aby další model pokračoval v nedokončených pracích. Podle `docs/APGE.md` (sekce 7 a otevřené body) a HANDBOOK:
-- **Materials fáze 2** – víc vrstev terénu (teď 4), viz `docs/NAVRH_Materials.md`.
-- **Voda Fluid Flux** – simulace proudění / vlny (zatím nezačato).
+- ~~Materials fáze 2~~ – **hotovo (ADR-366)**. Možná pokračování: automatická pravidla pro vlastní vrstvy (sklon / výška / šum jako u základních), vlastní vrstvy na streamovaném terénu (geodata), biomy generátoru světa s vlastními vrstvami.
+- **Voda Fluid Flux** – **odložena uživatelem (5. 12.)**, nezačato. Zvolený rozsah: simulace mělké vody na GPU kolem kamery (~200 × 200 m: proudění po terénu, vlny, překážky, vlny od hráče a aut), počasí (déšť plní, sucho a teplota vypařují), pěna, kaustiky, mokré okraje. Zapečené proudění řek (flow mapa) uživatel nezvolil. Před začátkem se znovu zeptat.
 - **DDGI (ADR-345)** – čeká na test uživatele na RTX; po hlášení ladit.
 - Chyby, které uživatel nahlásí z GUI testů posledních vydání (ADR-347–365).
 Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti.

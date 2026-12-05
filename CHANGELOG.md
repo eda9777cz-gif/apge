@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.53
+- ADR-366 Terén: až 28 vlastních vrstev povrchu navíc ke 4 základním (Materials › Terrain layers › Custom layers,
+  kreslení v Landscape › Paint › Custom layers, prolnutí podle výšky textur, zapečené Texture2DArray).
+
 ## 2026.12.52
 - ADR-365 UI Theme: čistší, profesionální vzhled herních komponent (minimalistický AAA) – tenké pruhy života a
   výdrže, sloty inventáře bez rámečků, dialog s linkou akcentu, titulky / nápovědy / kompas bez podkladu se stínem
