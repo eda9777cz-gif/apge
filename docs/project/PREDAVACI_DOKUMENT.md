@@ -84,6 +84,7 @@ Otevřené / neověřené v GUI: prakticky všechny funkce ADR-347–365 (uživa
 Uživatel chce, aby další model pokračoval v nedokončených pracích. Podle `docs/APGE.md` (sekce 7 a otevřené body) a HANDBOOK:
 - ~~Materials fáze 2~~ – **hotovo (ADR-366)**. Možná pokračování: automatická pravidla pro vlastní vrstvy (sklon / výška / šum jako u základních), vlastní vrstvy na streamovaném terénu (geodata), biomy generátoru světa s vlastními vrstvami.
 - **Voda Fluid Flux** – **odložena uživatelem (5. 12.)**, nezačato. Zvolený rozsah: simulace mělké vody na GPU kolem kamery (~200 × 200 m: proudění po terénu, vlny, překážky, vlny od hráče a aut), počasí (déšť plní, sucho a teplota vypařují), pěna, kaustiky, mokré okraje. Zapečené proudění řek (flow mapa) uživatel nezvolil. Před začátkem se znovu zeptat.
+- **APGE Voxel (návrh, 5. 12.)** – volba renderu při zakládání projektu, mikrovoxely 10 cm (styl Lay of the Land). Uživatel chtěl zatím **jen dokumentaci**: `docs/NAVRH_Voxel.md` (rozhodnutí, architektura, fáze, výkon, rizika, fyzika do budoucna). Prototyp jádra (nespuštěný) v `tools/engine_build/apge_native/_drafts/voxel_adr367/`. Před implementací potvrdit dohled / LOD a rozsah fáze 1.
 - **DDGI (ADR-345)** – čeká na test uživatele na RTX; po hlášení ladit.
 - Chyby, které uživatel nahlásí z GUI testů posledních vydání (ADR-347–365).
 Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti.
