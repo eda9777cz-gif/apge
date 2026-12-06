@@ -1,4 +1,4 @@
-# Předávací dokument – APGE (stav 5. 12. 2026, po ADR-366)
+# Předávací dokument – APGE (stav 6. 12. 2026, po ADR-372)
 
 Pro další model / sezení. Kompletní kontext je v `docs/HANDBOOK.md` (co je APGE, kde je kód, build, nasazení,
 pravidla), `docs/RELEASING.md` (vydání), `docs/APGE.md` (živý stav) a `docs/DECISIONS.md` (všechna ADR).
@@ -60,7 +60,18 @@ Tento dokument shrnuje poslední sezení (ADR-347 až ADR-364) a rozdělanou pr�
 
 | 366 | .53 | Materials fáze 2 – až 28 vlastních vrstev terénu (mapa indexů, Texture2DArray), Landscape › Paint › Custom layers, Materials › Terrain layers › Custom layers (sezení 5. 12. večer) |
 
-Aktuální `APGE.exe` na PC = **2026.12.53** (build N=69). Další volné ADR: **367**, další build N=70, verze 2026.12.54.
+| 367 | (.54) | Brikk – Sculpt bloky (push / pull ploch myší, Ctrl+tah = nový blok); nasazeno, **na GitHub nevydáno – uživatel řekne kdy** |
+
+| 368 | (.55) | Landscape moderně (vzhled, sekce, Recent, zkratky 1–9, tvary štětce, 3D kurzor) + Brikk Sculpt bez sekání; nasazeno, **nevydáno** |
+
+Aktuální `APGE.exe` na PC = **2026.12.55** (build N=71, md5 7449f4fb…; na GitHubu poslední vydání 2026.12.53). Další volné ADR: **369**, další build N=72. Až uživatel dovolí: vydat poslední exe (obsahuje ADR-367 a 368) + docs do repa.
+**Hotovo (zadání 5. 12. 22:13) – ADR-369:** sekce **Wind** ve StandardMaterial3D (ohyb kmene, větve, chvění listů, poryvy z počasí přes `weather_wind`, nebo pevný směr) a tráva z karet s texturou (`APGEGrassLayer.card_mode`, atlas až 4 × 4 druhů s `species_weights`, uzel `APGEGrassPatch` mimo terén, Landscape › Scatter přijme vrstvu trávy). Nasazeno jako 2026.12.56 (N=72), **na GitHub nevydáno (ADR-367–369 čekají na pokyn)**; neověřeno v GUI.
+
+**Hotovo (hlášení 5. 12. 23:43–23:46) – ADR-370:** Materials se při otevření sekal (synchronní načítání 4K textur pro náhledy) → cache náhledů a dopočet po snímcích; okno From photo: malé rohy, zoom, lupa, šipky, mřížka vzoru, bezešvé řezem, vyrovnání světla, náhled dlaždic. Nasazeno jako 2026.12.57 (N=73), na GitHub nevydáno (ADR-367–370 čekají na pokyn); neověřeno v GUI. Uživatel pak chtěl vypnout PC.
+
+**Hotovo (hlášení 6. 12. 20:29–20:33) – ADR-371:** Materials se načítal minutu a hlásil „Unable to write … _pending_delete.txt“; From photo bylo mimo obrazovku. Opraveno (viz DECISIONS). Nové exe je `APGE_novy.exe` – výměnu dělá `APGE_aktualizovat.bat` (při nasazení engine běžel). Pokud uživatel bat nespustil, APGE.exe je pořád 2026.12.57. Na GitHub nevydáno (ADR-367–371).
+
+**Hotovo (6. 12. 23:29–23:30) – ADR-372:** pád po exportu z Klay (Landscape ghost), nový generátor hloubky z fotky; 2026.12.59, vydáno na GitHub (ADR-367–372). **Další (zadání 23:39–23:41, odpovědi):** prohlížeč obsahu ve stylu UE – nahradí FileSystem; strom složek + mřížka dlaždic, filtry a hledání, kolekce a oblíbené, velikost dlaždic + seznam; statické náhledy modelů a textur v dlaždicích; prompt pro Gemini na ikony + jejich zapojení, až je uživatel pošle.
 
 Pozn. (5. 12.): cloudový strom byl ve stavu ADR-332 – na začátku sezení se celé `tools/engine_build/apge_native` a `tests/` stáhly z PC a znovu se spustil `apply_apge_native.py` (opraven druhý patch ADR-361, viz ADR-366); Windows build pak běžel celý.
 

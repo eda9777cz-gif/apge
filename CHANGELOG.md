@@ -1,5 +1,17 @@
 # Změny
 
+## 2026.12.59
+- ADR-367 Brikk: Sculpt bloky (kvádr, válec, klín, oblouk), tah ploch myší jako Push / Pull, Ctrl+tah = nový blok.
+- ADR-368 Landscape moderně (sbalitelné sekce, Recent, zkratky 1–9, tvary štětce, 3D kurzor, předvolby s náhledy);
+  Brikk Sculpt bez sekání.
+- ADR-369 Vítr ve StandardMaterial3D (sekce Wind: kmen, větve, listy, poryvy z počasí); tráva z karet s texturou,
+  atlas druhů, uzel APGEGrassPatch, Scatter s vrstvou trávy.
+- ADR-370 Materials: náhledy po snímcích s cache; okno From photo (malé rohy, zoom, lupa, mřížka vzoru, bezešvé
+  řezem, vyrovnání světla, náhled dlaždic).
+- ADR-371 Materials: náhledy z generátoru editoru, seznam mazání mimo projekt (konec chyb _pending_delete.txt),
+  okno From photo se vejde na obrazovku.
+- ADR-372 Oprava pádu po exportu z Klay (Landscape náhled po reimportu scény); nový generátor hloubky z fotky.
+
 ## 2026.12.53
 - ADR-366 Terén: až 28 vlastních vrstev povrchu navíc ke 4 základním (Materials › Terrain layers › Custom layers,
   kreslení v Landscape › Paint › Custom layers, prolnutí podle výšky textur, zapečené Texture2DArray).
