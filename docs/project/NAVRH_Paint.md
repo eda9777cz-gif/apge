@@ -1,4 +1,4 @@
-# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76; P3 hotovo – ADR-393, 2026.12.77; P4 hotovo – ADR-394, 2026.12.78; P5 hotovo – ADR-395, 2026.12.79)
+# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76; P3 hotovo – ADR-393, 2026.12.77; P4 hotovo – ADR-394, 2026.12.78; P5 hotovo – ADR-395, 2026.12.79; P6 hotovo – ADR-396, 2026.12.80)
 
 > **Pro další model:** tento dokument je samostatný. Pracuj po fázích (P1 → P8), každou fázi dokonči celou
 > (kód, test, ADR v `DECISIONS.md`, build, vydání na GitHub podle `RELEASING.md`), teprve pak další. Kontext projektu:
@@ -41,7 +41,7 @@ Krita: kruh oblíbených štětců + barvy). Domovská obrazovka: nové dílo (r
 | **P3 Vrstvy ✅ (ADR-393, 2026.12.77)** | vrstvy a skupiny, krytí, režimy prolnutí (Normal…Luminosity, jako ADR-298), alfa zámek, ořezová vrstva, masky (kreslení do masky), vrstva výplně, duplikace, sloučení, zploštění | test skládání proti referenci |
 | **P4 Výběry a transformace ✅ (ADR-394, 2026.12.78)** | obdélník, elipsa, laso, polygon, kouzelná hůlka, podle barvy, prolnutí okraje, pochodující mravenci; posun, měřítko, otočení, deformace (mřížka, perspektiva), zrcadlení; ořez plátna, změna velikosti | test výběr + transformace |
 | **P5 Barvy a filtry ✅ (ADR-395, 2026.12.79)** | výběr barev (kolo, trojúhelník, HSV, hex), historie, palety (.gpl, sdílené s Pixel Studiem); filtry: rozmazání (Gauss, pohyb), ostření, šum, úrovně, křivky, odstín / sytost, jas / kontrast, barevné vyvážení, invertovat, posterizace, prahování; náhled živě | test filtrů na vzorovém obrázku |
-| **P6 Textury a hra** | režim dlaždicování (kreslení přes okraj, náhled 3 × 3 – jako Tiled mode ADR-381), export do `res://textures`, „Send to Materials“ (založí materiál), export pro 2D (PNG + Sprite2D / TextureRect), export UI (9-slice okraje) | test bezešvého okraje |
+| **P6 Textury a hra ✅ (ADR-396, 2026.12.80)** | režim dlaždicování (kreslení přes okraj, náhled 3 × 3 – jako Tiled mode ADR-381), export do `res://textures`, „Send to Materials“ (založí materiál), export pro 2D (PNG + Sprite2D / TextureRect), export UI (9-slice okraje) | test bezešvého okraje |
 | **P7 Formáty** | Krita .kra (zip: `maindoc.xml` + vrstvy) import / export, Photoshop .psd import (vrstvy, režimy) a export, WebP / JPG s kvalitou | test: soubor z Krity → vrstvy sedí |
 | **P8 Navíc** | referenční obrázky (plovoucí), zrcadlové kreslení, perspektivní pomocné čáry (1–3 úběžníky), pravítka, pop-up paleta, vlastní zkratky (jako fáze 4 Pixel Studia); později animace (časová osa, onion skin) a malování na 3D model (s Klay) |
 
@@ -80,6 +80,7 @@ nástroj musí mít; při práci odškrtávat zde.
   posterizace, prahování, gradient map, palettize, inverze, auto-kontrast), umělecké (halftone, index colors,
   pixelize, oil paint, raindrops, small tiles), mapování (gradient, palette), G'MIC ekvivalenty dle potřeby;
   filtr jako vrstva / maska, náhled živě, opakování posledního filtru.
+- **Hotovo v P6 (ADR-396):** wrap-around režim (W, náhled 3 × 3, kreslení i filtry přes okraj), Image › Offset, kontrola švu, export textury / materiálu (Materials, normála + drsnost) / 2D sprite / UI 9-slice. **Zbývá (P8):** pracovní prostory, víc pohledů, overview, mřížky a vodítka, pravítka, assistants, snapping.
 - **Pohled a plátno (P6, P8):** wrap-around režim (bezešvé), zrcadlení, otočení, plátno jen pro kreslení (Tab),
   pracovní prostory (uložení rozložení doků), několik pohledů na jeden dokument, navigátor, overview, mřížky
   a vodítka, pravítka, assistants (perspektiva 1/2/3 body, elipsa, koncentrické elipsy, fish-eye, spline,

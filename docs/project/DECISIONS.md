@@ -3953,3 +3953,26 @@ vlastní paleta) + P1, P2, P4 prošly. Neověřeno v GUI na Windows.
 Odloženo (P11): Kuwahara, rozmazání objektivem, olejomalba, kapky, malé dlaždice, palettize / index colors, filtr jako
 vrstva / maska, správa barev ICC, 16 / 32bit, soft-proofing, selektory Advanced / Artistic / Digital Mixer, .kpl / .aco.
 Vydáno jako 2026.12.79 (jen GitHub).
+
+## ADR-396: APGE Paint fáze P6 – textury a hra (2026-12-08)
+
+**Zadání:** pokračovat podle `docs/NAVRH_Paint.md` (P6: dlaždicování, export textur, Send to Materials, export pro 2D a UI).
+**Wrap Around (View, W, tlačítko v liště):** náhled 3 × 3 (okolní dlaždice mírně ztlumené, okraj prostřední),
+každý otisk štětce / gumy / rozmazání se přenese do plátna (`fposmod`) a zopakuje přes okraje, kde přesahuje
+(`PtCanvas._tile_offsets`) – kreslit jde i v okolních dlaždicích náhledu; kapátko čte přes okraj; sousedské filtry
+(rozmazání, ostření, hrany…) čtou z druhé strany (`texture_repeat` na pomocném uzlu vrstvy, `params._repeat`).
+**Image › Offset (Shift+O):** posun obrazu s přetečením (výchozí polovina – švy doprostřed), Zpět.
+Kontrola okrajů `PtDocument.seam_error` (průměrný rozdíl protilehlých okrajů) – okno exportu hlásí, jestli textura navazuje.
+Kouzelná hůlka se kvůli W (jako Krita) přesunula na Q.
+**File › Export to Game (Ctrl+Alt+G, `core/pt_game.gd`):** textura (PNG do `res://textures`), materiál (`res://materials/Paint/<jméno>.tres`
++ albedo v `<jméno>_textures/`, volitelně normála a drsnost z obrázku přes APGETextureTools, metadata „apge_material“
+s kategorií Paint → v Materials jde materiál otevřít a dál upravit; Klay / Brikk najdou PNG v `_textures`), 2D sprite
+(PNG + scéna se Sprite2D do `res://sprites`), obrázek pro UI (PNG + TextureRect), prvek UI s 9-slice (PNG + StyleBoxTexture
+`<jméno>_stylebox.tres` + scéna s NinePatchRect do `res://ui/paint`; okraje v okně, modrá vodítka na plátně). Soubory editor
+hned naimportuje (`EditorFileSystem.update_file` + `reimport_files`).
+**Ověření:** `tests/paint/paint_p6_test.gd` (28 kontrol: tah přes pravý / spodní okraj a roh, tah v sousední dlaždici,
+kapátko přes okraj, bezešvý okraj, rozmazání přes okraj, Offset ± a Zpět, kontrola švu, export textury, materiálu
+s mapami a metadaty, Sprite2D, TextureRect, StyleBoxTexture a NinePatchRect s okraji, okno s vodítky) + P1, P2, P4, P5 prošly.
+Neověřeno v GUI na Windows.
+Odloženo: export vrstev jako sady PNG, atlas spritů, dlaždicování výběrů a transformací, pracovní prostory (P8).
+Vydáno jako 2026.12.80 (jen GitHub).

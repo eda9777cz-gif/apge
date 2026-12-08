@@ -43,6 +43,10 @@
 
 ![Paint – filtry](docs/images/paint-filters.jpg)
 
+**Paint – bezešvé textury** (Wrap Around: kreslení přes okraj s náhledem 3 × 3):
+
+![Paint – dlaždicování](docs/images/paint-tiling.jpg)
+
 ## Funkce
 
 **Editor**
@@ -63,7 +67,7 @@ Všechny nástroje jsou zabudované v enginu a otevírají se z karty **Tools**:
 
 | Nástroj | Co umí |
 |---|---|
-| **Paint** | Malování ve stylu Krity: 25 předvoleb štětců (tužka, pero, akvarel, olej, uhel, křída, rozmazávač, blur, tráva, listí, mraky…), editor štětců s náhledem, rozmazávání barvy, stabilizace tahu, tlak pera s křivkou, vlastní štětce z obrázků a GIMP .gbr, vrstvy s 18 režimy prolnutí, skupinami, maskami, ořezem a zámkem alfy, výběry (obdélník, elipsa, laso, mnohoúhelník, kouzelná hůlka, podle barvy) a transformace (volná, perspektiva, warp), ořez a změna velikosti plátna, 20 filtrů s živým náhledem (rozmazání, ostření, úrovně, křivky, odstín / sytost, vyvážení barev, hrany, pixelizace, půltón…), palety .gpl a historie barev, OpenRaster (.ora), export PNG / JPG / WebP. Další fáze: všechny funkce Krity. |
+| **Paint** | Malování ve stylu Krity: 25 předvoleb štětců (tužka, pero, akvarel, olej, uhel, křída, rozmazávač, blur, tráva, listí, mraky…), editor štětců s náhledem, rozmazávání barvy, stabilizace tahu, tlak pera s křivkou, vlastní štětce z obrázků a GIMP .gbr, vrstvy s 18 režimy prolnutí, skupinami, maskami, ořezem a zámkem alfy, výběry (obdélník, elipsa, laso, mnohoúhelník, kouzelná hůlka, podle barvy) a transformace (volná, perspektiva, warp), ořez a změna velikosti plátna, 20 filtrů s živým náhledem (rozmazání, ostření, úrovně, křivky, odstín / sytost, vyvážení barev, hrany, pixelizace, půltón…), palety .gpl a historie barev, bezešvé textury (Wrap Around, Offset), export do hry (textura, materiál s normálou a drsností, 2D sprite, UI 9-slice), OpenRaster (.ora), export PNG / JPG / WebP. Další fáze: všechny funkce Krity. |
 | **Pixel Studio** | Pixel art jako Aseprite: vrstvy, snímky, tagy, paleta, inkousty (Shading, Lock Alpha…), transformace s RotSprite, tilemapy, slices, Tiled mode, import sprite sheetu, soubory .aseprite. |
 | **Klay** | Low-poly modely z kostek a sítí, sochaření, malování na model, kosti a animace. |
 | **Brikk** | Budovy a interiéry jako v The Sims: zdi, místnosti, dveře, okna, střechy, schody, nábytek. |
