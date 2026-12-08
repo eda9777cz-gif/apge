@@ -4066,3 +4066,18 @@ zvětší sám celočíselně metodou nejbližšího souseda (nejvíc na 256 px)
 z náhledu editoru (ty se jen zmenšují). Náhled je v mezipaměti jako ostatní.
 **Ověření:** funkce otestována samostatně na Linuxu (16px šachovnice → 256 px, ostrá hrana mezi pixely). Celý dok
 na Linux binárce neběží (chybí třída APGEFileMenu). Neověřeno v GUI. Vydáno jako 2026.12.86 (jen GitHub).
+
+## ADR-401: Oprava rozbitého textu u projektů z Godotu (kerning ve fallback textovém serveru) (2026-12-08)
+
+**Zadání:** po portu projektu z Godotu se občas rozbije text – písmena a slova se překrývají („comedAlly“, „PHOSENSITIVITY“).
+**Příčina:** APGE se staví s textovým serverem Fallback (`module_text_server_adv_enabled=no`). Jeho
+`_font_get_kerning` bere hodnotu z `FT_Get_Kerning(..., FT_KERNING_DEFAULT)` jako pixely, ale FreeType ji vrací
+v 26.6 (1/64 px). U fontů s tabulkou `kern` byl kerning 64× větší (test: Liberation Serif 32 px, pár „AV“
+−256 px místo −4 px), proto se části řádku posunuly přes sebe. Upstream Godot to běžně nevidí, protože používá
+textový server Advanced (HarfBuzz).
+**Řešení:** patch `modules/text_server_fb/text_server_fb.cpp` v `apply_apge_native.py` – delta / 64 před dalším
+škálováním (MSDF, pevná velikost).
+**Ověření:** chyba změřena na Linux binárce (`font_get_kerning` = −256 pro „AV“); oprava jen přeložena (Windows build),
+neověřeno v GUI. Exportované hry: APGE nevydává vlastní šablony exportu – se šablonami Godotu (Advanced server)
+chyba nenastává.
+Vydáno jako 2026.12.87 (jen GitHub).

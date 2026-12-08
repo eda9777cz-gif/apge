@@ -129,3 +129,5 @@ Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti
 
 **Hotovo (8. 12. večer) – ADR-400 Content: ostré náhledy pixel artu** (2026.12.86): `_pixel_preview` v `content_browser/ui/cb_browser.gd` – textury < 256 px zvětšené nejbližším sousedem.
 
+**Hotovo (8. 12. večer) – ADR-401 rozbitý text u portů z Godotu** (2026.12.87): patch `text_server_fb.cpp` v `apply_apge_native.py` – kerning z FreeType / 64.
+
