@@ -3927,3 +3927,29 @@ snímek) + P1 (15) a P2 (19) prošly. P3 v cloudu vyžaduje Linux build s patche
 Neověřeno v GUI na Windows. Odloženo (P9 / P10): Bézierův a magnetický výběr, výběrová maska malováním, převod výběru na
 vektor, cage / liquify transformace, transformace více vrstev naráz.
 Vydáno jako 2026.12.78 (jen GitHub).
+
+## ADR-395: APGE Paint fáze P5 – barvy a filtry (2026-12-08)
+
+**Zadání:** pokračovat podle `docs/NAVRH_Paint.md` (P5: výběr barev, historie, palety, filtry s živým náhledem).
+**Filtry** (`core/pt_filters.gd`, menu **Filter** po kategoriích, Ctrl+F = zopakovat poslední s posledními parametry):
+Blur – Gaussovo rozmazání (oddělitelné, 2 průchody), pohybové rozmazání; Enhance – maska rozostření (ostření: poloměr,
+síla, práh), medián 3 × 3 (odstranění šumu); Noise – přidat šum (barevný / jednobarevný, semínko); Adjust – úrovně
+(s histogramem), křivky (RGB + kanály R / G / B, editor `ui/pt_curve_edit.gd` s monotónní kubickou interpolací
+a histogramem, LUT 256 × 1), odstín / sytost / světlost (i Colorize), jas / kontrast, vyvážení barev (stíny / střední
+tóny / světla), desaturace, inverze, auto kontrast (0,5 % / 99,5 % jasu), posterizace, práh; Map – mapa přechodu
+(popředí → pozadí); Edge – detekce hran (Sobel), reliéf; Artistic – pixelizace, půltón. Každý filtr je průchod
+shaderem na GPU ze snímku vrstvy (náhled se vždy počítá z původních pixelů → bez ztráty kvality), výsledek se míchá
+s vrstvou podle výběru (měkký okraj = částečně). Bodové filtry s přímou alfou, sousedské s předem vynásobenými barvami.
+Okno filtru: posuvníky + číselná pole, živý náhled na plátně (přepínatelný), Apply / Cancel; Zpět.
+**Barvy:** popředí / pozadí (klik nebo X = prohodit, D = černá / bílá, Backspace = vyplnit pozadím), tvar selektoru
+(kolo, čtverec, kruh, OK HSL), posuvníky RGB / HSV / OK HSL na přání, historie posledních 20 barev tahů,
+palety – stejné předlohy jako Pixel Studio + vlastní palety v `<config editoru>/apge_palettes/*.gpl` (sdílené mezi
+projekty): přidat barvu (z předlohy vznikne vlastní kopie), nová paleta, import .gpl / .pal / .hex / .png, export,
+smazání, klik = popředí, pravé tlačítko = pozadí, Ctrl+klik = odebrat (`core/pt_palettes.gd`).
+**Ověření:** `tests/paint/paint_p5_test.gd` (37 kontrol: 8 bodových filtrů proti výpočtu na CPU, odstín, vyvážení,
+křivky, rozmazání, ostření, pohybové rozmazání, hrany, reliéf, pixelizace, půltón, medián, šum, auto kontrast, filtr
+ve výběru, Zpět, Ctrl+F, okno s náhledem / zrušením / Apply, okno Curves, prohození barev, historie, .gpl tam a zpět,
+vlastní paleta) + P1, P2, P4 prošly. Neověřeno v GUI na Windows.
+Odloženo (P11): Kuwahara, rozmazání objektivem, olejomalba, kapky, malé dlaždice, palettize / index colors, filtr jako
+vrstva / maska, správa barev ICC, 16 / 32bit, soft-proofing, selektory Advanced / Artistic / Digital Mixer, .kpl / .aco.
+Vydáno jako 2026.12.79 (jen GitHub).

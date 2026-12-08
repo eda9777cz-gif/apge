@@ -1,4 +1,4 @@
-# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76; P3 hotovo – ADR-393, 2026.12.77; P4 hotovo – ADR-394, 2026.12.78)
+# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76; P3 hotovo – ADR-393, 2026.12.77; P4 hotovo – ADR-394, 2026.12.78; P5 hotovo – ADR-395, 2026.12.79)
 
 > **Pro další model:** tento dokument je samostatný. Pracuj po fázích (P1 → P8), každou fázi dokonči celou
 > (kód, test, ADR v `DECISIONS.md`, build, vydání na GitHub podle `RELEASING.md`), teprve pak další. Kontext projektu:
@@ -40,7 +40,7 @@ Krita: kruh oblíbených štětců + barvy). Domovská obrazovka: nové dílo (r
 | **P2 Štětce ✅ (ADR-392, 2026.12.76)** | engine štětců: dab s tvarem (kruh, čtverec, textura), tvrdost, rozestup, rozptyl, rotace podle tahu, textura papíru, smudge (rozmazávání barvy), tok, stabilizátor (vážený průměr / lano), křivky tlaku; 25 předvoleb (tužka 2B, inkoustové pero, fix, airbrush, kulatý štětec, plochý štětec, akvarel, olej, uhel, křída, rozmazávač, blur, guma tvrdá / měkká, texturové štětce: tráva, listí, mraky, kámen, šum…); dok Štětce s náhledy tahu | každá předvolba má náhled; test dab / rozestup / tlak |
 | **P3 Vrstvy ✅ (ADR-393, 2026.12.77)** | vrstvy a skupiny, krytí, režimy prolnutí (Normal…Luminosity, jako ADR-298), alfa zámek, ořezová vrstva, masky (kreslení do masky), vrstva výplně, duplikace, sloučení, zploštění | test skládání proti referenci |
 | **P4 Výběry a transformace ✅ (ADR-394, 2026.12.78)** | obdélník, elipsa, laso, polygon, kouzelná hůlka, podle barvy, prolnutí okraje, pochodující mravenci; posun, měřítko, otočení, deformace (mřížka, perspektiva), zrcadlení; ořez plátna, změna velikosti | test výběr + transformace |
-| **P5 Barvy a filtry** | výběr barev (kolo, trojúhelník, HSV, hex), historie, palety (.gpl, sdílené s Pixel Studiem); filtry: rozmazání (Gauss, pohyb), ostření, šum, úrovně, křivky, odstín / sytost, jas / kontrast, barevné vyvážení, invertovat, posterizace, prahování; náhled živě | test filtrů na vzorovém obrázku |
+| **P5 Barvy a filtry ✅ (ADR-395, 2026.12.79)** | výběr barev (kolo, trojúhelník, HSV, hex), historie, palety (.gpl, sdílené s Pixel Studiem); filtry: rozmazání (Gauss, pohyb), ostření, šum, úrovně, křivky, odstín / sytost, jas / kontrast, barevné vyvážení, invertovat, posterizace, prahování; náhled živě | test filtrů na vzorovém obrázku |
 | **P6 Textury a hra** | režim dlaždicování (kreslení přes okraj, náhled 3 × 3 – jako Tiled mode ADR-381), export do `res://textures`, „Send to Materials“ (založí materiál), export pro 2D (PNG + Sprite2D / TextureRect), export UI (9-slice okraje) | test bezešvého okraje |
 | **P7 Formáty** | Krita .kra (zip: `maindoc.xml` + vrstvy) import / export, Photoshop .psd import (vrstvy, režimy) a export, WebP / JPG s kvalitou | test: soubor z Krity → vrstvy sedí |
 | **P8 Navíc** | referenční obrázky (plovoucí), zrcadlové kreslení, perspektivní pomocné čáry (1–3 úběžníky), pravítka, pop-up paleta, vlastní zkratky (jako fáze 4 Pixel Studia); později animace (časová osa, onion skin) a malování na 3D model (s Klay) |
@@ -74,6 +74,7 @@ nástroj musí mít; při práci odškrtávat zde.
 - **Barvy (P5):** selektory (kolo, trojúhelník, čtverec, Advanced, Artistic, Digital Mixer, MyPaint), palety (.kpl,
   .gpl, .aco), historie, pop-up paleta, správa barev (sRGB / lineární, profily ICC), hloubky 8 / 16 / 32-bit float
   (HDR), soft-proofing, filtry barev.
+- **Hotovo v P5 (ADR-395):** filtry Gauss, pohyb, maska rozostření, medián, přidat šum, úrovně, křivky, odstín / sytost / světlost (+ colorize), jas / kontrast, vyvážení barev, desaturace, inverze, auto kontrast, posterizace, práh, mapa přechodu, hrany, reliéf, pixelizace, půltón; živý náhled, opakování Ctrl+F; barvy: popředí / pozadí, kolo / čtverec / kruh / OK HSL, posuvníky, historie, palety .gpl / .pal / .hex / .png (vlastní sdílené). **Zbývá (P11):** Kuwahara, objektiv, olejomalba, raindrops, small tiles, palettize / index colors, filtr jako vrstva / maska, selektory Advanced / Artistic / Digital Mixer / MyPaint, .kpl / .aco, ICC, 16 / 32bit, soft-proofing.
 - **Filtry (P5, P11):** rozmazání (Gauss, pohyb, objektiv, Kuwahara), ostření (unsharp), detekce hran, emboss,
   šum (přidat, odstranit, median), úpravy (úrovně, křivky, HSV, barevné vyvážení, jas / kontrast, desaturace,
   posterizace, prahování, gradient map, palettize, inverze, auto-kontrast), umělecké (halftone, index colors,
