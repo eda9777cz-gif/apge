@@ -4055,3 +4055,14 @@ otočení 90°, úprava uzlů, styl, pořadí, mazání / Zpět, štětec odmít
 + regrese Paint P1, P2, P4, P5, P6, tablet, home prošly (P3 1 známá chyba jen na staré Linux binárce bez patche ADR-393).
 Snímky z Linuxu. Neověřeno v GUI na Windows. Vydáno jako 2026.12.84 (jen GitHub).
 **Oprava (8. 12. 16:20, 2026.12.85):** na menší obrazovce byla lišta voleb uříznutá (Smoothing) a 24 nástrojů natáhlo okno pod hlavní panel Windows (spodní vrstva nešla vidět ani po posunu). Lišta voleb se teď zalamuje do více řádků (`_flowify`: popisek + ovládací prvek drží pohromadě, ikony pohledu vpravo zvlášť), lišta nástrojů se posouvá (ScrollContainer). Ověřeno snímkem v okně 1100 × 650 (Linux); neověřeno v GUI na Windows.
+
+## ADR-400: Content – ostré náhledy pixel artu (2026-12-08)
+
+**Zadání:** „uprav, aby v Content byly pixel art obrázky hezky crisp a ne takto rozmazané“.
+**Příčina:** náhled editoru (EditorResourcePreview) malé obrázky zvětšuje plynulou interpolací, takže 16–64px
+pixel art je na dlaždici rozmazaný.
+**Řešení** (`content_browser/ui/cb_browser.gd` `_pixel_preview`): textury menší než 256 px (kromě SVG / EXR / HDR) prohlížeč
+zvětší sám celočíselně metodou nejbližšího souseda (nejvíc na 256 px) a použije jako ikonu; větší obrázky dál
+z náhledu editoru (ty se jen zmenšují). Náhled je v mezipaměti jako ostatní.
+**Ověření:** funkce otestována samostatně na Linuxu (16px šachovnice → 256 px, ostrá hrana mezi pixely). Celý dok
+na Linux binárce neběží (chybí třída APGEFileMenu). Neověřeno v GUI. Vydáno jako 2026.12.86 (jen GitHub).
