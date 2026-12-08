@@ -89,6 +89,7 @@ nástroj musí mít; při práci odškrtávat zde.
   storyboard docker, audio stopa, export do SpriteFrames / PNG sekvence / GIF / videa (FFmpeg, kde dostupné).
 - **Soubory (P7):** .kra (plně), .ora, .psd (vrstvy, masky, režimy, styly), PNG / JPG / WebP / TIFF / EXR / HEIF
   (dle podpory Godotu), import PDF / SVG, export layers, batch export, šablony dokumentů, autosave a obnova.
+- **Hotovo mimo fáze (ADR-397):** tablet tester, nastavení křivky tlaku (globální, sdílené s Klay a Landscape), výběr ovladače, senzory náklonu → úhel / velikost.
 - **Ostatní (P8, P11):** recorder (záznam postupu), session / autosave, skripty (GDScript místo Pythonu),
   vlastní zkratky a profily (Krita / Photoshop / Paint Tool SAI), tablet tester, nastavení křivky tlaku,
   dokovací panely (Brush Presets, Layers, Tool Options, Advanced Color, History, Snapshot, Overview, Reference,

@@ -47,6 +47,10 @@
 
 ![Paint – dlaždicování](docs/images/paint-tiling.jpg)
 
+**Tablet Settings** (křivka tlaku pera sdílená Paintem, Klay a Landscape, výběr ovladače, tester):
+
+![Paint – tablet](docs/images/paint-tablet.jpg)
+
 ## Funkce
 
 **Editor**

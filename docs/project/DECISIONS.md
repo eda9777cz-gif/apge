@@ -3976,3 +3976,32 @@ s mapami a metadaty, Sprite2D, TextureRect, StyleBoxTexture a NinePatchRect s ok
 Neověřeno v GUI na Windows.
 Odloženo: export vrstev jako sady PNG, atlas spritů, dlaždicování výběrů a transformací, pracovní prostory (P8).
 Vydáno jako 2026.12.80 (jen GitHub).
+
+## ADR-397: Tlak pera z grafických tabletů a pen displejů + stabilizace (Paint, Klay, Landscape) (2026-12-08)
+
+**Zadání:** „implementuj pressure sensitivity pro dotykové obrazovky (grafické tablety)“; uživatel zvolil Paint, Klay
+malování, Landscape, přidat i stabilizaci; okno nastavení s křivkou tlaku, výběrem ovladače, testerem a náklonem pera.
+**Opravené chyby v Paintu:** stisk pera ještě nenese tlak → tah začínal kapkou v plné velikosti; teď začíná až prvním
+pohybem (`PtCanvas._pending`, ťuknutí bez pohybu = jeden otisk s posledním tlakem, klik myší = plný). Nulový tlak
+pera se bral jako plný (`mm.pressure > 0 ? … : 1.0`) → u pera je 0 nejslabší stopa. Guma na druhém konci pera funguje
+i při začátku tahu. Pero se rozpozná podle tlaku mezi 0 a 1, náklonu nebo gumy (`PtTablet.is_pen`).
+**Globální křivka tlaku** (`paint/core/pt_tablet.gd`, nastavení editoru `apge/tablet/pressure_curve`; mimo editor
+`user://apge_tablet.cfg`): editor křivky (PtCurveEdit, monotónní kubická) + předvolby Linear / Soft / Very soft / Hard /
+S-curve / Minimum 20 %; sdílí ji Paint, Klay (`klay/core/klay_tablet.gd`) i Landscape (C++ `_load_pressure_curve`,
+tabulka 257 hodnot). Okno **Paint › Settings › Tablet Settings**: křivka, **ovladač** (Default / Windows Ink / Wintab /
+Off – `interface/editor/input/tablet_driver`, přepne hned přes `DisplayServer.tablet_set_current_driver`), **tester**
+(tahy s šířkou podle tlaku, pruh surového a výsledného tlaku, ukazatel náklonu, guma, text). Stavový řádek Paintu
+ukazuje „Pen NN %“ / „Mouse“.
+**Náklon pera v Paintu:** volby štětce (F5) „Pen tilt → angle“ (otisk natočený podle směru náklonu – kaligrafie, plochý
+štětec) a „Pen tilt → size“ (položené pero = větší stopa – stínování bokem tuhy); ukládají se s předvolbou.
+**Klay:** malování – „Pressure → size / opacity / size + opacity“ (krytí se v jednom tahu nesčítá, drží nejvyšší),
+stabilizace 0–10 (štětec se ke kurzoru jen přibližuje, po puštění se tah dotáhne), první otisk pera až s pohybem;
+sochání – „Pen pressure → strength“ + Stabilizer.
+**Landscape (C++ `apge_terrain_editor`):** v sekci Brush „Pressure → strength“ (výchozí zapnuto), „→ radius“, Stabilizer
+0–10; síla / poloměr se násobí tlakem po křivce (i rozsyp a streamovaný terén); guma pera = obrácený štětec (jako Shift);
+první dotek pera až s pohybem.
+**Ověření:** `tests/paint/paint_tablet_test.gd` (18 kontrol se simulovanými událostmi pera: bez kapky na začátku,
+tenká / široká stopa podle tlaku, tlak 0, tvrdá křivka, guma pera, klik myší, náklon → úhel, okno, ovladače,
+předvolba, uložení křivky, tester), `tests/klay/klay_tablet_test.gd` (10 kontrol) + staré testy Paint P1, P2 a Klay
+paint / sculpt prošly. Landscape: jen překlad (Windows build), chování neověřeno. Skutečný tablet neověřen v GUI.
+Vydáno jako 2026.12.81 (jen GitHub).
