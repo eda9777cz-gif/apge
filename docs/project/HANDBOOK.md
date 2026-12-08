@@ -143,7 +143,7 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 86 (PC), GitHub 2026.12.84; ADR poslední 399; před buildem vydání nastavit module/apge_release_version.gen.h).
+Číslo N roste (poslední použité: 86 (PC), GitHub 2026.12.85; ADR poslední 399; před buildem vydání nastavit module/apge_release_version.gen.h).
 
 ---
 

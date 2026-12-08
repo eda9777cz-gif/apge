@@ -4054,3 +4054,4 @@ ostrá hrana při 16× – přechod 1 px obrazovky, pero s hladkým uzlem, voln�
 otočení 90°, úprava uzlů, styl, pořadí, mazání / Zpět, štětec odmítnut, .ora tam a zpět, SVG, převod na pixely)
 + regrese Paint P1, P2, P4, P5, P6, tablet, home prošly (P3 1 známá chyba jen na staré Linux binárce bez patche ADR-393).
 Snímky z Linuxu. Neověřeno v GUI na Windows. Vydáno jako 2026.12.84 (jen GitHub).
+**Oprava (8. 12. 16:20, 2026.12.85):** na menší obrazovce byla lišta voleb uříznutá (Smoothing) a 24 nástrojů natáhlo okno pod hlavní panel Windows (spodní vrstva nešla vidět ani po posunu). Lišta voleb se teď zalamuje do více řádků (`_flowify`: popisek + ovládací prvek drží pohromadě, ikony pohledu vpravo zvlášť), lišta nástrojů se posouvá (ScrollContainer). Ověřeno snímkem v okně 1100 × 650 (Linux); neověřeno v GUI na Windows.
