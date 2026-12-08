@@ -1,19 +1,83 @@
-# APGE – Arnie Production Game Engine
+<p align="center">
+  <img src="docs/images/logo.png" alt="APGE – Arnie Production Game Engine" width="420">
+</p>
 
-Herní engine postavený na upraveném Godotu 4.7.2: obří otevřené světy, AAA vizuál a vestavěné nástroje
-(World/Landscape, Brikk – budovy, Klay – modely, Pixel Studio – pixel art, Megascans).
+<p align="center">
+  <b>Herní engine pro velké otevřené světy s vestavěnými studii na modely, budovy, pixel art, malování a filmové scény.</b><br>
+  Postavený na upraveném Godotu 4.7.2 (Vulkan) – jeden soubor <code>APGE.exe</code>, nic dalšího se neinstaluje.
+</p>
+
+<p align="center">
+  <a href="https://github.com/eda9777cz-gif/apge/releases/latest"><b>⬇ Stáhnout nejnovější verzi</b></a> ·
+  <a href="#funkce">Funkce</a> ·
+  <a href="#nástroje">Nástroje</a> ·
+  <a href="#instalace">Instalace</a> ·
+  <a href="#dokumentace">Dokumentace</a>
+</p>
+
+![APGE](docs/images/splash.jpg)
+
+## Snímky
+
+| Knihovna nástrojů | Paint – malování ve stylu Krity |
+|---|---|
+| ![Tools Library](docs/images/tools-library.jpg) | ![Paint](docs/images/paint.jpg) |
+| **Pixel Studio – pixel art jako Aseprite** | **Správce projektů** |
+| ![Pixel Studio](docs/images/pixel-studio.jpg) | ![Project Manager](docs/images/project-manager.jpg) |
+
+![Editor](docs/images/editor.jpg)
+
+## Funkce
+
+**Editor**
+- Moderní tmavý vzhled ve stylu Unreal Engine 5, vlastní ikony, přehledné panely a karty.
+- **Prohlížeč obsahu** místo FileSystemu: strom složek, oblíbené, kolekce, filtry, náhledy modelů a textur, Content Drawer (Ctrl+Space) a příkazový řádek Cmd.
+- **Správce projektů**: karty projektů, filtry All / Recent / Favorites, detail projektu, šablony (3D, 2D, Mobile, Web).
+- Hra se spouští v samostatném okně, aktualizace enginu jedním klikem (Tools → Check for updates).
+
+**Svět a vykreslování**
+- Obří otevřené světy: terén s malováním a sochařením (Landscape), mapa světa, streamování oblastí.
+- Generátor světa: biomy, porost, počasí a barva vody podle biomu, létající ostrovy a jeskyně.
+- Silnice s pruhy, čarami, chodníky, obrubníky a značením.
+- AAA vizuál na Vulkanu: DDGI (globální osvětlení paprsky), Bake Lighting (lightmapy + sondy odrazů), paralaxní mapování (POM) se stíny reliéfu, podpovrchový rozptyl a lom světla, interiéry za okny, decaly, vítr ve vegetaci a tráva, occlusion culling, rychlé paralelní načítání scén.
+
+## Nástroje
+
+Všechny nástroje jsou zabudované v enginu a otevírají se z karty **Tools**:
+
+| Nástroj | Co umí |
+|---|---|
+| **Paint** | Malování ve stylu Krity: štětce s tlakem pera, vlastní štětce z obrázků, vrstvy, OpenRaster (.ora), export PNG / JPG / WebP. Další fáze: všechny funkce Krity. |
+| **Pixel Studio** | Pixel art jako Aseprite: vrstvy, snímky, tagy, paleta, inkousty (Shading, Lock Alpha…), transformace s RotSprite, tilemapy, slices, Tiled mode, import sprite sheetu, soubory .aseprite. |
+| **Klay** | Low-poly modely z kostek a sítí, sochaření, malování na model, kosti a animace. |
+| **Brikk** | Budovy a interiéry jako v The Sims: zdi, místnosti, dveře, okna, střechy, schody, nábytek. |
+| **Materials** | Textury z fotek, bezešvé textury, normály / drsnost / AO, vrstvy terénu. |
+| **Megascans** | Import Quixel Megascans a Fab: hotové scény s materiály, kolizemi a porostem. |
+| **World** | Velká mapa světa, terén, oblasti a streamování. |
+| **Sky** | Oblohy s volumetrickými mraky, sluncem, měsícem a hvězdami, zapečení do jedné textury. |
+| **Particles** | Oheň, kouř, déšť, jiskry a magie z předvoleb a jednoduchých modulů. |
+| **Cutscenes** | Filmové scény: záběry kamer, časová osa, dialogy, zvuk, export videa. |
+| **Story** | Úkoly, větvené dialogy s dabingem, NPC a spouštěcí zóny. |
+| **UI Theme** *(beta)* | Jednotný vzhled menu a HUD s hotovými obrazovkami. |
+| **Vehicles** *(beta)* | Auta jako v GTA: řízení, poškození, světla, zvuky a provoz. |
+| **Food Chain** *(beta)* | Zvířata, potravní řetězec a simulace populace. |
 
 ## Instalace
 
-Stáhni **APGE-Setup-<verze>.exe** z [Releases](https://github.com/eda9777cz-gif/apge/releases/latest) a spusť ho.
+Stáhni **APGE-Setup-&lt;verze&gt;.exe** z [Releases](https://github.com/eda9777cz-gif/apge/releases/latest) a spusť ho.
 Instaluje se pro aktuálního uživatele (bez admin práv) se zástupci na Ploše a ve Startu; odinstalace v Nastavení › Aplikace.
 
 ## Aktualizace
 
-V enginu: karta **Tools → Check for updates**. Nová verze se stáhne a vymění bez reinstalace (stačí restart).
+V enginu: karta **Tools → Check for updates**, nebo **Update Now** ve správci projektů. Nová verze se stáhne
+a vymění bez reinstalace (stačí restart).
 
 ## Dokumentace
 
 - [Příručka projektu (pro vývojáře a AI modely)](docs/HANDBOOK.md)
 - [Vydávání nových verzí](docs/RELEASING.md)
 - [Kompletní dokumentace projektu](docs/project/APGE.md) · [rozhodnutí (ADR)](docs/project/DECISIONS.md)
+
+---
+
+APGE je postavený na [Godot Engine](https://godotengine.org) (licence MIT). Písmo Minecraft v Pixel Studiu: Craftron Gaming (100% free).

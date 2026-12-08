@@ -1,4 +1,4 @@
-# Předávací dokument – APGE (stav 6. 12. 2026, po ADR-372)
+# Předávací dokument – APGE (stav 8. 12. 2026, po ADR-391)
 
 Pro další model / sezení. Kompletní kontext je v `docs/HANDBOOK.md` (co je APGE, kde je kód, build, nasazení,
 pravidla), `docs/RELEASING.md` (vydání), `docs/APGE.md` (živý stav) a `docs/DECISIONS.md` (všechna ADR).
@@ -73,6 +73,18 @@ Aktuální `APGE.exe` na PC = **2026.12.55** (build N=71, md5 7449f4fb…; na Gi
 
 **Hotovo (6. 12. 23:29–23:30) – ADR-372:** pád po exportu z Klay (Landscape ghost), nový generátor hloubky z fotky; 2026.12.59, vydáno na GitHub (ADR-367–372). **Další (zadání 23:39–23:41, odpovědi):** prohlížeč obsahu ve stylu UE – nahradí FileSystem; strom složek + mřížka dlaždic, filtry a hledání, kolekce a oblíbené, velikost dlaždic + seznam; statické náhledy modelů a textur v dlaždicích; prompt pro Gemini na ikony + jejich zapojení, až je uživatel pošle.
 
+**Hotovo (7. 12. 0:13–0:28) – ADR-373:** ikony editoru ze sady Gemini (761 nahrazeno, 106 ikon nástrojů zatím nezapojeno; chybí listy 14, 15, 28–38). 2026.12.60, nevydáno. **Další (zadání 0:28):** UI editoru modernější a čistší k novým ikonám; pak prohlížeč obsahu ve stylu UE.
+
+**Hotovo (7. 12. 0:28–1:05) – ADR-374, 375:** vzhled UE5 + spodní lišta (Content Drawer, Cmd); prohlížeč obsahu ve stylu UE místo FileSystemu. 2026.12.61 (N=77), nevydáno na GitHub (ADR-373–375). Uživatel pak chtěl vypnout PC (vypnuto přes Start › Napájení). **Otevřené:** zbytek ikon (listy 14, 15, 28–38 z Gemini; 106 ikon nástrojů zapojit), ověření v GUI na Windows.
+
+**Hotovo (7. 12. 20:09–20:40) – ADR-376:** FileSystem natvrdo pryč (vypnutý dok), Content první záložka, celá nabídka FileSystemu na pravém tlačítku prohlížeče. 2026.12.62 (N=78), nevydáno na GitHub (ADR-373–376).
+
+**Hotovo (7. 12. 21:20–21:30) – ADR-377:** Pixel Studio jako Aseprite – výběr bez výplně (mravenci, úchyty), inkoust Shading, pozadí. 2026.12.63 (N=79), nevydáno na GitHub (ADR-373–377).
+
+**Hotovo (7. 12. 22:10) – ADR-378:** šachovnice podle zoomu; 2026.12.64 (N=80). **Další (zadání 22:15):** „přidej veškeré funkce Aseprite, aby programy byly prakticky identické co se funkčnosti týče“ – rozsah a pořadí upřesnit s uživatelem.
+
+**Rozpracováno – Pixel Studio jako Aseprite (zadání 22:15, odpovědi):** pořadí fází: 1 transformace a úpravy (ADR-379, hotovo, 2026.12.65), 2 nástroje a inkousty (ADR-380, hotovo, 2026.12.66), 3 tilemapy a slices (+ Tiled mode, import sprite sheetu, okno Preview; ADR-381, hotovo, 2026.12.67), 4 klávesové zkratky přesně jako Aseprite + okno pro vlastní. Vrstvy a timeline (skupiny, opacity / blend, linked cels, reference) uživatel zatím nevybral.
+
 Pozn. (5. 12.): cloudový strom byl ve stavu ADR-332 – na začátku sezení se celé `tools/engine_build/apge_native` a `tests/` stáhly z PC a znovu se spustil `apply_apge_native.py` (opraven druhý patch ADR-361, viz ADR-366); Windows build pak běžel celý.
 
 ## 4. UI Theme (ADR-364, 365) – hotovo, co vědět
@@ -99,3 +111,6 @@ Uživatel chce, aby další model pokračoval v nedokončených pracích. Podle 
 - **DDGI (ADR-345)** – čeká na test uživatele na RTX; po hlášení ladit.
 - Chyby, které uživatel nahlásí z GUI testů posledních vydání (ADR-347–365).
 Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti.
+
+
+**Rozpracováno – APGE Paint (8. 12.):** návrh `docs/NAVRH_Paint.md` (fáze P1–P12, úplný seznam funkcí Krity v sekci 4b). Hotovo P1 + vlastní štětce (ADR-391, 2026.12.75). Další: P2 štětce (engine štětců, 25 předvoleb z `paint/brushes/`, smudge, stabilizátor, editor štětců). Grafika z Gemini je v `paint/icons`, `paint/brushes`, `paint/art`. Vydávat jen na GitHub (uživatel 8. 12.), před buildem zvýšit `module/apge_release_version.gen.h`.
