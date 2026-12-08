@@ -3895,3 +3895,35 @@ nová vrstva + okamžitý tah, rozložení okna) + P1 (15) + P2 (19) prošly. Ne
 Odloženo: pass-through skupin, vrstvové styly, filtrové / klonové / souborové vrstvy (P10), Zpět / Znovu pro
 strukturu vrstev (zatím jen pixely), náhledy vrstev se aktualizují živě.
 Vydáno jako 2026.12.77 (jen GitHub).
+
+## ADR-394: APGE Paint fáze P4 – výběry a transformace (2026-12-08)
+
+**Zadání:** pokračovat podle `docs/NAVRH_Paint.md` (P4: výběry, transformace, ořez a změna velikosti plátna, sekce 4b).
+**Výběr** = maska v GPU vrstvě dokumentu (`PtDocument.selection`, PtLayer mimo seznam vrstev; bílá = vybráno, měkký okraj
+= částečně). Nový `core/pt_select.gd`: tvar se vykreslí do pomocné vrstvy (mnohoúhelník, vyhlazení hran = 4 posunuté
+průchody), volitelně prolnutí (Gauss) a kombinace s výběrem podle režimu – nahradit / přidat (Shift) / ubrat (Alt) /
+průnik (Shift+Alt). Nástroje: obdélník (R), elipsa (J), laso (L), mnohoúhelník (Y; dvojklik / Enter / klik na první
+bod), kouzelná hůlka (W; podobnost barvy na GPU, souvislá oblast řádkovým vyplňováním na CPU), podle barvy (celý obraz);
+tolerance, vzorek z vrstvy / ze všech vrstev, prolnutí, vyhlazení. Menu **Select**: vše (Ctrl+A), zrušit (Ctrl+Shift+A,
+Ctrl+D, klik bez tažení), inverze (Ctrl+I), podle alfy vrstvy, zvětšit / zmenšit (max / min ve dvou průchodech),
+ohraničení, prolnutí, vyhlazení. Pochodující mravenci = shader na okraji masky (pruhy v pohybu). Výběr má Zpět / Znovu.
+**Ořez výběrem:** tahy všech štětců (i rozmazání, blur, zámek alfy), výplň a guma se ořezávají ve shaderu vrstvy
+(`PtLayer.COMMON` – `use_sel`, `sel_tex`; měkký okraj výběru = měkký okraj tahu). Edit: vyjmout / kopírovat /
+kopírovat sloučené / vložit jako novou vrstvu (na stejné místo; jinak obrázek ze systémové schránky), vyplnit barvou
+(Shift+Backspace), smazat (Del).
+**Transformace** (`core/pt_transform.gd`, nástroj Transform Ctrl+T, Move T): obsah vrstvy (s výběrem jen vybrané
+pixely) se rozdělí na plovoucí část a zbytek; náhled = zbytek + plovoucí část nakreslená mřížkou 16 × 16
+čtyřúhelníků na GPU (bez ztráty kvality až do Apply). Režimy: volná (posun uvnitř, měřítko rohy / hranami se Shift
+pro poměr, otočení tažením venku se Shift po 15°), perspektiva (4 rohy volně – homografie), warp (mřížka 4 × 4).
+Zrcadlení, otočení o 90°, šipky = posun po 1 / 10 px, Enter použít, Esc zrušit; výběr se posune s obsahem.
+Layer: Transform, zrcadlit, otočit vrstvu.
+**Celý obraz** (menu **Image**, nástroj Crop C): ořez tažením (úchyty, ztmavené okolí), ořez na výběr, oříznout na obsah,
+změna velikosti obrazu (Lanczos / Bicubic / Bilinear / Nearest, poměr stran), velikost plátna (kotva 3 × 3), otočení 90° /
+180°, zrcadlení – vrstvy, masky i výběr; Zpět ukládá stav celého dokumentu.
+**Ověření:** `tests/paint/paint_p4_test.gd` (43 kontrol: tvary a režimy, Zpět výběru, zvětšit / zmenšit / ohraničení /
+prolnutí / inverze, ořez tahu, výplň, mazání, hůlka a podle barvy s tolerancí, podle alfy, transformace – posun, měřítko,
+otočení, zrcadlení, perspektiva, warp, zrušení, s výběrem, kopírovat / vložit, ořez / velikost / plátno / otočení se Zpět,
+snímek) + P1 (15) a P2 (19) prošly. P3 v cloudu vyžaduje Linux build s patchem ADR-393 (starý build: 1 kontrola).
+Neověřeno v GUI na Windows. Odloženo (P9 / P10): Bézierův a magnetický výběr, výběrová maska malováním, převod výběru na
+vektor, cage / liquify transformace, transformace více vrstev naráz.
+Vydáno jako 2026.12.78 (jen GitHub).

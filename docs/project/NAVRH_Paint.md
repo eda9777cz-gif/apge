@@ -1,4 +1,4 @@
-# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76; P3 hotovo – ADR-393, 2026.12.77)
+# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76; P3 hotovo – ADR-393, 2026.12.77; P4 hotovo – ADR-394, 2026.12.78)
 
 > **Pro další model:** tento dokument je samostatný. Pracuj po fázích (P1 → P8), každou fázi dokonči celou
 > (kód, test, ADR v `DECISIONS.md`, build, vydání na GitHub podle `RELEASING.md`), teprve pak další. Kontext projektu:
@@ -39,7 +39,7 @@ Krita: kruh oblíbených štětců + barvy). Domovská obrazovka: nové dílo (r
 | **P1 Kostra ✅ (ADR-391, 2026.12.75)** | plugin + karta Paint, domovská obrazovka, nové dílo, plátno s dlaždicemi, zoom / posun / otočení, 1 kulatý štětec s tlakem (velikost + krytí), guma, kapátko, Zpět / Znovu, uložení .ora + export PNG | test: tah přes 3 dlaždice, tlak mění šířku, .ora uloží a načte stejné pixely |
 | **P2 Štětce ✅ (ADR-392, 2026.12.76)** | engine štětců: dab s tvarem (kruh, čtverec, textura), tvrdost, rozestup, rozptyl, rotace podle tahu, textura papíru, smudge (rozmazávání barvy), tok, stabilizátor (vážený průměr / lano), křivky tlaku; 25 předvoleb (tužka 2B, inkoustové pero, fix, airbrush, kulatý štětec, plochý štětec, akvarel, olej, uhel, křída, rozmazávač, blur, guma tvrdá / měkká, texturové štětce: tráva, listí, mraky, kámen, šum…); dok Štětce s náhledy tahu | každá předvolba má náhled; test dab / rozestup / tlak |
 | **P3 Vrstvy ✅ (ADR-393, 2026.12.77)** | vrstvy a skupiny, krytí, režimy prolnutí (Normal…Luminosity, jako ADR-298), alfa zámek, ořezová vrstva, masky (kreslení do masky), vrstva výplně, duplikace, sloučení, zploštění | test skládání proti referenci |
-| **P4 Výběry a transformace** | obdélník, elipsa, laso, polygon, kouzelná hůlka, podle barvy, prolnutí okraje, pochodující mravenci; posun, měřítko, otočení, deformace (mřížka, perspektiva), zrcadlení; ořez plátna, změna velikosti | test výběr + transformace |
+| **P4 Výběry a transformace ✅ (ADR-394, 2026.12.78)** | obdélník, elipsa, laso, polygon, kouzelná hůlka, podle barvy, prolnutí okraje, pochodující mravenci; posun, měřítko, otočení, deformace (mřížka, perspektiva), zrcadlení; ořez plátna, změna velikosti | test výběr + transformace |
 | **P5 Barvy a filtry** | výběr barev (kolo, trojúhelník, HSV, hex), historie, palety (.gpl, sdílené s Pixel Studiem); filtry: rozmazání (Gauss, pohyb), ostření, šum, úrovně, křivky, odstín / sytost, jas / kontrast, barevné vyvážení, invertovat, posterizace, prahování; náhled živě | test filtrů na vzorovém obrázku |
 | **P6 Textury a hra** | režim dlaždicování (kreslení přes okraj, náhled 3 × 3 – jako Tiled mode ADR-381), export do `res://textures`, „Send to Materials“ (založí materiál), export pro 2D (PNG + Sprite2D / TextureRect), export UI (9-slice okraje) | test bezešvého okraje |
 | **P7 Formáty** | Krita .kra (zip: `maindoc.xml` + vrstvy) import / export, Photoshop .psd import (vrstvy, režimy) a export, WebP / JPG s kvalitou | test: soubor z Krity → vrstvy sedí |
@@ -62,6 +62,7 @@ nástroj musí mít; při práci odškrtávat zde.
   pomocníci (assistant tool), měřítko (measure), referenční obrázky, text (vektorový, SVG), vektorové tvary a úprava uzlů
   (shape edit / select), kaligrafie, transformace (volná, perspektiva, warp, cage, liquify, mesh), posun, ořez,
   mřížka / perspektiva (grid tool), lupa, posun pohledu.
+- **Hotovo v P4 (ADR-394):** výběry obdélník, elipsa, polygon, laso, souvislá oblast (hůlka), podobná barva, přidat / ubrat / průnik, prolnutí, zvětšit / zmenšit, ohraničení, vyhlazení, inverze, podle alfy, mravenci, ořez tahů výběrem; nástroje posun (Move), transformace volná / perspektiva / warp (mřížka 4 × 4), zrcadlení, otočení, ořez (Crop); Image: změna velikosti obrazu a plátna, ořez na výběr / obsah, otočení, zrcadlení; schránka (vyjmout, kopírovat, kopírovat sloučené, vložit jako vrstvu). **Zbývá (P9 / P10):** Bézierův a magnetický výběr, výběrová maska malováním, globální výběrová maska, převod výběru na vektor, transformace cage / liquify / mesh s více body, transformační maska, transformace více vrstev naráz.
 - **Výběry (P4):** obdélník, elipsa, polygon, laso, souvislá oblast (hůlka), podobná barva, Bézier, magnetický,
   přidat / ubrat / průnik, prolnutí, zvětšit / zmenšit, ohraničení, vyhladit, inverze, výběrová maska (malování
   výběru), globální výběrová maska, převod výběru na vektor.
