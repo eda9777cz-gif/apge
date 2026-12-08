@@ -51,6 +51,10 @@
 
 ![Paint – tablet](docs/images/paint-tablet.jpg)
 
+**Paint – úvodní obrazovka** (nové dílo z karet, nedávná díla s náhledy):
+
+![Paint – úvod](docs/images/paint-home.jpg)
+
 ## Funkce
 
 **Editor**

@@ -4022,3 +4022,4 @@ Nedávná díla mimo editor v `user://apge_paint.cfg`, seznam až 24 položek.
 soubor, hledání, odebrání, tlačítko zpět, 6 karet nového díla, karta Texture, nové dílo ze schránky) + P1 a tablet
 prošly; snímek. Neověřeno v GUI na Windows. Grafika z Gemini (pás, 6 karet, prázdný stav) se doplní, až ji uživatel pošle.
 Vydáno jako 2026.12.82 (jen GitHub).
+**Doplněno (8. 12. 15:20):** grafika z Gemini zapojena – `paint/art/home_hero.jpg` (1728 × 576), `home_concept / texture / sprite / ui / custom / clipboard.jpg` (list 3 × 2 rozřezaný podle mezer, 640 × 400), `home_empty.png` (pozadí přebarvené na #161618); vydáno jako 2026.12.83.
