@@ -4081,3 +4081,14 @@ textový server Advanced (HarfBuzz).
 neověřeno v GUI. Exportované hry: APGE nevydává vlastní šablony exportu – se šablonami Godotu (Advanced server)
 chyba nenastává.
 Vydáno jako 2026.12.87 (jen GitHub).
+
+## ADR-402: Tools – průběh stahování aktualizace (2026-12-08)
+
+**Zadání:** „když se stahuje update v Tools, ať se ukazuje, kolik se toho stáhlo“.
+**Řešení:** `tools_hub/core/th_updater.gd` během stahování každou čtvrtsekundu čte `HTTPRequest.get_downloaded_bytes()`
+a velikost (`get_body_size()`, jinak velikost balíku z GitHubu); nový signál `progress_changed(done, total)` a text
+„Downloading 2026.12.N… 37.0 / 86.0 MB (43 %)“ (`progress_text`). `tools_hub/ui/th_screen.gd`: pod textem tenký
+ukazatel průběhu v barvě akcentu, viditelný jen při stahování.
+**Ověření:** `tests/tools_hub/updater_test.gd` (+3 kontroly: text průběhu, bez známé velikosti, signál s velikostí
+balíku) a `tools_hub_test.gd` prošly; snímek panelu. Skutečné stahování neověřeno v GUI – projeví se až u aktualizace
+na verzi po 2026.12.88 (průběh ukazuje už nainstalovaná verze). Vydáno jako 2026.12.88 (jen GitHub).

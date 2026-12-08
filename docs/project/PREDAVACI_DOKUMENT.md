@@ -131,3 +131,5 @@ Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti
 
 **Hotovo (8. 12. večer) – ADR-401 rozbitý text u portů z Godotu** (2026.12.87): patch `text_server_fb.cpp` v `apply_apge_native.py` – kerning z FreeType / 64.
 
+**Hotovo (8. 12. večer) – ADR-402 průběh stahování aktualizace** (2026.12.88): `th_updater.gd` `progress_changed`, `progress_text`, `_report_progress`; `th_screen.gd` `_upd_bar`, `_on_update_progress`; test `tests/tools_hub/updater_test.gd`.
+
