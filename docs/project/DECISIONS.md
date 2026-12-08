@@ -3853,3 +3853,45 @@ dotažení, vážený průměr, .gbr, editor otevře + mění štětec) + P1 tes
 `docs/images/paint-brushes.png`. Neověřeno v GUI na Windows (tablet, výkon smudge u velkých pláten).
 Odloženo do P9: režim wash (strop krytí v tahu), Color Smudge v režimu dulling, import .abr / .kpp, štítky štětců.
 Vydáno jako 2026.12.76 (jen GitHub).
+
+## ADR-393 APGE Paint – fáze P3: vrstvy (režimy prolnutí, skupiny, masky, ořez, zámek alfy, výplň) + opravy okna a nových vrstev (2026-12-08)
+Podle `docs/NAVRH_Paint.md` (P3; zadání uživatele „pokračuj“ 8. 12. 3:17). Během práce nahlásil uživatel rozbité okno
+Paint ve 2026.12.76 (screenshot 3:22) – opraveno v tomtéž vydání.
+- **Skládání** (`core/pt_compositor.gd`): SubViewport, který složí sourozence odspodu; každá položka čte dosud složený
+  obraz přes `hint_screen_texture` (před každou BackBufferCopy) a zapíše výsledek (blend_disabled, premultiplied).
+  18 režimů W3C: Normal, Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light,
+  Difference, Exclusion, Add, Subtract, Hue, Saturation, Color, Luminosity (ORA `svg:*`, Subtract `krita:subtract`).
+  Krytí, maska (r premultiplied = viditelnost), ořez (alfa nejbližší neořezové vrstvy pod ní, jako PSD), výplň.
+  První položka nečte záložní buffer (backdrop = průhledno).
+- **Engine (Godot) – ADR-393:** `TextureStorage::render_target_copy_to_back_buffer` nastavoval alfu zálohy vždy na 1 →
+  ve skupině byla průhledná místa neprůhledně černá. Patch v `apply_apge_native.py`: alfa na 1 jen u neprůhledných
+  render targetů (`!rt->is_transparent`). Hra (neprůhledný viewport) beze změny.
+- **Dokument** (`core/pt_document.gd`): plochý seznam `layers` (odspodu), skupina = PtLayer `kind = "group"`, potomci
+  (`layer.group`) leží souvisle pod ní (blok). Compositor pro kořen (s papírem) a pro každou skupinu (izolované
+  skládání; pass-through zatím ne). Přeskládá se 4 snímky po změně (`touch`, signál `painted` z vrstev; pořadí
+  SubViewportů Godot nezaručuje). Operace: `add_group` (Ctrl+G obalí aktivní), `add_fill`, `duplicate_layer` (i skupiny),
+  `add_mask` / `remove_mask` / `edit_mask`, `move_up` / `move_down` (jako Krita: do skupiny / ven ze skupiny),
+  `merge_down`, `flatten`, `remove_layer` (skupina i s potomky). `paint_target()` = maska nebo vrstva.
+  ORA: skupiny jako vnořené `<stack>`, `composite-op`, atributy `apge-clip`, `apge-alpha-lock`, `apge-fill`,
+  `apge-mask` (PNG masky), `apge-collapsed`.
+- **Plátno:** kreslí složený obraz (`doc.composite_texture()`); do masky kreslí šedí (bílá = vidět); **zámek alfy**
+  (`lock_dab`: rgb·(1−a) + barva·a·alfa ze snímku na začátku tahu; guma se zamčenou alfou nic nedělá); na skupinu
+  a výplň se kreslit nedá (hláška).
+- **UI panel vrstev:** režim prolnutí, zámek alfy, ořez, barva výplně, krytí; řádky s odsazením podle hloubky,
+  sbalení skupiny, oko, náhled vrstvy a masky (klik na masku = kreslit do masky), značky režimu / zámku / ořezu;
+  lišta: nová vrstva, skupina, výplň, maska, duplikovat, sloučit dolů, nahoru / dolů, smazat. Menu Layer rozšířeno.
+  Zkratky jako Krita: Ctrl+G, Ctrl+J, Ctrl+E sloučit dolů, Ctrl+Shift+E zploštit, Ctrl+PgUp / PgDn; **export se
+  přesunul na Ctrl+Alt+E**.
+- **Oprava okna (hlášeno 3:22):** lišta voleb štětce (od P2 širší) roztáhla celou obrazovku Paint a pravý panel
+  zmizel mimo okno. Lišta je teď ve ScrollContaineru (posun do strany), pravý panel se posouvá svisle, výběr barev
+  bez posuvníků RGB (zůstává kolo + hex). Test kontroluje, že se vše vejde do okna 1152 × 648.
+- **Oprava nových vrstev:** `PtLayer._render` přepínal na CLEAR_MODE_NEVER hned; když se do nové vrstvy kreslilo ve
+  stejném snímku, kdy vznikla, nikdy se nevymazala (na GPU uživatele mohla obsahovat smetí z paměti). Teď zůstává
+  CLEAR_MODE_ONCE z `_init` (RenderingServer ho po prvním vykreslení sám přepne).
+Ověření: `tests/paint/paint_p3_test.gd` (29 kontrol: 10 režimů proti výpočtu W3C na CPU, Luminosity, krytí, maska
+a kreslení do masky, ořez, zámek alfy, skupina – obalení, vložení, multiply uvnitř, krytí, posun do / ze skupiny,
+výplň, duplikace a smazání skupiny, .ora tam a zpět se vším, sloučit dolů, zploštit, průhledná místa ve skupině,
+nová vrstva + okamžitý tah, rozložení okna) + P1 (15) + P2 (19) prošly. Neověřeno v GUI na Windows.
+Odloženo: pass-through skupin, vrstvové styly, filtrové / klonové / souborové vrstvy (P10), Zpět / Znovu pro
+strukturu vrstev (zatím jen pixely), náhledy vrstev se aktualizují živě.
+Vydáno jako 2026.12.77 (jen GitHub).

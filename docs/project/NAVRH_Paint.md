@@ -1,4 +1,4 @@
-# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76)
+# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76; P3 hotovo – ADR-393, 2026.12.77)
 
 > **Pro další model:** tento dokument je samostatný. Pracuj po fázích (P1 → P8), každou fázi dokonči celou
 > (kód, test, ADR v `DECISIONS.md`, build, vydání na GitHub podle `RELEASING.md`), teprve pak další. Kontext projektu:
@@ -38,7 +38,7 @@ Krita: kruh oblíbených štětců + barvy). Domovská obrazovka: nové dílo (r
 |---|---|---|
 | **P1 Kostra ✅ (ADR-391, 2026.12.75)** | plugin + karta Paint, domovská obrazovka, nové dílo, plátno s dlaždicemi, zoom / posun / otočení, 1 kulatý štětec s tlakem (velikost + krytí), guma, kapátko, Zpět / Znovu, uložení .ora + export PNG | test: tah přes 3 dlaždice, tlak mění šířku, .ora uloží a načte stejné pixely |
 | **P2 Štětce ✅ (ADR-392, 2026.12.76)** | engine štětců: dab s tvarem (kruh, čtverec, textura), tvrdost, rozestup, rozptyl, rotace podle tahu, textura papíru, smudge (rozmazávání barvy), tok, stabilizátor (vážený průměr / lano), křivky tlaku; 25 předvoleb (tužka 2B, inkoustové pero, fix, airbrush, kulatý štětec, plochý štětec, akvarel, olej, uhel, křída, rozmazávač, blur, guma tvrdá / měkká, texturové štětce: tráva, listí, mraky, kámen, šum…); dok Štětce s náhledy tahu | každá předvolba má náhled; test dab / rozestup / tlak |
-| **P3 Vrstvy** | vrstvy a skupiny, krytí, režimy prolnutí (Normal…Luminosity, jako ADR-298), alfa zámek, ořezová vrstva, masky (kreslení do masky), vrstva výplně, duplikace, sloučení, zploštění | test skládání proti referenci |
+| **P3 Vrstvy ✅ (ADR-393, 2026.12.77)** | vrstvy a skupiny, krytí, režimy prolnutí (Normal…Luminosity, jako ADR-298), alfa zámek, ořezová vrstva, masky (kreslení do masky), vrstva výplně, duplikace, sloučení, zploštění | test skládání proti referenci |
 | **P4 Výběry a transformace** | obdélník, elipsa, laso, polygon, kouzelná hůlka, podle barvy, prolnutí okraje, pochodující mravenci; posun, měřítko, otočení, deformace (mřížka, perspektiva), zrcadlení; ořez plátna, změna velikosti | test výběr + transformace |
 | **P5 Barvy a filtry** | výběr barev (kolo, trojúhelník, HSV, hex), historie, palety (.gpl, sdílené s Pixel Studiem); filtry: rozmazání (Gauss, pohyb), ostření, šum, úrovně, křivky, odstín / sytost, jas / kontrast, barevné vyvážení, invertovat, posterizace, prahování; náhled živě | test filtrů na vzorovém obrázku |
 | **P6 Textury a hra** | režim dlaždicování (kreslení přes okraj, náhled 3 × 3 – jako Tiled mode ADR-381), export do `res://textures`, „Send to Materials“ (založí materiál), export pro 2D (PNG + Sprite2D / TextureRect), export UI (9-slice okraje) | test bezešvého okraje |
@@ -65,7 +65,8 @@ nástroj musí mít; při práci odškrtávat zde.
 - **Výběry (P4):** obdélník, elipsa, polygon, laso, souvislá oblast (hůlka), podobná barva, Bézier, magnetický,
   přidat / ubrat / průnik, prolnutí, zvětšit / zmenšit, ohraničení, vyhladit, inverze, výběrová maska (malování
   výběru), globální výběrová maska, převod výběru na vektor.
-- **Vrstvy (P3, P10):** malířská, skupina, klonová, vektorová, filtrová, výplňová (barva / vzor / generátor),
+- **Vrstvy – hotovo v P3 (ADR-393):** malířská, skupina (izolovaná), výplňová (barva), průhlednostní maska, ořez (clip), zámek alfy, 18 režimů W3C, duplikace, sloučení, zploštění, .ora. **Zbývá (P10):** pass-through skupin, klonová / vektorová / filtrová / souborová vrstva, výplň vzorem / generátorem, filtrová / transformační / výběrová / colorize maska, dědění alfy, zámek vrstvy, 30+ režimů Krity, vrstvové styly, rozdělení podle barev, Zpět pro strukturu vrstev.
+- **Vrstvy (P3, P10) – původní seznam:** malířská, skupina, klonová, vektorová, filtrová, výplňová (barva / vzor / generátor),
   souborová (link na soubor), průhlednostní maska, filtrová maska, transformační maska, výběrová maska, colorize maska
   (barvení line artu); ořezové skupiny, alfa zámek, dědění alfy, zámek, náhled vlastností, 30+ režimů prolnutí (Krita),
   vrstvové styly (stín, záře, obrys – jako PSD), sloučení, zploštění, rozdělení vrstvy podle barev.
