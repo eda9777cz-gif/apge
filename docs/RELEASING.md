@@ -5,6 +5,10 @@
 
 ## 1. Připrav soubory (cloud)
 
+**Před buildem** (ADR-388): zapiš číslo vydání do `tools/engine_build/apge_native/module/apge_release_version.gen.h`
+(`#define APGE_RELEASE_VERSION "<verze>"`) – verze se zabuduje do APGE.exe, takže aktualizace nehlásí starou verzi,
+ani když se `apge_version.txt` nepřepíše.
+
 ```bash
 # skript je v tomto repu (tools/release/) i na PC (tools/engine_build/release/); potřebuje makensis a zip
 apt-get install -y nsis zip            # jednou za session
