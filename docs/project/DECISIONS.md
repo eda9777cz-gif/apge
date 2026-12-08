@@ -4005,3 +4005,20 @@ tenká / široká stopa podle tlaku, tlak 0, tvrdá křivka, guma pera, klik my�
 předvolba, uložení křivky, tester), `tests/klay/klay_tablet_test.gd` (10 kontrol) + staré testy Paint P1, P2 a Klay
 paint / sculpt prošly. Landscape: jen překlad (Windows build), chování neověřeno. Skutečný tablet neověřen v GUI.
 Vydáno jako 2026.12.81 (jen GitHub).
+
+## ADR-398: APGE Paint – nová domovská obrazovka (výběr díla) (2026-12-08)
+
+**Zadání:** „uprav ještě vizuálně stránku výběru projektu v Paint, napiš mi prompt pro Gemini“.
+**Vzhled** (`ui/pt_screen.gd` `_home_screen`): celá obrazovka v posuvníku s okraji; nahoře pás (obrázek
+`art/home_hero.jpg` z Gemini, do té doby přechod) s logem, podtitulem a akcemi Open file… (hlavní), Back to painting
+(jen když je rozpracované dílo) a Tablet settings; sekce NEW PAINTING – 6 karet (Concept art, Texture, Sprite / character,
+UI element, Custom size, From clipboard = nové dílo z obrázku ve schránce) s obrázkem `art/home_<id>.jpg` z Gemini, do té
+doby nakreslený náhled poměru stran (papír, dlaždice, šachovnice průhlednosti, ikona); sekce RECENT – karty s náhledem
+díla (.ora `Thumbnails/thumbnail.png`, PNG / JPG zmenšené; mezipaměť podle času změny), jménem, formátem, rozměrem
+a stářím („5 min ago“), hledání, chybějící soubor červeně, pravé tlačítko: Open / Show in file manager / Remove from
+recent; prázdný stav (`art/home_empty.png` z Gemini); tip dole. Karty se zalamují podle šířky, při najetí modrý okraj a stín.
+Nedávná díla mimo editor v `user://apge_paint.cfg`, seznam až 24 položek.
+**Ověření:** `tests/paint/paint_home_test.gd` (10 kontrol: 4 karty nedávných, náhled a rozměr z .ora, PNG, chybějící
+soubor, hledání, odebrání, tlačítko zpět, 6 karet nového díla, karta Texture, nové dílo ze schránky) + P1 a tablet
+prošly; snímek. Neověřeno v GUI na Windows. Grafika z Gemini (pás, 6 karet, prázdný stav) se doplní, až ji uživatel pošle.
+Vydáno jako 2026.12.82 (jen GitHub).
