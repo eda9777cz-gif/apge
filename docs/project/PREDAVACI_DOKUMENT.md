@@ -1,4 +1,4 @@
-# Předávací dokument – APGE (stav 8. 12. 2026, po ADR-391)
+# Předávací dokument – APGE (stav 8. 12. 2026, po ADR-392)
 
 Pro další model / sezení. Kompletní kontext je v `docs/HANDBOOK.md` (co je APGE, kde je kód, build, nasazení,
 pravidla), `docs/RELEASING.md` (vydání), `docs/APGE.md` (živý stav) a `docs/DECISIONS.md` (všechna ADR).
@@ -113,4 +113,4 @@ Uživatel chce, aby další model pokračoval v nedokončených pracích. Podle 
 Před začátkem velké funkce se zeptat (AskUserQuestion) a navrhnout možnosti.
 
 
-**Rozpracováno – APGE Paint (8. 12.):** návrh `docs/NAVRH_Paint.md` (fáze P1–P12, úplný seznam funkcí Krity v sekci 4b). Hotovo P1 + vlastní štětce (ADR-391, 2026.12.75). Další: P2 štětce (engine štětců, 25 předvoleb z `paint/brushes/`, smudge, stabilizátor, editor štětců). Grafika z Gemini je v `paint/icons`, `paint/brushes`, `paint/art`. Vydávat jen na GitHub (uživatel 8. 12.), před buildem zvýšit `module/apge_release_version.gen.h`.
+**Rozpracováno – APGE Paint (8. 12.):** návrh `docs/NAVRH_Paint.md` (fáze P1–P12, úplný seznam funkcí Krity v sekci 4b). Hotovo P1 + vlastní štětce (ADR-391, 2026.12.75) a P2 štětce (ADR-392, 2026.12.76: `core/pt_brush.gd` engine + tvary, `core/pt_stabilizer.gd`, `ui/pt_brush_editor.gd` F5, 25 předvoleb `PRESETS` v `ui/pt_screen.gd`, test `tests/paint/paint_p2_test.gd` 19 kontrol). Další: P3 vrstvy (skupiny, 30+ režimů prolnutí, masky, alfa zámek, ořezové vrstvy; ikony `PtLayer*` už jsou v `paint/icons`). Test se pouští jako P1: zkopírovat `paint/` do `addons/apge_paint` testovacího projektu a `godot --path . -s tests/paint/paint_p2_test.gd` (xvfb + lavapipe). Grafika z Gemini je v `paint/icons`, `paint/brushes`, `paint/art`. Vydávat jen na GitHub (uživatel 8. 12.), před buildem zvýšit `module/apge_release_version.gen.h`.

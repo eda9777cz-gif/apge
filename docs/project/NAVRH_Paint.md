@@ -1,4 +1,4 @@
-# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75)
+# Návrh: APGE Paint – kreslení ve stylu Krity (8. 12. 2026, schváleno; P1 hotovo – ADR-391, 2026.12.75; P2 hotovo – ADR-392, 2026.12.76)
 
 > **Pro další model:** tento dokument je samostatný. Pracuj po fázích (P1 → P8), každou fázi dokonči celou
 > (kód, test, ADR v `DECISIONS.md`, build, vydání na GitHub podle `RELEASING.md`), teprve pak další. Kontext projektu:
@@ -37,7 +37,7 @@ Krita: kruh oblíbených štětců + barvy). Domovská obrazovka: nové dílo (r
 | Fáze | Obsah | Hotovo, když |
 |---|---|---|
 | **P1 Kostra ✅ (ADR-391, 2026.12.75)** | plugin + karta Paint, domovská obrazovka, nové dílo, plátno s dlaždicemi, zoom / posun / otočení, 1 kulatý štětec s tlakem (velikost + krytí), guma, kapátko, Zpět / Znovu, uložení .ora + export PNG | test: tah přes 3 dlaždice, tlak mění šířku, .ora uloží a načte stejné pixely |
-| **P2 Štětce** | engine štětců: dab s tvarem (kruh, čtverec, textura), tvrdost, rozestup, rozptyl, rotace podle tahu, textura papíru, smudge (rozmazávání barvy), tok, stabilizátor (vážený průměr / lano), křivky tlaku; 25 předvoleb (tužka 2B, inkoustové pero, fix, airbrush, kulatý štětec, plochý štětec, akvarel, olej, uhel, křída, rozmazávač, blur, guma tvrdá / měkká, texturové štětce: tráva, listí, mraky, kámen, šum…); dok Štětce s náhledy tahu | každá předvolba má náhled; test dab / rozestup / tlak |
+| **P2 Štětce ✅ (ADR-392, 2026.12.76)** | engine štětců: dab s tvarem (kruh, čtverec, textura), tvrdost, rozestup, rozptyl, rotace podle tahu, textura papíru, smudge (rozmazávání barvy), tok, stabilizátor (vážený průměr / lano), křivky tlaku; 25 předvoleb (tužka 2B, inkoustové pero, fix, airbrush, kulatý štětec, plochý štětec, akvarel, olej, uhel, křída, rozmazávač, blur, guma tvrdá / měkká, texturové štětce: tráva, listí, mraky, kámen, šum…); dok Štětce s náhledy tahu | každá předvolba má náhled; test dab / rozestup / tlak |
 | **P3 Vrstvy** | vrstvy a skupiny, krytí, režimy prolnutí (Normal…Luminosity, jako ADR-298), alfa zámek, ořezová vrstva, masky (kreslení do masky), vrstva výplně, duplikace, sloučení, zploštění | test skládání proti referenci |
 | **P4 Výběry a transformace** | obdélník, elipsa, laso, polygon, kouzelná hůlka, podle barvy, prolnutí okraje, pochodující mravenci; posun, měřítko, otočení, deformace (mřížka, perspektiva), zrcadlení; ořez plátna, změna velikosti | test výběr + transformace |
 | **P5 Barvy a filtry** | výběr barev (kolo, trojúhelník, HSV, hex), historie, palety (.gpl, sdílené s Pixel Studiem); filtry: rozmazání (Gauss, pohyb), ostření, šum, úrovně, křivky, odstín / sytost, jas / kontrast, barevné vyvážení, invertovat, posterizace, prahování; náhled živě | test filtrů na vzorovém obrázku |
@@ -54,7 +54,8 @@ nástroj musí mít; při práci odškrtávat zde.
   editor štětců: tvar (auto / predefined / text / clipboard), maska štětce, textura, rozptyl, dynamika senzorů (tlak,
   náklon X/Y, rotace pera, rychlost, vzdálenost, náhoda, fade, čas), křivky senzorů, režimy prolnutí tahu,
   „wash / build-up“, maskovací štětec, štítky a sady štětců, import .kpp / .bundle / .abr (Photoshop) / .gbr / .gih.
-- **Stabilizace tahu (P2):** None, Basic, Weighted, Stabilizer (lano + vyhlazení), Pixel art (P9 pixel-perfect).
+- **Stabilizace tahu (P2):** ✅ None, Basic, Weighted, Stabilizer (lano + dotažení) – ADR-392; Pixel art (P9 pixel-perfect).
+- **Hotovo v P2 (ADR-392):** enginy Pixel (dab), Color Smudge (režim smearing: délka + color rate), Blur; tvar auto (kruh / čtverec + tvrdost, poměr, úhel), 12 předdefinovaných tvarů, vlastní z obrázku, rozptyl, náhoda (úhel, velikost, krytí), otáčení podle tahu, textura (zrno papíru), tlak → velikost / krytí / tok s křivkou, prolnutí add (záře), import .gbr, editor štětců s náhledem. **Zbývá na P9:** wash / build-up, dulling smudge, Bristle / Shape / Spray / Hatching / Grid / Curve / Dyna / Sketch / Particle / Clone / Filter / Deform / Tangent Normal / MyPaint enginy, senzory náklonu / rychlosti / vzdálenosti / fade, text / clipboard tvar, štítky a sady, .kpp / .bundle / .abr / .gih.
 - **Nástroje (P4, P9):** štětec, čára, obdélník, elipsa, polyline, polygon, Bézierova křivka, freehand path, dynamický
   štětec, vícenásobný štětec (symetrie, zrcadlo, překlad, snowflake, kopie), smart patch, výplň (flood, podle barvy,
   přes výběr, vzorek), přechod (lineární, radiální, kuželový, spirála, tvar…), kapátko (vrstva / sloučené, průměr),
@@ -97,7 +98,7 @@ Tab skrýt doky, pravé tlačítko pop-up paleta, mezerník posun, Ctrl+mezerní
 ## 5b. Vlastní štětce (hotovo v P1, ADR-391)
 Panel Štětce › „+“: uložit aktuální štětec jako předvolbu, nový štětec z obrázku (tmavé = barví, max. 256 px),
 smazat vybraný vlastní štětec. Ukládá se do `<editor config>/apge_paint_brushes/brushes.json` + `tip_*.png` (sdílené
-mezi projekty). V P2 rozšířit o editor štětců (rozptyl, rotace, dynamika) a import .kpp / .abr / .gbr.
+mezi projekty). P2 (ADR-392): ukládá se celé nastavení štětce (`PtBrush.to_dict`), editor štětců F5, import .gbr. Import .kpp / .abr v P9.
 
 ## 6. Testy (vzor Pixel Studio `tests/pixel/`)
 `tests/paint/`: tahy a tlak, dlaždice, Zpět / Znovu, vrstvy a prolnutí, výběry, filtry, .ora / .kra / .psd,

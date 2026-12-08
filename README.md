@@ -27,6 +27,10 @@
 
 ![Editor](docs/images/editor.jpg)
 
+**Paint – předvolby štětců** (tužka, pero, fix, airbrush, štětce, akvarel, olej, uhel, křída, rozmazání a blur přes barevné pruhy, tráva, listí, mraky, kámen, šum, kapky, šrafy, tečky, štětiny, textura):
+
+![Paint – štětce](docs/images/paint-brushes.jpg)
+
 ## Funkce
 
 **Editor**
@@ -47,7 +51,7 @@ Všechny nástroje jsou zabudované v enginu a otevírají se z karty **Tools**:
 
 | Nástroj | Co umí |
 |---|---|
-| **Paint** | Malování ve stylu Krity: štětce s tlakem pera, vlastní štětce z obrázků, vrstvy, OpenRaster (.ora), export PNG / JPG / WebP. Další fáze: všechny funkce Krity. |
+| **Paint** | Malování ve stylu Krity: 25 předvoleb štětců (tužka, pero, akvarel, olej, uhel, křída, rozmazávač, blur, tráva, listí, mraky…), editor štětců s náhledem, rozmazávání barvy, stabilizace tahu, tlak pera s křivkou, vlastní štětce z obrázků a GIMP .gbr, vrstvy, OpenRaster (.ora), export PNG / JPG / WebP. Další fáze: všechny funkce Krity. |
 | **Pixel Studio** | Pixel art jako Aseprite: vrstvy, snímky, tagy, paleta, inkousty (Shading, Lock Alpha…), transformace s RotSprite, tilemapy, slices, Tiled mode, import sprite sheetu, soubory .aseprite. |
 | **Klay** | Low-poly modely z kostek a sítí, sochaření, malování na model, kosti a animace. |
 | **Brikk** | Budovy a interiéry jako v The Sims: zdi, místnosti, dveře, okna, střechy, schody, nábytek. |

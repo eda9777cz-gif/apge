@@ -3823,3 +3823,33 @@ Podle `docs/NAVRH_Paint.md` (schváleno uživatelem zasláním grafiky z Gemini:
 Jádro: `core/pt_layer.gd` – vrstva = SubViewport plátna, kreslení na GPU (CLEAR_MODE_NEVER, fronta operací: otisky barvy shader blend_premul_alpha, guma blend_mul na alfu, vložení obrázku blend_disabled), barvy předem vynásobené alfou, uzly drží textury do dalšího překreslení. `core/pt_document.gd` – rozměr do 8192, papír, vrstvy, převod na přímou alfu a skládání na GPU (pomocný SubViewport), OpenRaster .ora (stack.xml, data/*.png, mergedimage.png, miniatura), export PNG / JPG / WebP, načtení obrázků. `core/pt_brush.gd` – kulatý otisk podle tvrdosti, rozestup (měkké hustěji), tlak → velikost / krytí, tok, vlastní tvar z obrázku (`tip_from_image`: tmavé = barví). `ui/pt_canvas.gd` – posun, zoom, otočení, zrcadlení pohledu, tahy s tlakem pera (pen_inverted = guma), kapátko, Zpět / Znovu (snímky vrstvy, limit 600 MB). `ui/pt_screen.gd` – rozložení jako Krita (menu, volby štětce, nástroje vlevo, Barvy / Štětce / Vrstvy vpravo, stav), domovská obrazovka (předvolby Concept / Texture / Sprite / UI, vlastní rozměr, nedávné), 7 předvoleb štětců, **vlastní štětce** (+ → uložit aktuální jako předvolbu / nový štětec z obrázku / smazat; ukládá se do `<editor config>/apge_paint_brushes/brushes.json` + tip_*.png – sdílené mezi projekty), zkratky jako Krita. Tools Library: záznam `paint` (kategorie 2D), ikona a obálky.
 Ověření: `tests/paint/paint_p1_test.gd` (15 kontrol: tah, tlak, guma, Zpět / Znovu, kapátko, vrstvy, .ora uložit / načíst, složený obraz, export PNG, vlastní štětec z obrázku), snímek karty Paint v editoru, test Tools OK. Vydáno jako 2026.12.75. Neověřeno v GUI na Windows (tlak pera z tabletu neověřen).
 
+
+## ADR-392 APGE Paint – fáze P2: engine štětců, 25 předvoleb, rozmazávání, stabilizace, editor štětců (2026-12-08)
+Podle `docs/NAVRH_Paint.md` (fáze P2; zadání uživatele 8. 12. 3:00 „udělej ještě fázi P2, nové ikony jsou ve složce“).
+- **Vrstva** (`core/pt_layer.gd`): fronta operací se skládá do „běhů“ stejného druhu a parametrů, každý běh kreslí uzel
+  z poolu v pořadí → pořadí operací se zachová. Otisk = jednotkový čtverec s transformací (střed, úhel, šířka × výška).
+  Druhy: `paint`, `add` (záře, čisté sčítání), `erase`, `replace`, `mix_mul` + `mix_add` (rozmazání / blur:
+  D·(1−a) + s·a ve dvou průchodech, protože Godot nemá oddělené míchání barvy a alfy). Zrno papíru (buněčný šum 256 px,
+  opakovatelný) ve světových souřadnicích vrstvy. **Dithering** ±½ úrovně 8 bitů (hash z FRAGCOORD + náhodný posun
+  otisku ≤ 0,01 px) místo 16bitových vrstev: `use_hdr_2d` by přepnul vrstvu do lineárního prostoru (jiné míchání
+  i čtení pixelů) – test: 400 otisků s krytím 0,1 % dá ~0,33–0,40 místo 0. **Oprava gumy z P1:** guma násobila jen
+  alfu, u premultiplied barev musí i barvu (jinak zůstával barevný „duch“).
+- **Štětec** (`core/pt_brush.gd`): enginy pixel / smudge / blur, prolnutí normal / add; 12 procedurálních tvarů
+  (round, square, chalk, charcoal, bristle, grass, leaf, cloud, stone, noise, splatter, hatch), poměr stran, úhel,
+  otáčení podle tahu, náhodný úhel / velikost / krytí, rozptyl kolmo k tahu, zrno, délka rozmazání (barva se bere
+  ze snímku vrstvy na začátku tahu, z místa o smudge_length · size · 3 px zpět po stopě tahu), color rate, tlak →
+  velikost / krytí / tok, křivka tlaku (tlak^gamma). Nastavení = slovník `to_dict` / `from_dict` (předvolby i vlastní
+  štětce; staré klíče P1 psize / popacity fungují). Import štětců GIMP `.gbr` (v1 / v2, šedotónové i RGBA).
+- **Stabilizace** (`core/pt_stabilizer.gd`): None, Basic, Weighted, Stabilizer (lano, délka nezávislá na zoomu),
+  dotažení do posledního bodu na konci tahu. V liště voleb (Smoothing + síla).
+- **25 předvoleb** podle náhledů z Gemini (`PRESETS` v `ui/pt_screen.gd`, výchozí Round Brush = `DEFAULT_PRESET`).
+- **Editor štětců** (`ui/pt_brush_editor.gd`, F5 nebo ikona štětce v liště): všechna nastavení, živý náhled tahu
+  (esovka s tlakem; smudge / blur přes barevné pruhy, záře na tmavém), „Save as custom brush…“.
+- **Ikony:** 36 nových ikon z Gemini (`PtFilter*`, `PtLayerVector…`, `PtAssist*`, `PtAnim*`, `PtHistory`, `PtPalette`…)
+  rozřezány do `paint/icons/` pro další fáze (P3–P12), zatím nezapojené.
+Ověření: `tests/paint/paint_p2_test.gd` (19 kontrol: rozestup, křivka tlaku, poměr + otáčení, rozptyl se seedem,
+slovník, tvary, 25 předvoleb s náhledy, plochý štětec, guma premultiplied, smudge, blur, dithering, záře, lano,
+dotažení, vážený průměr, .gbr, editor otevře + mění štětec) + P1 test (15) prošly; ukázka všech předvoleb
+`docs/images/paint-brushes.png`. Neověřeno v GUI na Windows (tablet, výkon smudge u velkých pláten).
+Odloženo do P9: režim wash (strop krytí v tahu), Color Smudge v režimu dulling, import .abr / .kpp, štítky štětců.
+Vydáno jako 2026.12.76 (jen GitHub).
