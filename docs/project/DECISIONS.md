@@ -4023,3 +4023,34 @@ soubor, hledání, odebrání, tlačítko zpět, 6 karet nového díla, karta Te
 prošly; snímek. Neověřeno v GUI na Windows. Grafika z Gemini (pás, 6 karet, prázdný stav) se doplní, až ji uživatel pošle.
 Vydáno jako 2026.12.82 (jen GitHub).
 **Doplněno (8. 12. 15:20):** grafika z Gemini zapojena – `paint/art/home_hero.jpg` (1728 × 576), `home_concept / texture / sprite / ui / custom / clipboard.jpg` (list 3 × 2 rozřezaný podle mezer, 640 × 400), `home_empty.png` (pozadí přebarvené na #161618); vydáno jako 2026.12.83.
+
+## ADR-399: APGE Paint – vektorové kreslení (ostré při jakémkoli přiblížení) (2026-12-08)
+
+**Zadání:** „přidej ještě možnost vertexového kreslení“ – upřesněno: „kreslení obrázků, které budou stále stejně ostré
+i při jakémkoli přiblížení“ = vektory. Na další otázky (účel, formát uložení) uživatel neodpověděl; **předpoklady:**
+vektorové vrstvy přímo v Paintu (jako Krita), uložení v .ora (PNG + JSON tvarů), ostrost zajišťuje skládání
+v rozlišení obrazovky.
+**Datový model** (`paint/core/pt_vector.gd`): tvar = slovník (obdélník se zaoblením, elipsa, cesta z kubických
+Bézierů s úchyty `hin` / `hout`, uzavřená / otevřená), transformace `xf`, výplň, barva a šířka čáry. Obrys se
+dělí adaptivně podle měřítka (tolerance v pixelech obrazovky), výplň triangulací s děrami a vyhlazeným okrajem,
+čára přes `Geometry2D.offset_polyline` (kulaté spoje a konce). Volná ruka: Douglas–Peucker + Catmull–Rom úchyty.
+**Vrstva** (`PtLayer.kind = "vector"`, `shapes`): pixely vrstvy = rastr tvarů v rozlišení plátna (export, náhled,
+filtry, sloučení); **plátno** – když dokument má vektory, `PtDocument.set_view` skládá celý obraz v rozlišení
+obrazovky (vektorové vrstvy kreslené znovu s transformací pohledu, ostatní vrstvy vzorkované přes inverzní
+transformaci; `PtCompositor` režim pohledu, masky / ořez / skupiny zachovány). Bez vektorů se nic nemění.
+**Nástroje** (lišta, pod výběry): Vector select V (posun, rohy = měřítko, Shift = poměr, Alt = od středu, kruh =
+otočení, Shift = po 15°, Shift+klik = víc tvarů, šipky = posun o 1 / 10 px, Delete; dvojklik = úprava uzlů – obdélník /
+elipsa se převede na cestu, tah uzlů a úchytů, hladký uzel drží úchyty zrcadlově, Alt = zlomit, Alt+klik = roh / hladký,
+Delete = smazat uzel, Esc = konec), Rectangle U, Ellipse K (Shift = čtverec / kruh, Alt = od středu), Line N (Shift =
+po 15°), Pen F (klik = roh, tažení = hladká křivka, klik na první bod = uzavřít, dvojklik / Enter = dokončit), Freehand G.
+Na nevektorové vrstvě vznikne nová vektorová vrstva sama. Lišta voleb: výplň / čára (zapnout, barva), šířka, zaoblení,
+navrch / dospod, smazat, převést na pixely – mění i vybrané tvary. Menu Layer: New Vector Layer, Rasterize Vector Layer,
+Export Vector Layer as SVG…; tlačítko vektorové vrstvy v panelu vrstev, odznak na náhledu. Štětec / guma na vektorové
+vrstvě odmítnuty s nápovědou. Zpět / Znovu pro všechny úpravy tvarů. Duplikace vrstvy kopíruje tvary.
+**.ora:** vrstva má PNG (pro jiné programy) + atribut `apge-vector="data/vectorN.json"` s tvary; při načtení se tvary
+obnoví a vrstva překreslí.
+**Ověření:** `tests/paint/paint_vector_test.gd` (24 kontrol: vznik vrstvy, výplň / čára / průhlednost v rastru, elipsa,
+ostrá hrana při 16× – přechod 1 px obrazovky, pero s hladkým uzlem, volná ruka, výběr / posun / Zpět, měřítko rohem,
+otočení 90°, úprava uzlů, styl, pořadí, mazání / Zpět, štětec odmítnut, .ora tam a zpět, SVG, převod na pixely)
++ regrese Paint P1, P2, P4, P5, P6, tablet, home prošly (P3 1 známá chyba jen na staré Linux binárce bez patche ADR-393).
+Snímky z Linuxu. Neověřeno v GUI na Windows. Vydáno jako 2026.12.84 (jen GitHub).

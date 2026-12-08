@@ -66,6 +66,7 @@ nástroj musí mít; při práci odškrtávat zde.
 - **Výběry (P4):** obdélník, elipsa, polygon, laso, souvislá oblast (hůlka), podobná barva, Bézier, magnetický,
   přidat / ubrat / průnik, prolnutí, zvětšit / zmenšit, ohraničení, vyhladit, inverze, výběrová maska (malování
   výběru), globální výběrová maska, převod výběru na vektor.
+- **Hotovo (ADR-399):** vektorové vrstvy a tvary – obdélník (zaoblení), elipsa, čára, Bézierovo pero, volná ruka, výběr a transformace tvarů, úprava uzlů (roh / hladký), výplň / čára, pořadí, ostré při jakémkoli přiblížení, .ora (PNG + JSON), export SVG, převod na pixely. **Zbývá:** vektorový text, import SVG, booleovské operace, přechody ve výplni, převod výběru na vektor.
 - **Vrstvy – hotovo v P3 (ADR-393):** malířská, skupina (izolovaná), výplňová (barva), průhlednostní maska, ořez (clip), zámek alfy, 18 režimů W3C, duplikace, sloučení, zploštění, .ora. **Zbývá (P10):** pass-through skupin, klonová / vektorová / filtrová / souborová vrstva, výplň vzorem / generátorem, filtrová / transformační / výběrová / colorize maska, dědění alfy, zámek vrstvy, 30+ režimů Krity, vrstvové styly, rozdělení podle barev, Zpět pro strukturu vrstev.
 - **Vrstvy (P3, P10) – původní seznam:** malířská, skupina, klonová, vektorová, filtrová, výplňová (barva / vzor / generátor),
   souborová (link na soubor), průhlednostní maska, filtrová maska, transformační maska, výběrová maska, colorize maska

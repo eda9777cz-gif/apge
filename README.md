@@ -55,6 +55,10 @@
 
 ![Paint – úvod](docs/images/paint-home.jpg)
 
+**Paint – vektory** (obdélník, elipsa, Bézierovo pero, volná ruka; ostré při jakémkoli přiblížení, export SVG):
+
+![Paint – vektory](docs/images/paint-vector.jpg)
+
 ## Funkce
 
 **Editor**
