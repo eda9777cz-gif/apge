@@ -4220,3 +4220,44 @@ přehled) + 12 dalších testů Paintu (celkem 326 kontrol) prošlo. Neověřeno
 spline, 3bodová perspektiva, víc pohledů na dokument, pracovní prostory. Dočasné ikony nástrojů z existující sady
 (PtAssistPerspective, PtReference); prompt pro nové ikony poslán uživateli.
 Vydáno jako 2026.12.92 (jen GitHub).
+
+## ADR-407: APGE Paint – ikony a náhledy štětců z Gemini (2026-12-10)
+Uživatel vygeneroval v Gemini podle promptů (ADR-406) arch 6 × 6 ikon a arch 5 × 3 náhledů štětců
+(Downloads\APGE\PaintStudio). Rozřezané skriptem: buňky mřížky, pozadí → alfa (odečtení barvy pozadí), ořez na obsah,
+128 × 128 px s okrajem; náhledy štětců 168 × 140 px na pozadí existujících náhledů.
+- **Nahrazeny dočasné ikony** PtRasterLine / Rect / Ellipse / Polygon, PtPolyline.
+- **Nové ikony** (35): PtMeasure, PtDynamicBrush, PtGridToggle, PtRulers, PtGuides, PtSnap, PtOverview, PtFilterLayer,
+  PtLayerStyle, PtPassThrough, PtAutosave, PtExportLayers, PtAssistParallel / Concentric / Infinite, PtMirrorH / V,
+  PtPopupPalette, PtSpray, PtSketch, PtParticle, PtHatchBrush, PtDeform, PtCloneStamp, PtShortcuts, PtWorkspace,
+  PtRecorder, PtSymmetry, PtFrameAdd, PtFrameDelete (PtText z archu nepoužit – stávající zůstává).
+- **Zapojení:** položky menu můžou mít ikonu (3. prvek v `_menu`): File (Export Layers, Recover), View (mřížka,
+  přichytávání, pravítka, vodítka, pomocníci, reference, přehled, zrcadlení, dlaždice), Layer (nová vrstva / skupina /
+  výplň / vektor / klon / filtr, maska, zámky, ořez, styl, sloučení), Settings (tablet, zkratky, Canvas Only, autosave);
+  režim Pass Through s ikonou; typy pomocníků s ikonami (`ASSIST_ICONS`); zrcadlení H / V jako ikonová tlačítka;
+  nová tlačítka vpravo nahoře: pop-up paleta a přehled.
+- **Náhledy štětců** (brushes/): Spray, Sketch, Particle, Curve, Dyna, Grid, Deform, CloneStamp, TangentNormal, Shape,
+  WetWash, InkBrush, Pastel, Crosshatch, PixelArt – připravené pro enginy štětců (P9), zatím nezapojené do předvoleb.
+Ověření: 13 testů Paintu (326 kontrol) prošlo, snímek menu View s ikonami (Linux, xvfb). Neověřeno v GUI na Windows.
+Vydáno jako 2026.12.93 (jen GitHub).
+
+## ADR-408: Klay – moderní vzhled podle návrhu z Gemini, nové ikony, náhledy předloh a logo (2026-12-10)
+Uživatel: „Upravit UI Klay a dát mu modernější vzhled, použít Gemini pro návrh UI a vygenerování všech ikon a UI
+prvků.“ Podle promptů vznikly v Gemini (Downloads\APGE\Klay): návrh editoru, návrh úvodu + Sculpt, ikony A a B (6 × 6),
+náhledy 12 předloh, logo. Ikony C (4 × 4) zatím nedodány – chybějící ikony zůstávají SVG.
+- **Řezání:** `apge_native/cut_klay_gemini.py` (pozadí → alfa, ořez, 128 px; logo s neprůhlednými vnitřky přes
+  `scipy.ndimage.label`) → `klay/icons/*.png` (72 ikon), `klay/art/` (KlayMascot, KlayLogo, KlayAppIcon, tpl_*.jpg).
+  `gen_klay.py` balí i .png / .jpg. `_icon()` bere PNG před SVG (zmenšení na 18 px × měřítko), nové `_art()`.
+- **Barvy:** grafit (pozadí #121315, lišta #17181b, karty #1c1d20 s okrajem 7 % bílé, zaoblení 10 px, mezery 6 px),
+  akcent #3fc1c9. Motiv `_make_theme()` pro pole, rozbalovací seznamy, posuvníky (petrolejová dráha), nabídky,
+  tooltipy a posuvné lišty. Pozadí 3D pohledu #1a1b1e.
+- **Horní lišta:** maskot + KLAY, File / Edit / Add / Mesh / Group, uprostřed segmentový přepínač režimů,
+  vpravo název souboru a Export.
+- **Lišta nástrojů:** skupiny s popiskem Transform / Selection Mode / Snapping / Camera, ikona nad názvem;
+  když je pohled užší než 860 px, jen ikony v jednom řádku (`_strip_compact`).
+- **Outliner:** ikony skupina / díl / oko z nové sady, výběr jako petrolejový pruh, bez rámečku.
+- **Sculpt:** štětce s ikonou a názvem. **Paint:** nové ikony nástrojů (tužka, guma, výplň, kapátko…).
+- **Úvod (klay_home.gd):** hlavička s maskotem, „New model“ = mřížka karet s 3D náhledy předloh z Gemini,
+  pod ní „Models in this project“ (hledání, řazení, obnovit); karty modelů v novém stylu, bez náhledu maskot.
+Ověření: testy Klay (anim, core, decal, gizmo, paint, sculpt, split, tablet, tile2, ui, zone) prošly; klay_mesh_test
+(1) a klay_merge_tile_test (2) selhávají i na původním kódu – nesouvisí, zůstává otevřené. Snímky z Linuxu (xvfb).
+Neověřeno v GUI na Windows. Vydáno jako 2026.12.93 (jen GitHub).

@@ -63,6 +63,10 @@
 
 ![Paint – pomocníci](docs/images/paint-view.jpg)
 
+**Klay – nový vzhled** (lišta nástrojů se skupinami, segmentový přepínač režimů, Outliner, panel textur):
+
+![Klay](docs/images/klay.jpg)
+
 ## Funkce
 
 **Editor**
