@@ -4092,3 +4092,104 @@ ukazatel průběhu v barvě akcentu, viditelný jen při stahování.
 **Ověření:** `tests/tools_hub/updater_test.gd` (+3 kontroly: text průběhu, bez známé velikosti, signál s velikostí
 balíku) a `tools_hub_test.gd` prošly; snímek panelu. Skutečné stahování neověřeno v GUI – projeví se až u aktualizace
 na verzi po 2026.12.88 (průběh ukazuje už nainstalovaná verze). Vydáno jako 2026.12.88 (jen GitHub).
+
+## ADR-403: APGE Paint – klávesové zkratky Krity a chybějící nástroje (výplň, přechod, tvary, multištětec, zrcadlení, pop-up paleta) (2026-12-08)
+Zadání uživatele 8. 12. 22:00: „zkontroluj, co přibylo, a pak dokonči funkce a klávesové zkratky z Krity v Paint“.
+Kontrola: od ADR-393 přibyly ADR-394–402 (P4–P6, tablet, domovská obrazovka, vektory, Content, kerning, průběh
+stahování; 2026.12.78–88). Zbývající funkce Krity (sekce 4b NAVRH_Paint.md) se dělají po částech; tato část = zkratky
+a základní nástroje. Další části: vrstvy (P10), formáty (P7), pomocníci a pohled (P8), enginy štětců (P9), filtry
+(P11), animace (P12).
+- **Zkratky** (`ui/pt_shortcuts.gd`): ~100 akcí s výchozími zkratkami Krity 5 (nástroje B, V, F, G, P, T, Ctrl+T, C,
+  Ctrl+R, J, Q; E guma; [ ] velikost; / předchozí předvolba; K / L tmavší / světlejší; I / O krytí; X / D barvy;
+  1 / 2 / 3 zoom 100 % / celé / na šířku; 4 / 5 / 6 otočení; M zrcadlení pohledu; Tab jen plátno; Ctrl+Shift+F celá
+  obrazovka; Insert / Shift+Insert nová vrstva / vektorová; Shift+Delete smazat vrstvu; F2 přejmenovat; PgUp / PgDn
+  aktivní vrstva; Ctrl+PgUp / PgDn posun; Ctrl+G, Ctrl+Shift+G ořezová skupina, Ctrl+J, Ctrl+E, Ctrl+Shift+E;
+  Ctrl+Shift+A / D / I zrušit / znovu vybrat / invertovat výběr; Ctrl+H mravenci; Ctrl+I / U / L / M / B / Shift+U
+  úpravy barev; Delete, Backspace, Shift+Backspace; Ctrl+F filtr; F5 editor štětců). Kde Krita zkratku nemá a klávesa
+  byla volná, zůstala zkratka APGE (R, Y, U, N, H, W, Shift+O, Ctrl+Alt+E / G / I / C). **Změny proti 2026.12.88:**
+  invertovat výběr je Ctrl+Shift+I (Ctrl+I = invertovat barvy), F = výplň (vektorové pero bez zkratky), G = přechod
+  (vektor volnou rukou bez zkratky), V = čára (výběr tvarů bez zkratky), Q = multištětec, K / L = barva, Ctrl+D už
+  výběr neruší. Okno **Settings › Keyboard Shortcuts…** (Ctrl+Alt+K): hledání, dvojklik = nová zkratka, kolize se
+  přesune, obnovení výchozích; uloží se do `<editor config>/apge_paint_shortcuts.json` (jen odlišné od výchozích).
+  Kontextové klávesy (Enter / Esc / šipky / Delete u vektorů, transformace, mnohoúhelníků) mají přednost.
+- **Nové nástroje** (`ui/pt_raster_tools.gd`, `core/pt_fill.gd`): čára štětcem, obdélník, elipsa, mnohoúhelník,
+  lomená čára (obrys štětcem + výplň popředím / pozadím, Shift / Alt jako Krita, jeden krok Zpět); **výplň** (souvislá
+  oblast / podobná barva / celý výběr, práh, aktuální vrstva / sloučený obraz, krytí; podobnost na GPU, souvislá oblast
+  řádkovým vyplňováním; výběr se přinásobí); **přechod** (8 tvarů Krity: lineární, bilineární, radiální, čtvercový,
+  kuželový, kuželový symetrický, spirála, obrácená spirála; opakování žádné / dopředu / střídavě, obrácení, do
+  průhledna, krytí; shader přes vrstvu s ořezem výběrem); **lupa** (Z); **multištětec** (Q: symetrie N kopií,
+  zrcadlo vodorovně / svisle pod úhlem, sněhová vločka; Ctrl+klik = střed; guma); **zrcadlové kreslení** H / V pro
+  všechny štětce (osy kolem středu plátna). Otisk v kopii: střed, úhel i tvar štětce (záporná šířka = zrcadlení).
+- **Pop-up paleta** (pravé tlačítko na plátně): 10 předvoleb, barevné kolo, poslední barvy.
+- **Plátno:** Shift+tah = velikost štětce, Ctrl+mezerník+tah = zoom, Shift+mezerník+tah = otáčení (Krita).
+  Výběr předvolby při nástrojích, které kreslí štětcem (multištětec, čára, tvary), nástroj nemění.
+- Nové ikony nástrojů (kreslené v Pythonu ve stylu sady): PtRasterLine, PtRasterRect, PtRasterEllipse, PtRasterPolygon, PtPolyline.
+- **Oprava testu ADR-399:** `paint_vector_test.gd` počítal tmavé pole šachovnice (g 0,62) jako rozmazanou hranu
+  (zelená elipsa má g 0,8 jako světlé pole) – hrana je ostrá; test teď šedé pixely nepočítá.
+Ověření: `tests/paint/paint_krita_test.gd` (33 kontrol: zkratky bez kolizí, 20 zkratek Krity, vlastní zkratka uložit /
+načíst / obnovit, kolize, okno, čára + Zpět, obdélník / elipsa / mnohoúhelník s výplní, výplň souvislá / podobná /
+výběr, znovu vybrat, přechod lineární / radiální do průhledna / střídavě, multištětec symetrie, zrcadlení, PgUp / PgDn,
+Insert, K / L, I, /, Tab, pop-up paleta, lišta voleb) + všech 9 starších testů Paintu prošlo. Neověřeno v GUI na Windows.
+Vydáno jako 2026.12.89 (jen GitHub).
+
+## ADR-404: APGE Paint – vrstvy jako Krita: Zpět pro strukturu, průchozí skupiny, zámek, další režimy, klonová vrstva, styly vrstvy, vlastnosti F3 (2026-12-08)
+Pokračování zadání „dokonči funkce a klávesové zkratky z Krity“ (část 2 = P10 vrstvy).
+- **Zpět / Znovu pro strukturu vrstev:** `PtDocument.capture_struct(pixels)` / `restore_struct` (pořadí, skupiny,
+  vlastnosti, masky; pixely jen u vrstev, které operace mění – sloučit dolů). Smazané / sloučené / zploštěné vrstvy se
+  neuvolňují, ale odpojí (`_detach`, `orphans`) – drží je historie; `PtCanvas.gc_orphans()` uvolní, na co už historie
+  neodkazuje. Krok se uloží u: nová vrstva / skupina / výplň / vektor / klon, smazat, duplikovat, posun, maska přidat /
+  odebrat, sloučit, zploštit (už nemaže historii), zámek alfy, ořez, zámek, viditelnost, režim, přejmenování, vlastnosti,
+  styl. Tažení krytí / barvy výplně = jeden krok (`merge_key`).
+- **Průchozí skupina (Pass Through):** potomci se skládají přímo do okolí (krytí skupiny přinásobené); v .ora
+  `isolation="auto"`. Volba jen u skupin.
+- **10 dalších režimů Krity:** Linear Burn, Vivid Light, Linear Light, Pin Light, Hard Mix, Divide, Darker Color,
+  Lighter Color, Grain Extract, Grain Merge (celkem 28; .ora `krita:*`).
+- **Klonová vrstva** (`kind = "clone"`, `clone_src`): živá kopie zdrojové vrstvy (i skupiny); .ora `apge-clone` = index.
+- **Zámek vrstvy** (`locked`): nekreslí štětec, rastrové nástroje, transformace ani filtry (hláška); ikona v řádku.
+- **Styly vrstvy** (Layer › Layer Style…, jako Krita / Photoshop): vržený stín (barva, krytí, velikost, vzdálenost,
+  úhel), vnější záře, obrys vně – položka `style` v `PtCompositor` pod vrstvou (rozmazání alfy 41 vzorky, obrys
+  maximem alfy na 3 kružnicích); .ora `apge-styles` (JSON). Značka „fx“ v řádku vrstvy.
+- **Vlastnosti vrstvy (F3):** název, krytí, režim, viditelnost, zámek, zámek alfy, ořez, barva výplně, zdroj klonu.
+- Zkratky: F3 vlastnosti, nové akce pro styl, klon a zámek (bez výchozí zkratky, nastavitelné).
+Ověření: `tests/paint/paint_layers_test.gd` (32 kontrol: Zpět / Znovu u 9 operací vč. pixelů při sloučení, krytí jako
+jeden krok, 7 nových režimů proti CPU + Darker Color, průchozí skupina, smazání skupiny + Zpět, klon (i se skrytým
+zdrojem, živé změny), zámek, stín / obrys / záře, .ora se zámkem, styly, klonem a průchozí skupinou, F3) + 11 dalších
+testů Paintu prošlo. Neověřeno v GUI na Windows. Odloženo: filtrové / transformační / colorize masky a filtrová vrstva
+(s P11), souborová vrstva (P7), rozdělení vrstvy podle barev, vnitřní stín / zkosení (bevel).
+Vydáno jako 2026.12.90 (jen GitHub).
+
+## ADR-405: APGE Paint – soubory Krity (.kra) a Photoshopu (.psd), filtrové vrstvy, automatické ukládání, export vrstev (2026-12-10)
+Pokračování zadání „dokonči funkce a klávesové zkratky z Krity“ (část 3 = P7 formáty + filtrové vrstvy z P11).
+- **C++ kodek** `module/apge_paint_codec.{h,cpp}` (třída `APGEPaintCodec`, registrovaná v register_types): LZF,
+  „delinearizace“ kanálů Krity, dekódování / kódování celé vrstvy Krity (`kra_decode_layer` / `kra_encode_layer`,
+  dlaždice 64 × 64, BGRA, výchozí pixel), PackBits (RLE) dekódování / kódování, roviny ↔ RGBA. Pozor: PackedByteArray
+  je copy-on-write – C++ funkce vracejí nová pole (zápis do předaného pole by se k volajícímu nedostal).
+- **.kra** (`core/pt_formats.gd`): čtení paintlayer, grouplayer (passthrough), clonelayer (clonefrom), filelayer
+  (obrázek vedle .kra jako pixely), shapelayer (SVG rastrované v rozlišení dokumentu), adjustmentlayer (invert,
+  desaturate, hsvadjustment, posterize, threshold → filtrová vrstva + výběr jako maska), transparencymask
+  (`<soubor>.pixelselection`), `.defaultpixel`, režimy (id Krity), krytí, viditelnost, zámek, zámek alfy
+  (channellockflags), ořez (inheritalpha), sbalení; i starý formát Krity 1.x (`layertype`, `LAYERS`). Zápis: maindoc.xml
+  jako Krita 5, nekomprimované dlaždice (Krita je čte), masky, filtrové vrstvy (známé filtry), klony, skupiny,
+  pass-through, mergedimage.png, preview.png, documentinfo.xml; papír = spodní vrstva „Background“.
+- **.psd** (8 bitů, RGB / šedé): čtení vrstev, skupin (lsct otevřená / zavřená / oddělovač, pass-through), 26 režimů
+  (klíče 8BIM), krytí, viditelnost, zámek průhlednosti, ořez, uživatelská maska (-2, výchozí barva), unicode název
+  (luni), data RAW / RLE / ZIP / ZIP s predikcí; bez vrstev = sloučený obraz. Zápis: RLE, skupiny, pass-through, masky,
+  sloučený obraz. Úpravové vrstvy, text, styly a 16 / 32 bitů / CMYK / Lab se nečtou (→ prázdné / chyba).
+- **Ověření proti skutečným souborům:** testovací soubory Krity (KDE/krita: libkra load_test.kra, Krita 1.x load_test,
+  šablona komiksu se SVG a klonem, výchozí pixel) a Photoshopu (masks, group_layers s pass-through, RLE,
+  nekomprimovaný, 100x100rgb8): PSD = pixel po pixelu shodné se sloučeným obrazem v souboru; KRA ≈ 1 % pixelů s
+  rozdílem > 16 (vyhlazení hran, rasterizace SVG). Náš .psd přečetla nezávislá knihovna psd-tools (Python) se správnými
+  názvy, režimy, krytím, viditelností, ořezem, maskou, skupinami a sloučeným obrazem.
+- **Filtrová vrstva** (`kind = "filter"`, Layer › New Filter Layer…, parametry ve vlastnostech F3): bodové filtry
+  (invert, desaturace, posterizace, práh, jas / kontrast, úrovně, odstín / sytost, vyvážení barev, mapa přechodu, šum)
+  živě na vše pod ní (shader z `PtFilters._POINT` přes hint_screen_texture), maska a krytí. ORA `apge-filter`.
+- **Automatické ukládání** (Settings › Autosave Interval…, výchozí 5 min): kopie .ora + .json do
+  `<editor config>/apge_paint_autosave/`; dílo zůstává neuložené; po uložení se kopie smaže; při prvním zobrazení
+  karty Paint (a File › Recover Autosaved Work…) nabídka obnovy (Recover / Discard).
+- **File › Export Layers…**: každá vrstva do PNG („01_Název.png“ odspodu).
+- Otevřít: .ora, .kra, .psd, obrázky; Uložit jako: .ora, .kra, .psd.
+Ověření: `tests/paint/paint_formats_test.gd` (21 kontrol: kodek, filtrová vrstva s maskou, .kra a .psd tam a zpět –
+struktura i obraz beze změny, struktura .kra jako Krita, export vrstev, automatické uložení; volitelně cizí soubory
+v res://tests/data) + 11 dalších testů Paintu (celkem 306 kontrol) prošlo. Neověřeno v GUI na Windows ani v samotné
+Kritě / Photoshopu (otevření našich souborů tam).
+Vydáno jako 2026.12.91 (jen GitHub).

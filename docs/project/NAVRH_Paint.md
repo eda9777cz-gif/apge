@@ -56,6 +56,7 @@ nástroj musí mít; při práci odškrtávat zde.
   „wash / build-up“, maskovací štětec, štítky a sady štětců, import .kpp / .bundle / .abr (Photoshop) / .gbr / .gih.
 - **Stabilizace tahu (P2):** ✅ None, Basic, Weighted, Stabilizer (lano + dotažení) – ADR-392; Pixel art (P9 pixel-perfect).
 - **Hotovo v P2 (ADR-392):** enginy Pixel (dab), Color Smudge (režim smearing: délka + color rate), Blur; tvar auto (kruh / čtverec + tvrdost, poměr, úhel), 12 předdefinovaných tvarů, vlastní z obrázku, rozptyl, náhoda (úhel, velikost, krytí), otáčení podle tahu, textura (zrno papíru), tlak → velikost / krytí / tok s křivkou, prolnutí add (záře), import .gbr, editor štětců s náhledem. **Zbývá na P9:** wash / build-up, dulling smudge, Bristle / Shape / Spray / Hatching / Grid / Curve / Dyna / Sketch / Particle / Clone / Filter / Deform / Tangent Normal / MyPaint enginy, senzory náklonu / rychlosti / vzdálenosti / fade, text / clipboard tvar, štítky a sady, .kpp / .bundle / .abr / .gih.
+- **Hotovo (ADR-403):** čára, obdélník, elipsa, mnohoúhelník, lomená čára (rastr, obrys štětcem + výplň), výplň (souvislá / podobná / výběr), přechod (lineární, bilineární, radiální, čtvercový, kuželový ×2, spirála ×2, opakování), lupa, multištětec (symetrie, zrcadlo, sněhová vločka), zrcadlové kreslení H / V, pop-up paleta, jen plátno (Tab), celá obrazovka, zkratky Krity + vlastní zkratky. **Zbývá:** dynamický štětec, smart patch, vzorek ve výplni, přechod podle tvaru, kapátko s průměrem, measure, text, kaligrafie, cage / liquify / mesh, mřížka / perspektiva, profily zkratek Photoshop / SAI.
 - **Nástroje (P4, P9):** štětec, čára, obdélník, elipsa, polyline, polygon, Bézierova křivka, freehand path, dynamický
   štětec, vícenásobný štětec (symetrie, zrcadlo, překlad, snowflake, kopie), smart patch, výplň (flood, podle barvy,
   přes výběr, vzorek), přechod (lineární, radiální, kuželový, spirála, tvar…), kapátko (vrstva / sloučené, průměr),
@@ -67,6 +68,8 @@ nástroj musí mít; při práci odškrtávat zde.
   přidat / ubrat / průnik, prolnutí, zvětšit / zmenšit, ohraničení, vyhladit, inverze, výběrová maska (malování
   výběru), globální výběrová maska, převod výběru na vektor.
 - **Hotovo (ADR-399):** vektorové vrstvy a tvary – obdélník (zaoblení), elipsa, čára, Bézierovo pero, volná ruka, výběr a transformace tvarů, úprava uzlů (roh / hladký), výplň / čára, pořadí, ostré při jakémkoli přiblížení, .ora (PNG + JSON), export SVG, převod na pixely. **Zbývá:** vektorový text, import SVG, booleovské operace, přechody ve výplni, převod výběru na vektor.
+- **Formáty – hotovo v ADR-405:** .kra a .psd čtení i zápis (vrstvy, skupiny, pass-through, režimy, masky, ořez, zámky; z Krity klon / filtr / soubor / SVG vektor jako pixely), filtrové vrstvy (bodové filtry), automatické ukládání + obnova, export vrstev do PNG. **Zbývá:** .kra animace, vektorové vrstvy Krity jako vektory, PSD úpravové / textové vrstvy a styly, 16 / 32 bitů, CMYK, filtrové masky, sousedské filtry ve filtrové vrstvě (blur…).
+- **Vrstvy – hotovo v ADR-404:** Zpět / Znovu pro strukturu, průchozí skupiny, zámek vrstvy, klonová vrstva, 28 režimů (+ Linear Burn / Light, Vivid / Pin Light, Hard Mix, Divide, Darker / Lighter Color, Grain Extract / Merge), styly vrstvy (stín, vnější záře, obrys), vlastnosti F3. **Zbývá:** filtrová / transformační / colorize maska a filtrová vrstva (P11), souborová vrstva (P7), vnitřní stín / bevel, rozdělení podle barev.
 - **Vrstvy – hotovo v P3 (ADR-393):** malířská, skupina (izolovaná), výplňová (barva), průhlednostní maska, ořez (clip), zámek alfy, 18 režimů W3C, duplikace, sloučení, zploštění, .ora. **Zbývá (P10):** pass-through skupin, klonová / vektorová / filtrová / souborová vrstva, výplň vzorem / generátorem, filtrová / transformační / výběrová / colorize maska, dědění alfy, zámek vrstvy, 30+ režimů Krity, vrstvové styly, rozdělení podle barev, Zpět pro strukturu vrstev.
 - **Vrstvy (P3, P10) – původní seznam:** malířská, skupina, klonová, vektorová, filtrová, výplňová (barva / vzor / generátor),
   souborová (link na soubor), průhlednostní maska, filtrová maska, transformační maska, výběrová maska, colorize maska
@@ -96,7 +99,7 @@ nástroj musí mít; při práci odškrtávat zde.
   dokovací panely (Brush Presets, Layers, Tool Options, Advanced Color, History, Snapshot, Overview, Reference,
   Palette, Pattern, Gradient, Small Color, Task Sets, Touch, Log viewer), malování na 3D model (s Klay).
 
-## 5. Klávesové zkratky (jako Krita)
+## 5. Klávesové zkratky (jako Krita) – hotovo ADR-403 (úplná tabulka v `ui/pt_shortcuts.gd`, úprava v Settings › Keyboard Shortcuts)
 B štětec, E přepínač guma, P kapátko (Ctrl+klik), [ ] velikost, Shift+tah velikost, M zrcadlení pohledu,
 4 / 6 otočení, 5 reset otočení, Ctrl+Z / Ctrl+Shift+Z, Ctrl+T transformace, Ctrl+Shift+N nová vrstva, Ins nová vrstva,
 Tab skrýt doky, pravé tlačítko pop-up paleta, mezerník posun, Ctrl+mezerník zoom.
