@@ -4261,3 +4261,26 @@ náhledy 12 předloh, logo. Ikony C (4 × 4) zatím nedodány – chybějící i
 Ověření: testy Klay (anim, core, decal, gizmo, paint, sculpt, split, tablet, tile2, ui, zone) prošly; klay_mesh_test
 (1) a klay_merge_tile_test (2) selhávají i na původním kódu – nesouvisí, zůstává otevřené. Snímky z Linuxu (xvfb).
 Neověřeno v GUI na Windows. Vydáno jako 2026.12.93 (jen GitHub).
+
+## ADR-409: Materials – moderní vzhled podle návrhu z Gemini, ikony, náhledy kategorií a světel, logo (2026-12-10)
+Uživatel: „Navrhni rework UI Materials a dej mi prompty pro Gemini.“ Z Gemini (Downloads\APGE\MaterialsTool): návrh
+knihovny / editoru, návrh Terrain Layers + From photo, ikony 6 × 6, koule 12 kategorií, 6 předvoleb světla, logo.
+- **Řezání:** `apge_native/cut_materials_gemini.py` → `materials/icons/*.png` (36), `materials/art/` (cat_*.jpg,
+  light_*.jpg, MtLogoSphere.png s kruhovou maskou, MtAppIcon.png); `gen_materials.py` balí i .png / .jpg.
+- **Vzhled:** grafit + karty jako Klay, ale **jantarový akcent #f0a640** (každý nástroj svůj akcent), motiv
+  `_make_theme()` (pole, tlačítka, zaškrtávátka bez rámečku, posuvníky, nabídky).
+- **Horní lišta:** koule + MATERIALS, segmentový přepínač Library / Terrain Layers, akce s ikonami, Undo / Redo
+  ikonami, vpravo Save a čip VRAM (odhad z `_vram_text`).
+- **Knihovna:** karta Library – hledání, kategorie s koulí z Gemini podle názvu (walls, floors, ground, rock, wood, metal,
+  fabric, glass, nature, roof, concrete, megascans) a počtem, mřížka materiálů s jantarovým okrajem výběru.
+- **Náhled:** karta, plovoucí lišta s tvary (ikony Sphere / Cube / Plane / Tiles / Wall) a světly (Day, Sunset,
+  Overcast + nově Night, Studio, Interior s náhledy), neutrální studiové pozadí (obloha jen pro světlo a odlesky).
+  **Pruh 8 kanálů** pod náhledem (Albedo … Opacity): náhled obrázku (načítá se ve vlákně, `_exit_tree` čeká na
+  dokončení – jinak pád při zavření), klik = vybrat obrázek, pravé tlačítko = odebrat; prázdný kanál = ikona.
+- **Vlastnosti:** sekce jako karty s ikonou a kreslenou šipkou (znaky ▸ ▾ chybí v některých písmech).
+- **From photo:** jantarové úchyty. Terrain Layers: karty ve stylu.
+Ověření: testy Materials (tool, terrain_layers, rectify, sss, interior) prošly (projekt s `materials/` jako
+`res://addons/apge_materials` a `res://mtool`, fixtury flat.png / facade.png). Neověřeno v GUI na Windows.
+Odloženo z návrhu: oblíbené (hvězdička), štítky, zobrazení jednoho kanálu v náhledu, opakování 2× / 4×, průvodce
+From photo po krocích, mřížka vrstev terénu uprostřed.
+Vydáno jako 2026.12.94 (jen GitHub).

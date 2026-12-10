@@ -67,6 +67,10 @@
 
 ![Klay](docs/images/klay.jpg)
 
+**Materials – nový vzhled** (knihovna s kategoriemi, náhled s tvary a světly, pruh kanálů textur, sekce vlastností):
+
+![Materials](docs/images/materials.jpg)
+
 ## Funkce
 
 **Editor**
