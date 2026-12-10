@@ -4193,3 +4193,30 @@ struktura i obraz beze změny, struktura .kra jako Krita, export vrstev, automat
 v res://tests/data) + 11 dalších testů Paintu (celkem 306 kontrol) prošlo. Neověřeno v GUI na Windows ani v samotné
 Kritě / Photoshopu (otevření našich souborů tam).
 Vydáno jako 2026.12.91 (jen GitHub).
+
+## ADR-406: APGE Paint – pomocníci pohledu jako Krita: mřížka, pravítka, vodítka, přichytávání, perspektivní pomocníci, reference, přehled (2026-12-10)
+Pokračování zadání „dokonči funkce a klávesové zkratky z Krity“ (část 4 = P8).
+- **Modul** `ui/pt_view_aids.gd` (plátno: `canvas.aids`): vstup, kreslení a přichytávání.
+- **Mřížka** (View › Show Grid Ctrl+Shift+', Snap to Grid Ctrl+Shift+;, Grid Settings…: rozestup X / Y,
+  dělení, barva); kreslí se jen viditelná část a jen když jsou čáry ≥ 4 px od sebe.
+- **Pravítka** (Ctrl+Alt+R): popisky po 1 / 2 / 5 × 10ⁿ podle zoomu, značka kurzoru; kreslí je vlastní uzel bez
+  materiálu plátna (plátno míchá předem vynásobenou alfou – písmo mělo rámečky).
+- **Vodítka** (Ctrl+'): tažení z pravítka = nové, tažení = přesun, puštění na pravítko / mimo = smazat, zámek, Clear,
+  přichytávání (Ctrl+;). Uložené v dokumentu (`doc.guides`, .ora `apge-guides`).
+- **Perspektivní pomocníci** (nástroj Assistant): pravítko, nekonečné pravítko, paralelní pravítko, úběžník,
+  perspektiva 4 body (2 úběžníky z protilehlých hran, vnitřní mřížka 4 × 4), elipsa (3 úchyty), soustředné elipsy.
+  Klik = nový, tažení úchytů, Ctrl+klik = smazat. **Přichytávání tahů štětce** (jako Krita): útvar se vybere podle
+  směru prvních ~8 px pohybu (nejmenší úhel; u absolutních pravítek / elips penalizace vzdálenosti), body se do té
+  doby drží a pak se celý tah promítne. Tahy z kódu (čára, tvary) se nepřichytávají. Uložené v .ora `apge-assistants`.
+- **Referenční obrázky** (nástroj Reference, View › Add Reference Image…): nad obrazem, tažení = přesun, roh =
+  zvětšení, krytí, Delete; .ora `apge-references` + data/refN.png.
+- **Přichytávání** bodů rastrových nástrojů (čára, tvary, přechod) k mřížce a vodítkům.
+- **Přehled** (View › Overview): okno s celým obrazem a rámečkem pohledu, klik / tah = posun pohledu.
+- Nové akce zkratek: mřížka, přichytávání, pravítka, vodítka, přehled, nástroje Assistant a Reference.
+Ověření: `tests/paint/paint_view_test.gd` (20 kontrol: zkratky mřížky, přichycení bodu i obdélníku k mřížce,
+vodítka z pravítek / přesun / smazání / přichycení, tah přichycený k úběžníku, k pravítku, perspektiva = 2 směry,
+tah po elipse, volný tah bez přichytávání, reference přesun / zvětšení, .ora s vodítky / pomocníky / referencí,
+přehled) + 12 dalších testů Paintu (celkem 326 kontrol) prošlo. Neověřeno v GUI na Windows. Odloženo: fish-eye,
+spline, 3bodová perspektiva, víc pohledů na dokument, pracovní prostory. Dočasné ikony nástrojů z existující sady
+(PtAssistPerspective, PtReference); prompt pro nové ikony poslán uživateli.
+Vydáno jako 2026.12.92 (jen GitHub).

@@ -59,6 +59,10 @@
 
 ![Paint – vektory](docs/images/paint-vector.jpg)
 
+**Paint – pomocníci pohledu** (pravítka, vodítka, mřížka, perspektivní pomocník s přichytáváním tahů, referenční obrázek):
+
+![Paint – pomocníci](docs/images/paint-view.jpg)
+
 ## Funkce
 
 **Editor**
