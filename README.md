@@ -63,6 +63,10 @@
 
 ![Paint – pomocníci](docs/images/paint-view.jpg)
 
+**Paint – editor štětců** (předvolby po skupinách, kreslení do náhledu, hustota vzoru a rozptyl, barevná náhoda, průběh tahu, tvary hrotu, křivka tlaku):
+
+![Paint – editor štětců](docs/images/paint-brush-editor.jpg)
+
 **Klay – nový vzhled** (lišta nástrojů se skupinami, segmentový přepínač režimů, Outliner, panel textur):
 
 ![Klay](docs/images/klay.jpg)

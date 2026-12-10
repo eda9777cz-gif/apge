@@ -4284,3 +4284,68 @@ Ověření: testy Materials (tool, terrain_layers, rectify, sss, interior) proš
 Odloženo z návrhu: oblíbené (hvězdička), štítky, zobrazení jednoho kanálu v náhledu, opakování 2× / 4×, průvodce
 From photo po krocích, mřížka vrstev terénu uprostřed.
 Vydáno jako 2026.12.94 (jen GitHub).
+
+## ADR-410: Materials – oprava ukládání textur, export PNG, přetažení do pruhu kanálů; Content – plné / prázdné složky (2026-12-10)
+Uživatel: v Materials nefunguje Save (textury), chybí export PNG, pruh kanálů nefunguje; v Content mají být složky
+s obsahem vidět jako plné.
+- **Save:** `PortableCompressedTexture2D` uložil prázdný soubor (362 B, po načtení 0 × 0 px), pokud neběží editor se
+  zapnutým `set_keep_all_compressed_buffers` (cloud test, hra, příkazová řádka) → v `mt_material.gd _texture()`
+  `keep_compressed_buffer = true`. Ověřeno: albedo.res 106 kB, po načtení v novém procesu 460 × 460. Ve Windows editoru
+  přepínač nastavuje EditorNode, takže příčinu chyby uživatele tím jistě nevysvětluji – ověřit v GUI.
+- **Export PNG:** tlačítko „Export PNG“ v liště → výběr složky → `M.export_pngs()` zapíše <jméno>_albedo / _normal /
+  _roughness / _metallic / _ao / _height (i odhadnutá) / _emission / _opacity / _orm.png.
+- **Pruh kanálů:** klik fungoval (test kliknutím otevře dialog); doplněno přetažení obrázku z FileSystemu editoru
+  (`set_drag_forwarding`) a z Průzkumníka (`files_dropped` okna – nad kartou = ten kanál, jinde = rozpoznání podle
+  názvu), prázdný slot ukazuje „drop image“.
+- **Content:** `_folder_icon(základ, cesta)` – `<základ>_full` když složka (rekurzivně, hloubka 6, bez .import / .uid /
+  skrytých) obsahuje soubor, jinak `<základ>_empty`; cache `_dir_full` se maže v `refresh()`. Dočasné ikony
+  `folder_*_full/_empty.png` odvozené z původních – nahrazeny ikonami z Gemini (viz níže).
+Doplněno (15:45): ikony složek z Gemini (Downloads\APGE\Content, `cut_content_gemini.py`, 4 × 3): folder_closed / open /
+favorite / locked × full / empty, collection_full / _empty (kolekce podle počtu položek), folder_new (nabídka New Folder…),
+folder_root (kořen res:// ve stromu). Prázdné složky jsou obrys, plné vyplněné s papíry.
+Doplněno (15:50): Tools Library – ikony karet Klay a Materials nahrazeny novými logy (klay/art/KlayMascot.png →
+tools_hub/icons/tool_klay.png, materials/art/MtLogoSphere.png → tool_materials.png), `gen_tools.py`.
+Ověření: testy Materials (tool, terrain_layers, rectify), test uložení + načtení, export 6 PNG, klik do pruhu,
+`_has_content` na plné / prázdné složce. Neověřeno v GUI na Windows. Vydáno jako 2026.12.95 (jen GitHub).
+
+## ADR-411: Paint – nastavení chování štětců (hustota vzoru, rozestupy, rozmanitost, barvy, průběh tahu) (2026-12-10)
+Uživatel: „chci si v Paint nastavovat, jak se budou štětce chovat (jak husté budou paterny, jak daleko od sebe,
+rozmanitost velikosti a ostatní), vymysli i co by se ještě hodilo.“
+- **PtBrush** (`core/pt_brush.gd`), nové vlastnosti (ukládají se ve vlastních štětcích i předvolbách):
+  - vzor: `count` (otisků na krok 1–32), `scatter_along` (rozptyl podél tahu; `scatter` = napříč), `spacing_px`
+    (pevný rozestup), `spacing_jitter` (náhodný rozestup);
+  - tvar: `ratio_jitter` (náhodná kulatost), `flip_x` / `flip_y` (náhodné zrcadlení – záporná šířka / výška otisku);
+  - barva: `hue_jitter`, `sat_jitter`, `val_jitter`, `bg_mix_jitter` (přimíchání barvy pozadí), `color_per_stroke`
+    (náhoda jednou za tah) – otisk má 7. prvek Vector4, barvu počítá `PtBrush.shifted_color()` (plátno, náhled editoru;
+    guma a maska bez barvy);
+  - průběh tahu: `fade_in` (náběh px), `fade_out` (po tolika px tah vyhasne), `speed_size` / `speed_opacity`
+    (rychlost tahu → velikost / krytí, −100…100 %), `pressure_min` (nejmenší velikost při slabém tlaku, dřív pevně 8 %).
+  - `_make_all()` = count otisků; rozestup se počítá dál i když vyhaslé otisky nevzniknou.
+- **Editor štětců (F5)** se záložkami jako Krita: General, Shape, Pattern, Variety, Stroke, Pen, Texture.
+- **Multištětec** (`map_dab`) přenáší barevný posun.
+- **9 nových předvoleb** s náhledy z Gemini (ADR-407): Spray, Sketch, Particle, Dyna Ink, Ink Brush, Pastel,
+  Crosshatch, Wet Wash, Pixel Art; Grass a Leaves mají jemnou náhodu odstínu a jasu (celkem 34 předvoleb).
+Ověření: `tests/paint/paint_brush_dyn_test.gd` (20 kontrol: count, pevný / náhodný rozestup, rozptyl podél,
+vyhasnutí, náběh, zrcadlení, kulatost, odstín / jas, barva za tah, pozadí, pressure_min, rychlost, ukládání, editor
+7 záložek a posuvníky, předvolby, tah s náhodným odstínem na plátně); paint_p2_test upraven na ≥ 25 předvoleb;
+všech 14 testů Paintu (346 kontrol) prošlo. Neověřeno v GUI na Windows. Vydáno jako 2026.12.95 (jen GitHub).
+
+## ADR-412: Paint – nový editor štětců podle návrhu z Gemini, motiv Paintu (2026-12-10)
+Uživatel: „upravil bych ještě UI Paint studia, hlavně brush editor“. Z Gemini (Downloads\APGE\PaintStudio): návrh
+editoru štětců, návrh hlavního okna, list ikon editoru 6 × 6 (`apge_native/cut_paint_be_gemini.py` → paint/icons/Be*.png).
+List tvarů hrotu Gemini nedodal – náhledy hrotů se kreslí z `PtBrush.tip_image()`.
+- **Editor štětců (`ui/pt_brush_editor.gd`)**, tři sloupce:
+  - vlevo hledání a předvolby po skupinách (Sketch, Ink, Paint, Texture, Effects, Erasers, Custom) jako karty s náhledem
+    tahu (brushes/<id>.png); vybraná modře; klik = `preset_chosen` → obrazovka vybere předvolbu / vlastní štětec;
+  - uprostřed náhled s pozadím White / Dark / Color stripes a **kreslením myší / perem do náhledu („Try it here“)**,
+    název štětce, Reset (`reset_requested` = znovu vybrat předvolbu) a Save as custom brush; svislý pruh záložek
+    s ikonami (General, Shape, Pattern, Variety, Stroke, Pen, Texture) a řádky posuvník + číselné pole s jednotkou;
+  - vpravo mřížka 12 tvarů hrotu s náhledy a křivka tlaku (tažením nahoru / dolů), přepínače Pressure → Size /
+    Opacity, Tilt → Angle. Šipka „→“ jen pokud ji písmo má.
+- **Motiv Paintu** `PtBrushEditor.make_theme()` (pole, seznamy, tlačítka, zaškrtávátka, modré posuvníky, nabídky,
+  tooltipy, lišty) použitý i v hlavním okně; panel #1c1d20. Obrazovka: `PRESET_GROUPS`, `_brush_list()`,
+  `_current_brush_name()`.
+Ověření: paint_brush_dyn_test rozšířen na 26 kontrol (záložky, hrot Leaf, číselné pole, seznam 34 štětců, výběr
+Pastel z editoru, Reset); všech 14 testů Paintu (352 kontrol) prošlo. Neověřeno v GUI na Windows.
+Odloženo z návrhu hlavního okna: čip štětce v liště, sbalovací karty vpravo, záložka dokumentu.
+Vydáno jako 2026.12.95 spolu s ADR-410 a 411 (jen GitHub).
