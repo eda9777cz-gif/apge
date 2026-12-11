@@ -1,5 +1,12 @@
 # Změny
 
+## 2026.12.98
+- ADR-424 Story: zjednodušené UI – storyboard kapitol, chat dialogů, postavy s portréty, lišta režimů.
+- ADR-425 Particles přejmenován na Embr – nový vzhled z Gemini.
+- ADR-426 Embr: fotografické textury, vrstvy emitorů se zpožděním, sub-emitory, časová osa, měřič výkonu.
+- ADR-427 Embr: 6 nových předloh (Molotov, Flamethrower, Toxic gas, Falling ash, Breaking glass, Smoke grenade).
+- ADR-428 Klay Sculpt jako v ZBrush: sochat jde cokoli (i importované modely), nativní jádro, štětce ZBrush, maska, polyskupiny, Sculptris Pro, DynaMesh, symetrie.
+
 ## 2026.12.97
 - ADR-414 Paint přejmenován na Tinkt (logo, ikona, obálky z Gemini).
 - ADR-415 Brikk: nový vzhled (oranžová, ikony s popisky, lišta Snap / Angle / Grid), 16 fotografických materiálů.

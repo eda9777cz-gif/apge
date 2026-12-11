@@ -4497,3 +4497,114 @@ z vložených souborů (`wd_art`).
   v Landscape, hlášky. Interně beze změny (id „world“, třídy APGEWorld*).
 Ověření: snímky editoru (Linux build, xvfb) – Tools Library s ikonami Atlass / Brikk / Mattr, Atlass Overview,
 Generate s náhledem světa, Import, Optimize, Mattr. Neověřeno v GUI na Windows. Nevydáno (2026.12.97).
+
+## ADR-424: Story – zjednodušené UI, nový vzhled z Gemini (2026-12-11)
+Uživatel: „kompletní rework UI pro zjednodušení nástroje Story“. Jméno zůstává Story (uživatel jiné nezvolil),
+akcent fialová `#a77cf2`, grafitová paleta. Grafika z Downloads\APGE\StoryTool (`apge_native/cut_story_gemini.py`):
+36 ikon `story/icons/St*.png`, logo `story/art/StoryLogo.png` (maskot knížka + nápis STORY v Montserrat Bold),
+`StoryMascot.png`, 10 šablon `story/art/templates/*.jpg`, 8 portrétů `story/art/portraits/*.jpg`, `tool_story.png`,
+obálky `story_hero.jpg` + `story_capsule.jpg`; `gen_story.py` balí i .png / .jpg.
+- **Rozložení (`ui/st_screen.gd`):** horní lišta (logo, název příběhu, Zpět / Znovu, štítek počtu problémů → Check,
+  hledání, Scene, jediné fialové „+ New“ pro questy ze šablon / dialogy ze šablon / postavu / kapitolu, zelené Play from
+  here, uložit); vlevo lišta režimů Story, Quests, Dialogues, Characters, Variables, Check; vpravo inspektor (původní
+  stránky questu, postavy, příběhu) s patičkou posun / kopie / smazání; dole stavový řádek s počty. Osnova (strom)
+  a postranní panel zrušeny.
+- **Story:** storyboard – sloupce kapitol s kartami questů (obrázek podle typu prvního kroku, kroky jako štítky,
+  odznaky Start / Auto / Not linked), šipky řetězce next_quest, „+ Add quest“ v kapitole, „+ New chapter“; prázdný
+  příběh nabídne šablony. Klik = úprava, dvojklik = Play from here.
+- **Quests:** šablony s obrázky + všechny questy jako karty v pořadí příběhu.
+- **Dialogues:** seznam s portréty, uprostřed přepínač Chat / Script / Graph. Chat = scénář jako bubliny (portrét,
+  jméno v barvě postavy, štítky voice / anim), volby jako tlačítka se šipkou na návěští, podmínky a akce jako pilulky;
+  klik na řádek → inspektor (mluvčí, text, hlas s výběrem a poslechem, animace, kamera, smazání); spodní řádek: mluvčí,
+  text + Enter (vloží za vybraný řádek, střídá mluvčího), + Choice (dvě odpovědi s návěštími), + Action (12 akcí).
+  Vše se zapisuje do scénáře a čte znovu (`model.reparse`), scénář i graf zůstaly.
+- **Characters:** karty s portrétem a počtem replik; 8 hotových portrétů – klik přidá postavu a portrét zkopíruje do
+  `res://story/portraits/` (exportuje se s hrou). Postava bez portrétu = kruh v její barvě.
+- **Variables:** stránka proměnných přes celé okno. **Check:** seznam problémů (klik otevře místo) a tahák.
+Test `tests/story/story_ui_test.gd` (13 kontrol), snímky storyboardu, chatu, postav, questů a karty v editoru
+(Linux, xvfb). Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-425: Particles přejmenován na Embr – nový vzhled podle návrhu z Gemini (2026-12-11)
+Uživatel: „rework a zmodernizování particles, vymysli mu moderní jméno“. Jméno **Embr** (viditelné jméno karty,
+pluginu a v Tools; interně dál `particles/`, Pt*, id „particles“, `res://particles/`, `APGEParticles`), akcent
+zůstává oranžová `#ff8a3d`, grafitová paleta. Grafika z Downloads\APGE\Embr (`apge_native/cut_embr_gemini.py`):
+36 ikon `particles/icons/Fx*.png`, logo `particles/art/EmbrLogo.png` (maskot plamínek + EMBR + APGE VFX STUDIO),
+`EmbrMascot.png`, 36 náhledů předloh `particles/art/thumbs/<id>.jpg`, `tool_particles.png`, obálky
+`particles_hero.jpg` + `particles_capsule.jpg`; `gen_particles.py` balí i .png / .jpg.
+- **Rozložení (`ui/pt_screen.gd`):** horní lišta (logo, název efektu, ● unsaved, New / Open / Save / Add to scene,
+  Zpět / Znovu; uprostřed přehrávání: pauza, restart, smyčka jednorázových efektů, rychlost; vpravo štítek výkonu).
+  Vlevo knihovna se štítky kategorií (All / Fire & Smoke / …) a kartami s obrázkem, aktuální předloha zvýrazněná.
+  Uprostřed náhled s překryvem FPS · Emitters · Particles a pozadím Dark / Sky / Grid / Checker, pod ním časová osa
+  emitorů (ADR-426). Vpravo karty modulů s ikonami, přepínačem zapnutí, náhledem barvy během života (pruh na
+  šachovnici), křivkou velikosti a náhledem textury.
+- C++ `module/apge_particles_editor.*`: plugin a holder „Embr“; Tools registry: jméno / obrazovka „Embr“.
+Test `tests/particles/embr_test.gd`, snímky karty a Tools v editoru (Linux, xvfb). Neověřeno v GUI na Windows.
+
+## ADR-426: Embr – fotografické textury, vrstvy emitorů, sub-emitory, měřič výkonu (2026-12-11)
+- **Fotografické textury:** z Gemini (černé pozadí → alfa z jasu, barva bez předpronásobení, okraje buňky do
+  průhledna) `particles/art/textures/`: atlasy `smoke_atlas`, `fire_atlas` (4 × 4, 512 px) + 16 samostatných
+  (jiskra, uhlík, záblesk výstřelu, rázová vlna, krev ×2, kapka, koruna šplouchnutí, prach, hlína, třísky, sklo,
+  list, popel, jedovatý obláček, runa). Render › Sprite má nové volby `smoke_photo`, `fire_photo`, `spark_streak` …
+  (`PtSprites.PHOTO`). Atlas = každá částice náhodný snímek 4 × 4 (`PtBuilder.frames`). V náhledu se textura čte
+  z doplňku; při uložení se zapíše do projektu jako `res://particles/textures/<jméno>.res`
+  (PortableCompressedTexture2D bezztrátově, `keep_compressed_buffer`), scéna na ni odkazuje – žádný import, exportuje
+  se s hrou. Oprava enginu (`apply_apge_native.py`): `PortableCompressedTexture2D.set_size_override` při načítání
+  .res volal RenderingServer před vytvořením textury („tex is null“).
+- **Vrstvy:** `effect["layers"]` = další emitory `{name, enabled, delay, sub, sub_amount, modules}`
+  (`PtEffect.new_layer / layers / normalize_layer`); hlavní emitor je efekt sám (`main_name`). Builder je postaví jako
+  dětské GPUParticles; zpoždění přes AnimationPlayer „LayerDelays“ (autoplay „start“, klíč `emitting`), bez skriptu.
+  **Sub-emitor:** vrstva se `sub` = „end“ / „collision“ se nastaví jako `sub_emitter` hlavního emitoru
+  (`sub_emitter_mode`, `sub_emitter_amount_at_end / _at_collision`), sama neemituje; jen jedna vrstva.
+  UI: časová osa emitorů (oko = zapnout / vypnout, název = upravit vpravo, pruh od zpoždění po konec života,
+  kosočtverec = dávka, „on death / collision“ u sub-emitoru, duplikovat, smazat), „+ Layer“ (prázdná, kopie
+  vybraného, jiskry při smrti částic, kouř se zpožděním). Vpravo se upravuje vybraný emitor (`_cur()`), u vrstvy
+  karta Layer (jméno, „Starts“ s effect / where particles die / where particles hit, zpoždění nebo počet na částici).
+  Náhled: restart a rychlost pro všechny vrstvy, smyčka jednorázového efektu až po doběhnutí všech.
+- **Výkon:** `PtEffect.cost` – součet částic všech zapnutých emitorů (sub-emitor × počet na částici), hrubý odhad ms
+  (stopy dražší); štítek zelený < 3000, oranžový < 8000, jinak červený. Odhad, ne měření.
+Starší efekty bez vrstev se otevírají beze změny (`normalize`).
+
+## ADR-427: Embr – nové předlohy a fotografické verze starých (2026-12-11)
+Nové: **Molotov fire** (+ vrstvy Glass a Smoke), **Flamethrower** (+ Black smoke, kolize stop), **Toxic gas**,
+**Falling ash**, **Breaking glass**, **Smoke grenade** (38 předloh). Vrstvy v předlohách (`"layers"` v PRESETS,
+`PtLibrary.make`): Campfire (+ Smoke se zpožděním, Embers), Explosion (+ Fireball, Shockwave, Debris sparks).
+Fotografické textury dostaly Campfire, Explosion, Sparks, Chimney smoke, Car exhaust, Ground fog, Waterfall mist,
+Falling leaves, Hit: dirt, Muzzle flash. Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-428: Klay Sculpt jako v ZBrush – sochat jde cokoli, nativní jádro (2026-12-11)
+Uživatel: „předělej v Klay Sculpting stejně jako to má ZBrush a abych nemusel přímo přidávat tvary na sculpting, ale
+mohl to používat na cokoli, co přidám; nastuduj si, jak to funguje v ZBrush“. Podle dokumentace ZBrush (Maxon:
+Sculpting Brushes, Draw palette – Draw Size / Focal Shift / Z Intensity / ZAdd–ZSub, Masking, Polygroups, DynaMesh,
+Sculptris Pro, klávesové zkratky).
+- **Nativní jádro `APGESculptMesh` (C++ `module/apge_sculpt.*`):** vrcholy, barva, kanály materiálu, maska ve
+  vrcholech, polyskupiny a skrytí po trojúhelnících; CSR topologie, bloky trojúhelníků s obálkou (Morton). Štětce
+  `dab`: standard, clay, clay_buildup, dam_standard, inflate, pinch, flatten, trim_dynamic, hpolish, layer (výška
+  z pozice na začátku tahu, nesčítá se), smooth, mask, paint, channel; volby focal (Focal Shift), zsub, alpha
+  (round / square / noise), backface (Backface mask). Move / Move Topological (jen souvislá část povrchu od zásahu)
+  `move_begin/update/end`, SnakeHook `snake`, Sculptris Pro `tessellate` (červeno-zelené dělení dlouhých hran pod
+  štětcem), `densify`, Loop `subdivide`, DynaMesh `remesh` (obsazenost mřížky paritou paprsků, otevřená síť =
+  slupka, rozmazání, surface nets, promítnutí na původní povrch a přenos barvy / kanálů / masky / skupin), maska
+  (fill, invert, blur, sharpen, grow / shrink), skupiny (group_masked = Ctrl+W, hide_group / izolace, show_all,
+  hide_masked), `mesh_arrays` (maska ztmavená, barvy skupin). `klay/core/klay_sculpt.gd` je tenký obal se starým
+  rozhraním (stroke / grab / verts…), takže starší kód i testy fungují.
+- **Sochat jde cokoli:** `KlayDocument.to_sculpt` převádí kostku, síť i celou skupinu **přesně** (dřív náhradní
+  koule / kvádr): `KlayBuilder.element_soup` → svaření → zhuštění na rovnoměrné hrany (Detail = dílků na nejdelší
+  straně, výchozí 64) → barva a kanály z textury Klay (`transfer_texture`); každý zdrojový prvek = polyskupina,
+  originály se skryjí. Přepnutí do Sculpt s vybraným objektem ho rovnou převede, klik na jiný objekt v režimu Sculpt
+  ho převede / vybere (jako SubTool v ZBrush). **Import modelu** (`import_sculpt`): .glb / .gltf / .obj / .tscn /
+  .res / .mesh z projektu – všechny MeshInstance3D, barva z albeda (textura po rozích nebo barva), povrch = polyskupina.
+- **UI (`klay_screen.gd`, Sculpt):** 17 štětců v mřížce, ZAdd / ZSub, Draw Size, Z Intensity, Focal Shift, Alpha,
+  tlak pera, Backface mask, Lazy Mouse; Symmetry X / Y / Z (střed = pivot nebo střed tvaru) + Radial 1–16×;
+  Masking (Invert, Clear, All, Blur, Sharpen, Grow, Shrink); Polygroups (zobrazit, Group masked, Hide masked,
+  Show all); Geometry (Sculptris Pro + Detail, DynaMesh s rozlišením, Divide, Smooth all), Import model…, Low-poly.
+  Klávesy jako ZBrush: Alt = ZSub, Shift = Smooth, Ctrl = maska (Ctrl+Alt maže), Ctrl+klik na model = rozmazat
+  masku (Ctrl+Alt+klik = zostřit), Ctrl+klik do prázdna = obrátit masku, Ctrl+Shift+klik na polyskupinu = jen ona
+  (+Alt = skrýt ji), Ctrl+Shift+klik do prázdna = ukázat vše, Ctrl+W, Ctrl+I, Ctrl+A / Ctrl+Shift+A, Ctrl+D,
+  X = symetrie, Shift+F = polyskupiny, [ ] = Draw Size. UV atlas je v Sculpt schovaný.
+- Ukládání: nové pole prvku `s_mask`, `s_groups`, `s_hidden` (PackedByteArray se kóduje jako ostatní packed pole).
+- Chybí proti ZBrush (možné další kroky): úrovně dělení s přenosem detailu (D / Shift+D), ZRemesher, vrstvy,
+  Move se symetrií, vlastní alfy z obrázků, křivkové štětce, Clip / Insert mesh, nové ikony štětců z Gemini
+  (teď se opakují ikony Klay).
+Test `tests/klay/klay_zbrush_test.gd` (31 kontrol; cloud: projekt vgtest, klay jako `res://addons/apge_klay`),
+všechny dosavadní testy Klay a Brikku beze změny (klay_mesh_test a klay_merge_tile_test selhávají i dřív).
+Neověřeno v GUI na Windows. Nevydáno.

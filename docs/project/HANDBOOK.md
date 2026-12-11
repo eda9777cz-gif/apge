@@ -1,7 +1,7 @@
 # APGE – příručka pro AI modely (předávací dokument)
 
 > Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
-> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 11. 12. 2026 (ADR-423).
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 11. 12. 2026 (ADR-428).
 > Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
 
 ---
@@ -76,7 +76,7 @@ Pravidla na PC:
 
 ```
 Hry a datové projekty (GDScript)            ◄── Python geo pipeline (DEM/OSM/ČÚZK → regiony)
-Vestavěné nástroje (GDScript v exe): Klay, Pixel Studio, Brikk, Story, Sky, Cutscenes, Particles, UI Theme, Food Chain, Materials, Tools hub
+Vestavěné nástroje (GDScript v exe): Klay, Pixel Studio, Brikk, Story, Sky, Cutscenes, Embr (Particles), UI Theme, Food Chain, Materials, Tools hub
 Nativní modul modules/apge (C++, ~35k řádků): terén, streaming, LOD/Nanite-like, voda, atmosféra, GI/RT,
    tráva, lesy, látky, vlasy, audio, síť, hráč, editory (World/Landscape, Megascans, Tools, Klay/Pixel/Brikk/Story/Sky/Cutscenes/Particles host)
 Godot 4.7.2 + patche (značka APGE, výchozí nastavení editoru)
@@ -143,7 +143,7 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 87 (PC), GitHub 2026.12.97; ADR poslední 423; před buildem vydání nastavit module/apge_release_version.gen.h).
+Číslo N roste (poslední použité: 87 (PC), GitHub 2026.12.98; ADR poslední 428; před buildem vydání nastavit module/apge_release_version.gen.h).
 
 ---
 
