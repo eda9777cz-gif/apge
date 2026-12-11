@@ -4349,3 +4349,31 @@ Ověření: paint_brush_dyn_test rozšířen na 26 kontrol (záložky, hrot Leaf
 Pastel z editoru, Reset); všech 14 testů Paintu (352 kontrol) prošlo. Neověřeno v GUI na Windows.
 Odloženo z návrhu hlavního okna: čip štětce v liště, sbalovací karty vpravo, záložka dokumentu.
 Vydáno jako 2026.12.95 spolu s ADR-410 a 411 (jen GitHub).
+Oprava (16:35, uživatel: okno nebylo uprostřed a přesahovalo obrazovku při měřítku editoru): `open_centered()` –
+velikost 1320 × 800 × měřítko, nejvýš 92 % okna editoru (`popup_centered_clamped`), minimum 1040 × 640, po zobrazení
+znovu vystředit (nativní okno podle polohy okna editoru). Vydáno jako 2026.12.96.
+
+## ADR-413: Paint – chytrý výběr objektu, odstranění objektu (výplň podle obsahu), vyříznutí do nové vrstvy (2026-12-10)
+Uživatel: „přidej ještě nástroje smart select a odstranění / vyříznutí objektu“.
+- **C++ `APGEPaintSmart`** (`module/apge_paint_smart.{h,cpp}`, registrováno v register_types.cpp):
+  - `object_mask(rgba, w, h, rect, seeds)` – zjednodušený GrabCut: zmenšení na ≤ 320 px, barevné modely popředí /
+    pozadí (histogram 16³ vyhlazený 3×3×3), pravděpodobnost vyhlazená podle hran (váhy exp(−β·Δbarva²)), 5–7 iterací,
+    souvislé oblasti (se semínkem / největší), zaplnění děr; v plném rozlišení u hrany rozhodne barva (průměr
+    objektu a pozadí v okolí 5 × 5) → měkký okraj. Obdélník prázdný = celý obraz (pozadí = 6 % pruh u okraje),
+    semínko = bod kliknutí.
+  - `inpaint(rgba, w, h, mask)` – výplň podle obsahu: výřez díra + okolí, díra o 2 px větší, pyramida do ~8 px,
+    nejhrubší úroveň difuzí, pak na každé úrovni PatchMatch (záplata 7 × 7, jemná 5 × 5; šíření + náhodné hledání)
+    a hlasování (vážený průměr překrývajících se záplat); měkký okraj masky se prolne s původními pixely.
+- **GDScript:** `PtSelect.select_mask_image()`, `select_object()`, `draw_disc()`, `selection_mask()`;
+  plátno `smart_select()`, `remove_with_mask()`, `remove_selection()`, `remove_stroke()`; obrazovka `cut_out_object()`.
+- **Nástroje:** Smart select (obdélník kolem objektu / kliknutí na objekt, Shift = přidat, Alt = ubrat; volby: vzorek
+  ze všech vrstev / aktivní, Select Subject, Remove, Cut Out to Layer) a Remove (přetřít objekt štětcem masky, puštění
+  = výplň podle obsahu; velikost 4–400 px; Remove selection).
+- **Menu a zkratky:** Edit › Remove Object (Content-Aware Fill) Ctrl+Shift+Backspace, Select › Select Subject,
+  Layer › Cut Out Object to New Layer Ctrl+Shift+J (objekt do vrstvy „Object“ nad aktivní, díra se vyplní; jeden krok
+  Zpět). Ikony PtSmartSelect (složená z PtSelRect + jiskry) a PtSmartPatch.
+- Pracuje se na aktivní malířské vrstvě (Remove) / složeném obrazu nebo vrstvě (Smart select).
+Ověření: `tests/paint/paint_smart_test.gd` (15 kontrol: výběr obdélníkem / kliknutím / Select Subject IoU 1,00 na
+testovací scéně, Remove výběru i tahem, Zpět, Cut Out – nová vrstva s objektem, díra vyplněná, Zpět); vizuálně na
+obrázcích z Gemini (koule, auto): výběr ~10–25 ms, výplň 150–300 ms. Všech 15 testů Paintu (367 kontrol) prošlo.
+Neověřeno v GUI na Windows. Vydáno jako 2026.12.96 (jen GitHub), spolu s opravou polohy editoru štětců.
