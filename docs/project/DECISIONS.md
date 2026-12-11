@@ -4377,3 +4377,123 @@ Ověření: `tests/paint/paint_smart_test.gd` (15 kontrol: výběr obdélníkem 
 testovací scéně, Remove výběru i tahem, Zpět, Cut Out – nová vrstva s objektem, díra vyplněná, Zpět); vizuálně na
 obrázcích z Gemini (koule, auto): výběr ~10–25 ms, výplň 150–300 ms. Všech 15 testů Paintu (367 kontrol) prošlo.
 Neověřeno v GUI na Windows. Vydáno jako 2026.12.96 (jen GitHub), spolu s opravou polohy editoru štětců.
+
+## ADR-414: Paint přejmenován na Tinkt – nové logo, ikona a obálky z Gemini (2026-12-11)
+Uživatel: „vymysli nové jméno pro Paint Studio, něco originálního ve stylu ostatních nástrojů“. Návrhy: Tinkt
+(tint + ink), Pigmo, Smeer, Gessa; uživatel vzal Tinkt a dodal grafiku (Downloads\APGE\Tinkt).
+- **Grafika** (`apge_native/cut_tinkt_gemini.py`): paint/art/PaintLogo.png (logo do lišty, pozadí → alfa),
+  tools_hub/icons/tool_paint.png (znak bez dlaždice), paint/art/paint_hero.jpg + paint_capsule.jpg a
+  tools_hub/covers/paint_hero.jpg (1380 × 645) + paint_capsule.jpg (848 × 1272). Barvy beze změny (modrá + oranžová).
+- **Jméno:** hlavní obrazovka editoru „Tinkt“ (C++ `get_plugin_name`, holder), Tools Library (th_registry name +
+  screen), `pt_screen.gd` name, hlášky (obnova autosave, tablet), popis v .kra / paletách „APGE Tinkt“, odkazy
+  v Klay (Tinkt › Settings › Tablet Settings). Interní názvy (složka paint/, třídy Pt*, id „paint“, testy) beze změny,
+  aby se nerozbily projekty ani uložená nastavení (oblíbené v Tools Library jdou podle id).
+Ověření: testy Paintu (home, p1, p6, formats, smart) prošly, snímek lišty s logem TINKT. Neověřeno v GUI na Windows.
+Nevydáno – čeká na pokyn uživatele.
+
+## ADR-415: Brikk – nový vzhled podle návrhu z Gemini, fotografické materiály (2026-12-11)
+Uživatel: „stejný grafický rework pro Brikk + vylepšit a přidat, co by se hodilo“. Volby uživatele: akcent cihlově
+oranžová, realistický styl, novinky a (zchátrání / ruiny), c (půdorys 2D s kótami), f (ploty, zábradlí, balkony, terasy,
+sloupy, trámy), g (katalog oken a dveří ve stylech + vlastní modely i z Klay), h (tapety, obklady, lišty); začít vzhledem.
+Grafika v Downloads\APGE\Brikk (návrh okna, 2 listy ikon, logo, materiály, předlohy budov, katalog oken a dveří).
+- **Grafika** (`apge_native/cut_brikk_gemini.py`): 45 ikon `brikk/icons/Bk*.png` (128 px, i pro budoucí novinky:
+  Fence, Railing, Balcony, Column, Beam, Porch, Tiles, Trim, CustomModel, KlayModel, Decay, Boarded, Debris, PlanView,
+  Measure, Label…; SVG zůstávají jako záloha), `brikk/art/BrikkLogo.png`, `BrikkMascot.png`, `art/templates/*.jpg`
+  (8 předloh budov) a `art/parts/*.jpg` (24 oken a dveří) pro další fáze, `tools_hub/icons/tool_brikk.png` (maskot),
+  `tools_hub/covers/brikk_hero.jpg` + `brikk_capsule.jpg`. `gen_brikk.py` balí i .png / .jpg.
+- **Vzhled karty** (`ui/bk_screen.gd`): ACCENT `#e8704a`, grafitová paleta (BG_BAR / BG_RAIL / BG_SIDE / BG_CARD),
+  logo v liště, lišta nástrojů ve 3 sloupcích s ikonou a popiskem (styl „rail“), přepínače pohledu s popisky,
+  štítek trojúhelníků vpravo, nadpisy sekcí verzálkami, tmavý stavový řádek, úvodní obrazovka s logem.
+- **Plovoucí lišta nad pohledem:** krok přichycení 0.1 / 0.25 / 0.5 / 1 m (`BkBuilding.GRID` je teď `static var`,
+  mřížka se překreslí), Angle 45° (vypnuto = libovolný úhel zdí), Grid (skrýt mřížku), Frame.
+- **Náhled** (`ui/bk_view.gd`): tmavé pozadí, filmické tónování, SSAO, stíny slunce.
+- **Fotografické materiály** (`core/bk_materials.gd`): 16 nových klíčů z listu Gemini (brick_red_photo, brick_old,
+  plaster_white_photo, plaster_cracked, wood_siding_photo, wood_siding_weathered, concrete_photo, stone_wall,
+  wallpaper_floral, floor_planks_photo, floor_tiles_terracotta, floor_carpet, floor_concrete, roof_tiles_photo,
+  roof_shingles_photo, roof_metal_rusty); textury 256 px bezešvé (prolnutí s posunutou kopií), filtrované s mipmapami,
+  osvětlení po pixelech. Nové budovy je mají jako výchozí; staré klíče (PS1) beze změny, existující budovy vypadají stejně.
+Ověření: testy Brikku (core, decal_bake, sculpt, ui, v2–v6: 193 kontrol) prošly, snímky karty s fotografickými
+materiály a řezem. Neověřeno v GUI na Windows. Nevydáno – čeká na pokyn uživatele (spolu s ADR-414 jako 2026.12.97).
+Další fáze: a, c, f, g, h podle volby uživatele.
+
+## ADR-416: Brikk – ploty, zábradlí, sloupy, trámy, terasa / veranda / balkon (2026-12-11)
+Volba uživatele f. Nová data `BkBuilding.structs` (kind fence / railing / column / beam / deck, `pts` = lomená čára / bod /
+obrys, výchozí vlastnosti `struct_defaults`), uložení v `to_dict` / `from_dict`, mazání, patra, `bounds`.
+- **Síť** (`bk_builder.gd` `_struct`): plot (styly Picket / Boards / Rails, sloupky po `spacing`), zábradlí (Balusters /
+  Bars / Glass, výška a základna), sloup (Square / Round / Classic s patkou a hlavicí, výška 0 = do stropu), trám pod
+  stropem, deck (terasa a veranda plné až k zemi, balkon jako deska v patře; zábradlí jen na hranách, které neleží podél
+  zdi – `deck_free_edges`; veranda se sloupky do stropu). Pomocníci `_bx`, `_bar`, `_cyl`. Štítky `{kind: "struct",
+  field}` → malování štětcem (mat / post_mat / rail_mat).
+- **Karta:** nástroje Fence (K), Column (C), Balcony (L) s podtypy, výběr / vlastnosti / mazání / Zpět; výchozí dům
+  a štíty nových střech ve stejném materiálu jako vnější zdi (fotografické).
+Test `tests/brikk/brikk_struct_test.gd` (23).
+
+## ADR-417: Brikk – lišty a pásy (tapety, obklady, lišty) (2026-12-11)
+Volba uživatele h; malování částí zdí (oblast, štětec, pás) už bylo (ADR-307). Nově: výška soklové lišty
+(`trim_h_a` / `trim_h_b`, volba Skirting height), „Whole room“ – lišta i pás na všechny vnitřní zdi místnosti jedním
+kliknutím, předvolby pásů Wall tiles (obklad do 1,4 m), Chair rail (0,9 m), Crown (pod stropem) vedle Plinth / Stripe /
+Cornice (`BAND_PRESETS`). Test v `brikk_decay_test.gd`.
+
+## ADR-418: Brikk – zchátrání a ruiny (2026-12-11)
+Volba uživatele a. `BkBuilding.decay` {amount, dirt, broken, boarded, debris, seed}, zeď může mít vlastní `decay`.
+- **Materiál** `dk|<materiál>|<procenta>` (`BkMaterials.decay_material`, shader `DECAY_SHADER`): špína a stékání,
+  mech dole a na horních plochách, praskliny z fotografie popraskané omítky – vše v souřadnicích budovy (s budovou se
+  nehýbe); zdi podle zdi, střechy a venkovní prvky podle budovy, podlahy 60 %.
+- **Okna a dveře:** rozbitá okna (střepy v rozích), zabedněná okna a dveře (prkna zvenku, dveře křížem), sutiny u zdí
+  (cihly / prkna / omítka podle materiálu zdi); náhoda podle `seed` („New random look“).
+- **Karta:** nástroj Decay (J): hodnota budovy, přepínače, klik na zeď = vlastní hodnota, Alt+klik = zpět; pole Decay ve
+  vlastnostech zdi. Test `tests/brikk/brikk_decay_test.gd` (13).
+
+## ADR-419: Brikk – katalog oken a dveří ve stylech + vlastní modely (2026-12-11)
+Volba uživatele g. `BkBuilder.OPENING_STYLES` – 10 oken (Modern, Wide, Floor to ceiling, Cottage s okenicemi, Small
+square, Sash, Leaded, Broken glass, Boarded up, Empty frame) a 11 dveří (Modern s proskleným pruhem, Glass, Wooden
+plank, Barn, Double, Victorian, Carved, Garage, Rotten, Boarded up, Kicked in); otvor má `style`, stavba
+`_styled_opening` (rám, mřížka, sklo, okenice s lamelami, parapet, křídla, kazety, vzpěry, vyvrácené křídlo).
+Nové barvy `paint_*` (bílá, antracit, zelená, červená, námořnická). Katalog jako dlaždice s náhledy z Gemini
+(`art/parts/*.jpg`) v nastavení nástroje, styl i ve vlastnostech otvoru. Vlastní modely: dlaždice modelů z projektu
+(ikona Klay, když vedle leží .klay), „Add model…“ (soubor v projektu se použije, .glb / .gltf zvenku se zkopíruje do
+`res://brikk/parts/<druh>s`), „New in Klay“. Kulaté, obloukové a arkýřové okno nejsou procedurální – udělat v Klay.
+Test `tests/brikk/brikk_plan_catalog_test.gd`.
+
+## ADR-420: Brikk – půdorys 2D s kótami (2026-12-11)
+Volba uživatele c. Tlačítko Plan / Tab: pravoúhlý pohled shora (`bk_view.gd` `set_plan`, pravé i prostřední tlačítko
+posouvá, kolečko přibližuje), automaticky řez zdí; vrstva `_draw_plan` – kóty každé zdi zvenku (vynášecí čáry,
+značky, délka v m), celkové rozměry budovy, název a plocha místnosti (pole Room name ve vlastnostech podlahy).
+Nástroje fungují i v půdorysu. Test `tests/brikk/brikk_plan_catalog_test.gd` (12).
+Ověření ADR-416–420: všechny testy Brikku 241 kontrol prošly, snímky (veranda, balkon, ploty, zchátralý dům, katalog,
+půdorys). Neověřeno v GUI na Windows. Nevydáno – čeká na pokyn uživatele (s ADR-414 a 415).
+
+## ADR-421: ikona nových projektů = ikona enginu (2026-12-11)
+Uživatel: „defaultní ikonky nových projektů ať jsou ikonka enginu“. `tools/engine_build/brand/DefaultProjectIcon.svg`
+(PNG 256 px z `apge_icon.ico` vložené do SVG 128 × 128) se při `apply_apge_brand.py` kopíruje do `editor/icons/`;
+editor ji zapíše jako `icon.svg` každého nového projektu a seznam projektů ji ukáže u projektů bez ikony.
+Existující projekty si ikonu nechávají (jejich `icon.svg`). Ikona Brikku v Tools je od ADR-415 maskot (domek).
+Neověřeno v GUI. Nevydáno (součást 2026.12.97).
+
+## ADR-422: Materials přejmenován na Mattr – logo, ikona, obálky z Gemini (2026-12-11)
+Uživatel: „vymysli jméno a nové logo pro Materials“. Mattr (matter + material), jantarová zůstává. Grafika
+z Downloads\APGE\MaterialsTool (`apge_native/cut_mattr_atlass_gemini.py`): `materials/art/MattrLogo.png` (koule ze čtyř
+materiálů + nápis, v liště místo koule a textu MATERIALS; v liště zůstala jen značka „● unsaved“), `MattrMark.png`,
+`tools_hub/icons/tool_materials.png`, `tools_hub/covers/materials_hero.jpg` + `materials_capsule.jpg`.
+Jméno: C++ `get_plugin_name` / holder „Mattr“, Tools Library (name, screen, tagline Material Studio), `mt_screen.gd`,
+odkazy v Brikku, Klay, Landscape (Terrain layers), knihovně dekálů a generátoru světa. Interně beze změny (složka
+materials/, třídy Mt*, id „materials“, res://materials).
+
+## ADR-423: World přejmenován na Atlass – nový vzhled a rozložení (2026-12-11)
+Uživatel: „kompletně předělat nástroj World (grafiku a UI)“; volby: jméno Atlass, světle zelená, Megascans pryč,
+rozložení: velká mapa uprostřed, lišta sekcí vlevo, vlastnosti vpravo. Grafika z Downloads\APGE\WorldTool: 36 ikon
+`worldgen/icons/Wd*.png`, maskot `worldgen/art/AtlassMascot.png`, logo `AtlassLogo.png` (maskot + nápis ATLASS
+v Montserrat Bold, podtitul APGE WORLD STUDIO), 12 náhledů biomů `worldgen/art/biomes/*.jpg`, `tool_world.png`,
+obálky `world_hero.jpg` (návrh okna) + `world_capsule.jpg`. `gen_worldgen.py` balí i .png / .jpg; C++ je čte přímo
+z vložených souborů (`wd_art`).
+- **C++ `apge_world_editor.cpp`:** akcent `#7ed492`, grafitová paleta (WE_BG / WE_CARD / WE_FIELD); horní lišta
+  (logo, stav terénu, rychlé akce Import / Generate / Optimize → `open_section`, svázané i pro skripty); lišta sekcí
+  vlevo s ikonami nahoře a popisky (Overview, Generate, Import, Optimize; Megascans skrytá – samostatný nástroj);
+  Overview = velká mapa světa v kartě + vpravo karty Terrain, World data, údaje, Regions; mapa s jemnou mřížkou
+  a zeleným výběrem; nadpisy stránek s ikonou, karty Optimize s nadpisy sekcí.
+- **Generate (`worldgen/ui/wg_screen.gd`):** mapa v kartě, plovoucí lišta s ikonami (Preview, 3D, Paint biome, Erase,
+  Clear), karty s ikonami, seznam biomů s fotografickými náhledy (i v nabídce předvoleb).
+- Jméno: `get_plugin_name` „Atlass“, Tools Library (name, screen, tagline World Studio, nový popis), tlačítko mapy
+  v Landscape, hlášky. Interně beze změny (id „world“, třídy APGEWorld*).
+Ověření: snímky editoru (Linux build, xvfb) – Tools Library s ikonami Atlass / Brikk / Mattr, Atlass Overview,
+Generate s náhledem světa, Import, Optimize, Mattr. Neověřeno v GUI na Windows. Nevydáno (2026.12.97).

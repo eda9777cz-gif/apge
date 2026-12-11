@@ -1,5 +1,16 @@
 # Změny
 
+## 2026.12.97
+- ADR-414 Paint přejmenován na Tinkt (logo, ikona, obálky z Gemini).
+- ADR-415 Brikk: nový vzhled (oranžová, ikony s popisky, lišta Snap / Angle / Grid), 16 fotografických materiálů.
+- ADR-416 Brikk: ploty, zábradlí, sloupy, trámy, terasa / veranda / balkon.
+- ADR-417 Brikk: výška lišty, lišty a pásy na celou místnost, obklad / chair rail / crown.
+- ADR-418 Brikk: zchátrání a ruiny (špína, mech, praskliny, rozbitá a zabedněná okna, sutiny).
+- ADR-419 Brikk: katalog 21 oken a dveří ve stylech + vlastní modely a Klay.
+- ADR-420 Brikk: půdorys 2D s kótami a názvy místností.
+- ADR-421 Ikona nových projektů = ikona enginu.
+- ADR-422 Materials přejmenován na Mattr. ADR-423 World přejmenován na Atlass – nový vzhled a rozložení.
+
 ## 2026.12.59
 - ADR-367 Brikk: Sculpt bloky (kvádr, válec, klín, oblouk), tah ploch myší jako Push / Pull, Ctrl+tah = nový blok.
 - ADR-368 Landscape moderně (sbalitelné sekce, Recent, zkratky 1–9, tvary štětce, 3D kurzor, předvolby s náhledy);
