@@ -10,11 +10,11 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.102** (12. 12. 21:35) – Latest, instalátor + `APGE-update.zip` (ADR-459, 460) |
-| Poslední ADR | **460** → další volné **461** |
-| Další verze | **2026.12.103** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.102) |
+| Poslední vydání na GitHubu | **2026.12.103** (12. 12. 22:10) – Latest, instalátor + `APGE-update.zip` (ADR-461) |
+| Poslední ADR | **461** → další volné **462** |
+| Další verze | **2026.12.104** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.103) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | nic – ADR-459 a 460 vydány jako 2026.12.102 |
+| Rozpracováno | nic – vše vydáno (2026.12.103) |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
 ## 2. Uživatel a pravidla (připomenutí)
@@ -175,6 +175,9 @@ kategorie „Gameplay“ v mapě v `apply_apge_native.py`, SVG ikony v `icons/AP
   pásu nad horizontem do `sky/art/presets/<snake>.jpg`). Návrhy oken z Gemini: `Downloads\APGE\Nimbr|Scenr`
   (`myzuj5…`, `i56zbk…`) – zbývá z nich: sbalitelné sekce vlastností, záložky Editor / Atmosphere Graph / Baked
   Library (Nimbr), panel Details s kartami (Scenr).
+
+- ADR-461: Nimbr ukazuje siluety a efekty zapečení živě – shader `FX_SHADER` na `_preview_rect` (kroky jako
+  `APGESkyBaker.finish`), profily siluet v textuře 1024 × 8. Test `tests/sky/nimbr_fx_test.gd`.
 
 ## 7. Co dál
 

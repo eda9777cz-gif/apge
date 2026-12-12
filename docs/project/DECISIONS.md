@@ -4898,3 +4898,18 @@ a pásů titulků, maskot GrabCut v OpenCV, logo = maskot + NÁZEV Montserrat Bo
 **Ověření:** snímky Nimbru (Presets, Clouds, Horizon) a Scenru (Linux build, xvfb), zapečení všech 9 předvoleb,
 testy `tests/cutscene/cs_fly_test.gd` a `cs_path_test.gd` OK, editor s Tools Library (15 nástrojů). Neověřeno v GUI na
 Windows. Vydáno jako 2026.12.102.
+
+## ADR-461: Nimbr – siluety a efekty zapečení živě v náhledu (2026-12-12)
+
+**Zadání:** „v Nimbru, ať se siluety renderují v reálném čase, a to samé i FX efekty“.
+**Řešení** (`sky/ui/sk_screen.gd`): na náhledu je shader (`FX_SHADER`, CanvasItem materiál `_fx_mat`), který dělá stejné
+kroky jako `APGESkyBaker.finish`, ale živě v rozlišení obrazovky: ze směru pohledu kamery (báze, tan(FOV/2), poměr
+stran) spočítá azimut a výšku, přidá hvězdy (jen v tmavé obloze, hustota jako při zapečení, polohy hvězd se při
+zapečení liší), zemi pod obzorem, opar u obzoru, siluety (až 8 vrstev; profily výšek ve stupních z
+`APGESkyBaker.layer_height` v textuře 1024 × 8, barva a mlha vrstvy, opar odspodu) a retro vzhled (pixely v mřížce
+panoramy podle „Resolution“, méně barev a Bayerův dithering ve stejných buňkách jako zapečení). Každá změna siluety
+(typ, výška, drsnost, mlha, posun, barva, nový tvar, přidání, odebrání, vlastní obrázek) i voleb Retro / Output se
+ihned promítne (`_apply_fx` z `_apply_design`). V režimu Baked je shader vypnutý (zapečená textura efekty už má).
+Texty v UI už neříkají „jen při zapečení“.
+**Ověření:** `tests/sky/nimbr_fx_test.gd` (PS1 Dusk: 2 siluety a retro v náhledu, přidaná hora se hned ukáže, Baked
+bez zapečení zůstane Live) + snímky. Neověřeno v GUI na Windows. Vydáno jako 2026.12.103.

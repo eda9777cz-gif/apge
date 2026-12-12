@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.103
+- ADR-461 Nimbr: siluety horizontu, země, opar, hvězdy a retro vzhled se ukazují živě v náhledu (dřív až po zapečení).
+
 ## 2026.12.102
 - ADR-459 Oprava úniku 115 textur při zavření editoru (obrázky karet Landr a Atlass).
 - ADR-460 Sky přejmenován na Nimbr a Cutscenes na Scenr – nový vzhled podle návrhů z Gemini: lišta sekcí, galerie předvoleb oblohy s náhledy, Redo, nové ikony, logo a obálky; Scenr s červeným akcentem, transport s popisky.
