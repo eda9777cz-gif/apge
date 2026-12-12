@@ -1,5 +1,10 @@
 # Změny
 
+## 2026.12.104
+- ADR-462 Landr: úprava položených silnic (tah bodů, přidání / smazání bodu, prodloužení, rozdělení, smazání úseku), přichycení a napojování silnic, hotové křižovatky +/T/L/Y, kruhový objezd, živý 3D náhled; opravy rohů a výšky křižovatek.
+- ADR-463 Landr: bloky čtvrtí (nástroj Blocks), uzavřené smyčky kolem domů, ostré rohy ulic.
+- ADR-464 Landr: přehlednější panel silnic – skupiny nástrojů, karty typů silnic s náhledem, pohled shora na profil, karta Edit roads (Apply type, Reverse, Delete road), nové ikony z Gemini.
+
 ## 2026.12.103
 - ADR-461 Nimbr: siluety horizontu, země, opar, hvězdy a retro vzhled se ukazují živě v náhledu (dřív až po zapečení).
 

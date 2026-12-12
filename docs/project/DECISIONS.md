@@ -4913,3 +4913,70 @@ ihned promítne (`_apply_fx` z `_apply_design`). V režimu Baked je shader vypnu
 Texty v UI už neříkají „jen při zapečení“.
 **Ověření:** `tests/sky/nimbr_fx_test.gd` (PS1 Dusk: 2 siluety a retro v náhledu, přidaná hora se hned ukáže, Baked
 bez zapečení zůstane Live) + snímky. Neověřeno v GUI na Windows. Vydáno jako 2026.12.103.
+
+## ADR-462: Landr – úprava silnic, napojování, hotové křižovatky, kruhový objezd, živý 3D náhled (2026-12-12)
+
+**Zadání:** „v terrain editoru lépe upravovat položené silnice a napojovat na ně nové, jednoduše tvořit křižovatky
+v městském prostředí“ + „3D náhled, jak bude výsledek vypadat, v reálném čase“ + oprava křižovatek ze screenshotu.
+Volby uživatele: tah bodů, přidat / smazat bod, prodloužit od konce, rozdělit / smazat úsek; přichycení, zarovnání
+směru, náhled; hotové křižovatky +, T, L a kruhový objezd.
+**Landr › Roads – nové nástroje** (`module/apge_terrain_editor.*`):
+- **Edit roads** (`TOOL_ROAD_EDIT`): klik na silnici ji vybere (osa a body v 3D pohledu), tah bodu = silnice se přestavuje
+  živě (skutečný výsledek, křižovatky se přestaví s ní), „+“ mezi body = nový bod, Delete / pravé tlačítko = smazat bod,
+  Shift+klik na konec = prodloužit (body za myší, Enter / dvojklik / pravé = konec, Esc = zrušit), S = rozdělit pod
+  kurzorem; akce Split a Delete stretch (dva body na silnici). Konec se při tahu přichytí k jiné silnici; po puštění
+  se terén pod silnicí srovná a napojí se křižovatky. Každá úprava = jedna akce Undo (`_re_begin_curve` /
+  `_re_finish_curve`, kopie křivky; nové `_ln_remove` pro mazání uzlů s Undo).
+- **Junction +/T/L** (`TOOL_JUNCTION_PRESET`): hotová křižovatka (+, T, L, Y) s rameny zvolené délky jako živý 3D náhled
+  pod kurzorem, u silnice se sama natočí podle ní, R / Shift+kolečko = otočit po 15°, klik = položit (ramena = silnice
+  podle typu / pruhů / chodníků z panelu, křižovatka přes `_make_junction`, ramena u jiných silnic se napojí).
+- **Roundabout** (`TOOL_ROUNDABOUT`): prstenec (uzavřená silnice, bez středové čáry, chodník jen vně a přerušený u ramen),
+  travnatý ostrůvek s obrubníkem, 3 nebo 4 ramena; náhled a otáčení jako výše; uzel `Roads/Roundabout`.
+- **Road – přichycení a náhled:** bod u konce / osy jiné silnice se přichytí (v 3D pohledu kroužek a popis „Continue this
+  road“ / „Connect (T junction)“); začátek nebo konec na ose dostane pomocný bod, aby silnice vycházela kolmo;
+  začátek ve volném konci silnice tu silnici prodlouží (žádný nový uzel). Při kreslení je vidět **živý 3D náhled** celé
+  silnice (dočasné uzly `_LandrPreview` pod terénem – interní, bez vlastníka, neukládají se, nejsou v Undo; mimo
+  přichycení a hledání křižovatek).
+**Opravy křižovatek:**
+- `apge_road.cpp` (`apge_build_junction`): roh mezi téměř protilehlými rameny (> 150°, průjezdná silnice) je rovný –
+  dřív se u ne zcela rovné silnice průsečík okrajů našel daleko před křižovatkou a obrubník s chodníkem se vyboulil
+  přes vozovku (screenshot uživatele); vyboulení rohu je navíc omezené.
+- Terén pod křižovatkou se srovná na výšku nejnižšího konce ramen (dřív průměr terénu – v kopcích byl asfalt uprostřed
+  pod terénem); `_polygon_ground` má volitelnou cílovou výšku.
+- Rozdělení silnice, která končí v křižovatce: rameno křižovatky se přepojí na novou část (dřív ukazovalo na
+  zkrácenou polovinu → rozbitá plocha křižovatky).
+- Nové křižovatky po kreslení / úpravě nevznikají znovu u existujících křižovatek a u konců, které už v křižovatce jsou.
+**Ověření:** `apge_native/tests/landr/landr_roads_test.gd` (plugin editoru, RT_TEST=1: náhled při kreslení, T z přichyceného
+začátku s kolmým bodem, pokračování z volného konce, tah konce, vložení a smazání bodu + Undo / Redo, rozdělení, smazání
+úseku, náhled a položení +, T, náhled a položení kruhového objezdu, Undo – 17/17 OK) a snímky shora
+(`landr_roads_render.gd`). Linux build (lavapipe); neověřeno v GUI na Windows. Nevydáno – čeká na pokyn.
+
+## ADR-463: Landr – bloky čtvrtí, uzavřené smyčky a ostré rohy ulic (2026-12-12)
+
+**Zadání:** „silnice kolem domů dělají strašné problémy, nejdou vytvořit bloky čtvrtí“ (smyčka kolem domu měla
+obrovské zaoblené rohy). **Řešení** (`module/apge_terrain_editor.*`):
+- **Street corners (tight turns)** (volba silnice, výchozí zapnuto): ostré body trasy se zaoblí malým obloukem
+  (`_fillet`, poloměr = polovina šířky silnice + roh křižovatky) místo dlouhé Catmull-Rom křivky.
+- **Uzavřená smyčka:** klik zpět na první bod (≥ 3 body) silnici uzavře („Close the loop“ v 3D pohledu); šev se
+  přesune doprostřed nejdelší strany (`ln_loop_seam`), konce uzavřené silnice se nepřichytávají.
+- **Blocks** (`TOOL_BLOCKS` 93): klik na jeden roh, pak na protější – mřížka ulic (velikost a hloubka bloku) se všemi
+  křižovatkami (+ uvnitř, T na krajích, L v rozích), živý 3D náhled, R = otočit, u silnice se zarovná sama.
+- Test `tests/landr/landr_roads_test.gd` rozšířen (bloky, smyčka, rohy): 21/21 OK; render bloků 2×2 a smyčky
+  zkontrolován. Neověřeno v GUI.
+
+## ADR-464: Landr – přehlednější panel silnic + prompty pro grafiku (2026-12-12)
+
+**Zadání:** „lepší UI pro tvorbu silnic, vymysli vše co by šlo zlepšit a napiš prompt pro Gemini na grafiku a ikony“.
+**Řešení** (`module/apge_terrain_editor.*`):
+- Nástroje Roads ve skupinách **Draw** (Road, Blocks, Trail), **Junctions** (Junction +/T/L, Roundabout, Connect – dřív
+  „Junction“) a **Edit** (Edit roads, Sidewalk, Bridge, Guardrail); volby nástroje hned pod nástroji, typ silnice pod nimi.
+- **Road type** jako karty s náhledem (obrázek `landr/art/roads/<slug>.jpg`, dokud není, náhled kreslený z profilu),
+  pod nimi **pohled shora** na nastavenou silnici (pruhy, čáry, chodníky, pás) s celkovou šířkou – překresluje se živě.
+- Tvar křižovatky (+ / T / L / Y) a ramena objezdu (3 / 4) jako přepínací tlačítka s ikonami (záložní text).
+- **Edit roads:** karta vybrané silnice (jméno, délka, body, šířka, pruhy) s akcemi **Apply type** (typ a vzhled z panelu),
+  **Reverse** (obrátí směr i zkrácení konců, úseky značení a ramena křižovatek) a **Delete road**; vše s Undo.
+- Ikony z Gemini zatím chybí → `icon_fallback` (stávající ikony). Prompty `docs/LANDR_SILNICE_GEMINI_PROMPTY.md`
+  (24 ikon, 10 náhledů typů), řezání `cut_landr_roads_gemini.py <ikony> <silnice> <apge_native>`, pak `gen_landr.py`.
+- Grafika z Gemini doplněna (24 ikon `landr/icons/`, 10 náhledů `landr/art/roads/`; ikony i u voleb Shape terrain,
+  Street corners, Connect, Crosswalks a akcí Edit roads). Test: 22/22 OK + snímky panelu. Neověřeno v GUI.
+- Vydáno 2026.12.104 (s ADR-462 a ADR-463).

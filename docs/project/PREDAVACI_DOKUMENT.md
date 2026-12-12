@@ -10,11 +10,11 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.103** (12. 12. 22:10) – Latest, instalátor + `APGE-update.zip` (ADR-461) |
-| Poslední ADR | **461** → další volné **462** |
-| Další verze | **2026.12.104** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.103) |
+| Poslední vydání na GitHubu | **2026.12.104** (12. 12. 23:30) – Latest, instalátor + `APGE-update.zip` (ADR-462–464) |
+| Poslední ADR | **464** → další volné **465** |
+| Další verze | **2026.12.105** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.104) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | nic – vše vydáno (2026.12.103) |
+| Rozpracováno | nic. Vše vydáno v 2026.12.104 (Landr – silnice, křižovatky, bloky, nový panel s grafikou z Gemini); čeká se na hlášení z GUI |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
 ## 2. Uživatel a pravidla (připomenutí)
@@ -178,6 +178,17 @@ kategorie „Gameplay“ v mapě v `apply_apge_native.py`, SVG ikony v `icons/AP
 
 - ADR-461: Nimbr ukazuje siluety a efekty zapečení živě – shader `FX_SHADER` na `_preview_rect` (kroky jako
   `APGESkyBaker.finish`), profily siluet v textuře 1024 × 8. Test `tests/sky/nimbr_fx_test.gd`.
+
+- ADR-462: Landr – nástroje Edit roads / Junction +/T/L / Roundabout (`TOOL_ROAD_EDIT` 90, `TOOL_JUNCTION_PRESET` 91,
+  `TOOL_ROUNDABOUT` 92), přichycení (`_road_snap`, `_road_aligned_points`), živý náhled (`_preview_*`, interní uzel
+  `_LandrPreview`), `_ln_remove`. Test `apge_native/tests/landr/landr_roads_test.gd` (projekt s main.tscn z
+  `landr_make_scene.gd`, plugin povolen, `RT_TEST=1 godot -e`). Snímky 3D pohledu editoru pod lavapipe silnice
+  neukazují – kontrola přes uloženou scénu a `landr_roads_render.gd`.
+
+- ADR-463: Landr – `TOOL_BLOCKS` 93 (`_blocks_lines`, `_place_blocks`), `_fillet` (ostré rohy), uzavřené smyčky
+  (`ln_loop_seam`). ADR-464: panel silnic – `_fill_road_types`, `_draw_road_section`, `jp_shape_row` / `rb_arms_row`,
+  karta Edit roads (`_re_update_info`, `_re_apply_type`, `_re_reverse`, `_re_delete_road`), test hook `_pick_tool`.
+  Grafika z Gemini rozřezána `cut_landr_roads_gemini.py <ikony> <silnice> <apge_native>` + `gen_landr.py`.
 
 ## 7. Co dál
 
