@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.101
+- ADR-458 Lootr: inventáře se vytvářejí (New inventory s výběrem základního vzhledu), úpravy v Look, víc inventářů v projektu; oprava obrázků stylu Blocky.
+
 ## 2026.12.100
 - ADR-441 Landr: klik bez nástroje vrací do editoru uzlů.
 - ADR-442–444 Landr: modulární silnice, víceproudové silnice, svodidla, mosty, vlastní modely, vypnutí vestavěných.
