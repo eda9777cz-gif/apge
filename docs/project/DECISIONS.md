@@ -4736,3 +4736,121 @@ Balík aktualizace s Landrem má ~102 MB, git nepřijme soubor nad 100 MiB (soub
 soubory, instalátor ani aktualizace v enginu se nemění. Ověřeno lokálně (rozdělení + spojení + kontrola SHA);
 workflow na GitHubu se ověří prvním vydáním. Testy Landr v editoru 11/11 (vč. křižovatek v městě, kříže a T),
 neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-441: Landr – klik bez nástroje = zpět do editoru s Nodes (2026-12-12)
+Uživatel: „když nemám vybraný nástroj, nebo mám Roads, ale žádný nástroj silnic, a kliknu někam do scény, tak jdu
+z nástroje pro editování zpátky do editoru s nodes“. Bez zvoleného nástroje (v jakémkoli režimu) levý klik do 3D
+pohledu (bez tažení a modifikátorů) projde editoru: vybere se uzel pod kurzorem a Landr se zavře (Scene, Inspector
+a ostatní panely zpět); klik na samotný terén nebo do prázdna výběr zruší (`_leave_after_click`). Při odchodu se
+vypne pohled shora (mapa) a vrátí 3D pohled. Test v editoru (`_landr_test` −2) 12/12. Neověřeno v GUI na Windows.
+Nevydáno.
+
+## ADR-442: silnice – víceproudé s dělicím pásem, svodidla, mosty v profilu (2026-12-12)
+Uživatel: „… přidej možnost tvořit mosty a víceproudové silnice, možnost přidání svodidel“. `APGERoadProfile`:
+**dělicí pás** (`median_m`, `median_type` natřený / obrubníky a tráva / betonová svodidla, vlastní materiál či
+textura), pruhy se rozestoupí (`lane_boundary_x`), čáry po okrajích pásu, šipky a stopčáry podle pruhů;
+**svodidla** (`guardrail_left/right`, typ ocelové se sloupky / betonové New Jersey / vlastní model po rozestupu,
+odsazení, materiál); **most** (`bridge_deck_m`, rozestup pilířů, vlastní model pilíře – natáhne se k zemi,
+zábradlí vestavěné nebo vlastní model, materiál / textura desky). Vlastní modely jdou jako MultiMesh
+(`APGERoadBuild.inst_meshes`). Nové předvolby: Divided road 4 + grass median, Highway 6 + median barrier,
+Expressway 4 + guardrails. Generované textury `grass`, `concrete`, ocelový materiál.
+
+## ADR-443: Landr – mosty, svodidla v úseku, vzhled a modely silnic (2026-12-12)
+APGEWorldPath: `road_bridge_spans` [{from, to}] – v úseku rovná deska mezi výškami konců (nesleduje údolí), bez
+příčného sklonu, pilíře do terénu (`APGERoadSample.ground`), terén pod mostem se nesrovnává a co by most
+prorazilo, se pod deskou sníží (`carve_terrain_under_bridges`); `road_guardrail_spans` – svodidla jen v úsecích.
+Landr › Roads: nástroje **Bridge** a **Guardrail** (dva body na silnici, Add / Remove, strana), sekce **Look &
+models**: textury vozovky, chodníku, obrubníku, dělicího pásu a mostu, dělicí pás a typ, svodidla a jejich model,
+model podél silnice (lampy…) a rozestup, model pilíře a zábradlí; platí pro nové silnice a tlačítky „Apply to
+selected roads“ / „Apply to all roads“ (s Undo). Vše dál upravitelné v Inspectoru (profil silnice).
+
+## ADR-444: Landr – vlastní modely místo vestavěných (2026-12-12)
+Uživatel: „… nastavování custom modelů, možnost si vypnout předem udělané modely a používat čistě ty, co si tvůrce
+vytvoří“. Sekce **My models** (City, Nature, Objects): ke každému druhu (lampa, lavička…, stromy, kameny, keře,
+budovy, segment plotu / zdi / živého plotu) a k budovám zón (residential / commercial / industrial / farm) jde
+přiřadit vlastní scény nebo sítě (vybrané ve FileSystem; víc = náhodně); přepínač **Use built-in Landr models**
+– vypnuto = používají se jen vlastní modely, druhy bez nich se přeskočí a vestavěná knihovna v Objects se schová.
+Uloženo v metadatech projektu (`landr` / `slots`, `builtin`); `ln_gen.gd` (`custom`, `builtin`, `_custom_node`,
+`_mesh_for`). Vlastní scény se vkládají jako instance (děti nedostanou vlastníka – opraveno i u Line / Grid).
+Testy v editoru 17/17 (dálnice s pásem a svodidly, most, svodidla v úseku, jen vlastní modely v ulicích a městě).
+Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-445: Mattr – uložení upraveného materiálu bez chyby „file in use“ (2026-12-12)
+Uživatel: po změně textury existujícího materiálu a Uložit hlásil editor „Unable to write to file …
+building_1_textures\source_albedo.png / building_1.png, file in use, locked or lacking permissions“ a úprava se
+neuložila. Příčina: Uložit přepisoval stejná jména (`source_<kanál>.png`, `<jméno>.png`), která editor zároveň
+importoval (velká fotka – import drží soubor otevřený), na Windows nejde soubor nahradit. Oprava:
+`own_sources` nikdy nepřepisuje – stejný obsah (MD5) použije existující soubor, jinak nové volné jméno
+`source_<kanál>_<n>`; nové zdroje i PNG albeda dostanou `.import` s `importer="skip"` (Mattr, Klay i Brikk je čtou
+přímo z disku, editor je zbytečně neimportuje); `prune_sources` po uložení smaže nepoužívané staré zdroje
+(zamčené při dalším otevření); PNG albeda přes `save_png_safe` (když je zamčené, uloží se vedle `<jméno>_<n>.png`
+a materiál se uloží i tak). `load_image` u „skip“ souborů nečte import. Existující importované PNG se nemění
+(mohou být použité ve scénách). Test `tests/materials/mattr_save_lock_test.gd` (9 kontrol). Neověřeno v GUI na
+Windows (zámek souboru v cloudu nejde nasimulovat). Nevydáno.
+
+## ADR-446: Klay – rozložení režimu Paint (velký 3D pohled) (2026-12-12)
+Uživatel: „uprav v Klay rozložení UI při režimu kreslení, takto nejde nic posunout a na model se nedá přímo
+kreslit, okno s 3D náhledem je moc malé“. Příčina: lišta nástrojů malování byla v panelu 2D textury vedle pohledu
+a její šířka vynutila široký panel – 3D pohled se smrštil na proužek a dělič nešel posunout. Nově: nástroje
+malování (štětce, barvy, velikost, kanál, tvar, sprej, tlak, vyhlazení, stín, guma, detail, paleta) jsou v liště
+přes celou šířku nad pohledem (zalamuje se), vedle 3D pohledu zůstane jen 2D textura (užší, poměr 1 : 0,6,
+dělič táhnutelný, min. 200 px) s tlačítkem **2D texture** pro schování (celá šířka na malování po modelu); panel
+knihoven textur dole má svou výšku a pohled dostane zbytek. Testy klay_ui / klay_paint / klay_decal OK, snímek
+editoru. Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-447: Brikk – živý 3D náhled při kreslení (2026-12-12)
+Uživatel: „když kreslím schody nebo jakékoli jiné doplňky jako dveře a okna, chci 3D náhled v reálném čase toho,
+jak to bude vypadat, kdybych to položil“. `_live_preview(sig, add)`: prvek se dočasně přidá do budovy, pohled se
+přestaví se skutečnou geometrií a materiály a data se hned vrátí ze snímku (`to_dict` / `from_dict`); přestavba jen
+při změně podpisu (přichycená poloha, rozměry, styl), položí se až kliknutím / puštěním. Pokrývá schody, dveře,
+okna, oblouky (při najetí na zeď), zeď, místnost, podlahu, střechu (obdélník), plot, trám a balkon. Když přestavba
+trvá přes 0,25 s (obří budova), náhled se vypne a zůstane průsvitná krabice. Test `tests/brikk/brikk_preview_test.gd`
+(9 kontrol); ostatní testy Brikku beze změny OK. Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-448 – Brikk: kopírování pater (bytovky) (2026-12-12)
+**Kontext:** Uživatel chce stavět bytové domy – stejné patro opakovat nahoru.
+**Rozhodnutí:** `BkBuilding.copy_level_up(level, opts)` a `copy_level_up_n(level, n, opts)`; volby co kopírovat (nábytek, světla, schody, konstrukce, bloky, decaly) a dveře: `inner` (vnější dveře → okna, výchozí), `all`, `none`. `is_outer_wall`. Panel Patra: „Kopírovat patro nahoru ×N“ + zaškrtávátka. Střecha se přesune na nejvyšší patro. Jeden krok zpět.
+**Důsledky:** Neověřeno v GUI. Test `tests/brikk/brikk_v7_test.gd`.
+
+## ADR-449 – Brikk: světla (2026-12-12)
+**Rozhodnutí:** `building.lights` (uloženo v `to_dict`), druhy ceiling / spot / strip / wall / lamp; nástroj Světla (U) s živým náhledem, vlastnosti (barva, síla, dosah, stín). Builder kreslí svítidlo se svítícím materiálem `glow|<hex>`; náhled i export do scény vkládá `OmniLight3D`/`SpotLight3D` (uzel `BrikkLights`).
+**Důsledky:** Neověřeno v GUI.
+
+## ADR-450 – Brikk: schody rovné / L / U s větší kontrolou (2026-12-12)
+**Rozhodnutí:** `stair_parts` (ramena + podesty): tvar, strana otočení, hloubka podesty, mezera mezi rameny (U), vlastní počet stupňů, zábradlí vlevo/vpravo/obě. Kolize i na podestách; `stair_rect` = obal všech dílů.
+**Důsledky:** Neověřeno v GUI. U se otáčí podle volby „Otočení“ – u zdi je potřeba zvolit stranu dovnitř.
+
+## ADR-451 – Brikk: přesné pokládání do interiéru (2026-12-12)
+**Rozhodnutí:** Přichytávání nábytku 12,5 cm / 5 cm / 1 cm / volně, krok otáčení; vlastnosti X, Z, rotace po 1°, vzdálenosti ke zdem, „Přisunout ke zdi“. Šipky a , . posouvají vybraný objekt/světlo (5 cm, Shift 1 cm, Ctrl 25 cm) ve směru kamery.
+**Důsledky:** Neověřeno v GUI.
+
+## ADR-452 – Brikk: jedna textura přes více stěn (2026-12-12)
+**Rozhodnutí:** Rozsah malování „Přes stěny“: Shift+klik přidává stěny do řady, offset UV navazuje (`with_tile` ox = kumulovaná délka). Volby „Souvisle kolem místnosti“ a „Jeden obrázek přes všechny stěny (nástěnná malba, bez opakování)“.
+**Důsledky:** Neověřeno v GUI.
+
+## ADR-453 – Inventář v enginu: předměty, inventář, sebrání, předmět v ruce (2026-12-12)
+**Kontext:** Uživatel chce inventář přímo v enginu, napojitelný přes uzly, s držením předmětu (2D obrázek nebo 3D model) a 2D renderem 3D modelu jako ikonou; maximálně modulární.
+**Rozhodnutí:** C++ (běží i v exportu), `module/apge_inventory.h/.cpp`:
+- `APGEItem` (Resource): id, jméno, popis, kategorie, štítky, ikona, model, `icon_from_model` (+ úhel, zoom, velikost), stack, váha, `grid_size` (W×H), rarita, cena, použití (`usable`, `consume_on_use`, `use_action`, `use_amount`), `equip_slot`, držení (`hold_mode` Auto / žádné / 2D / 3D, offset, rotace, měřítko, ruka TPP), `world_model`, `custom_data`; rozšíření skriptem `extends APGEItem` s `_use(user, inventory)`. Šablony (`make_template`): Block, Weapon, Tool, Food, Medicine, Ammo, Key, Resource, Clothing, Note, Misc.
+- `APGEItemDatabase` + nastavení `apge/inventory/item_database` (výchozí `res://items/item_database.tres`, jinak všechny APGEItem z `res://items/`).
+- `APGEInventory` (Node): sloty se stacky, hotbar (1–9, kolečko, LB/RB), režim `MODE_GRID` (předměty W×H, otáčení), max. váha, povolené kategorie, počáteční předměty, přesun / sloučení / prohození, přenos mezi inventáři, rychlý přesun, půlení, řazení, použití (nepoužitelný předmět = vezmi do ruky), zahození (vytvoří `APGEItemPickup`), `to_dict` / `from_dict`, signály. Akce vstupu `apge_inventory` (Tab / I / D-pad nahoru), `apge_use_item` (F / pravé tlačítko / RT), `apge_drop_item` (Q / D-pad dolů), `apge_hotbar_next/previous`. Truhla: inventář pod `APGEInteractable` se po E otevře v UI hráče (`open_as_container`).
+- `APGEItemPickup` (APGEInteractable): model nebo obrázek, točí se a pohupuje, E = sebrat (nebo `auto_pickup`).
+- `APGEHeldItem` (Node3D): vybraný slot v ruce – 3D model (auto velikost `fit_size`) nebo `Sprite3D`; FPP u kamery APGECharacter, TPP v kosti ruky (RightHand / mixamorig…), houpání, zpoždění, animace výměny a použití.
+- `APGEItemIconBaker`: 2D ikona z 3D modelu (SubViewport, průhledné pozadí) – automaticky, když předmět nemá ikonu.
+**Důsledky:** Neověřeno v GUI. Test `tests/lootr/inv_core_test.gd` (logika, mřížka, váha, truhla, pickup, ruka, render ikony, 5 stylů).
+
+## ADR-454 – Vzhled inventáře: APGEInventorySkin + APGEInventoryUI, 5 stylů (2026-12-12)
+**Rozhodnutí:** `module/apge_inventory_ui.h/.cpp`. `APGEInventorySkin` (Resource) – vše bez kódu: styl, rozvržení (sloupce, velikost slotu, mezery, měřítko, pozice hotbaru), co ukazovat (počty, váha, tooltip, detail, 3D náhled, kategorie, nápověda), barvy, zaoblení, pixelové zkosení, vlastní obrázky (9-slice) slotů / panelu / hotbaru / pozadí, písmo, zvuky. Předvolby: **Blocky** (Minecraft), **Survival List** (Project Zomboid, seznam + váha + kontejner), **Retro Horror** (PS1, velké sloty, otáčející se 3D model, pauza), **Case Grid** (RE4 kufřík, W×H, R = otočit), **Modern** (zaoblené, rarity, záložky, detail s 3D). `get_recommended_inventory()` – sloty / sloupce / hotbar / režim pro styl. `APGEInventoryUI` (Control): HUD hotbar + okno, myš (tah, klik, pravé = půlka, Shift = rychlý přesun, dvojklik = použít, mimo okno = zahodit), klávesnice / gamepad (šipky, Enter, F, Q, R, 1–9), druhé okno kontejneru, zamkne hráče a ukáže myš, okno se zmenší, když se nevejde; náhled v editoru.
+**Důsledky:** Neověřeno v GUI (screenshoty stylů ve testu OK).
+
+## ADR-455 – Nástroj Lootr v Tools (předměty, vzhled, nastavení hráče) (2026-12-12)
+**Rozhodnutí:** Nový nástroj Lootr (`apge_native/lootr`, `gen_lootr.py`, `APGELootrEditorPlugin`, karta „Lootr“, kategorie Gameplay). Režimy: **Items** (seznam s hledáním a kategoriemi, nový předmět ze šablony, duplikát, smazání, náhled ikony a 3D modelu s otáčením, „Make inventory icon from this view“ → `res://items/icons/<id>.png`, všechny vlastnosti včetně vlastních dat, automatické ukládání `res://items/<id>.tres` + databáze), **Look** (5 stylů, živý náhled s předměty projektu, rozvržení, co ukazovat, barvy, vlastní obrázky, písmo, zvuky → `res://items/inventory_skin.tres`), **Setup** (1 klik: inventář + InventoryUI + HeldItem k vybranému hráči podle stylu, předmět do scény, truhla; ukázky kódu). Undo přes EditorUndoRedoManager.
+**Důsledky:** Neověřeno v GUI (editor: karta se načte, screenshot OK). Test `tests/lootr/lootr_tool_test.gd`.
+
+## ADR-456 – Lootr: dočasná grafika a prompty pro Gemini (2026-12-12)
+**Rozhodnutí:** Dočasné SVG ikony (nástroj, uzly) a obálka / ikona truhly z kódu. Prompty pro finální grafiku v `docs/LOOTR_GEMINI_PROMPTY.md` (24 ikon, 5 náhledů stylů, logo + obálky, volitelné obrázky slotů pro styly). Po dodání obrázků se napíše `cut_lootr_gemini.py`.
+
+## ADR-457 – Lootr: grafika z Gemini, ikony uzlů, hotové obrázky stylů (2026-12-12)
+**Kontext:** Uživatel dodal 11 obrázků z Gemini (prompty docs/LOOTR_GEMINI_PROMPTY.md).
+**Rozhodnutí:** `cut_lootr_gemini.py` (pořadí = čas uložení): ikony uzlů → `icons_apge/editor/APGEItem*.png`, `APGEInventory*.png`, `APGEHeldItem.png`, `APGEItemIconBaker.png` (64 px, motiv UE); `lootr/icons/LootrScreen.png` (ikona karty – plugin bere PNG, jinak SVG), `LootrLogo.png`; 24 ikon `lootr/icons/Lt*.png` (popisky odříznuté podle mezery); náhledy stylů `LtStyle*.png` (tlačítka stylů v Look, 64 px); `tool_lootr.png`, `lootr_capsule.jpg`, `lootr_hero.jpg`; dlaždice stylů `lootr/skins/<blocky|survival|horror|case|modern>/slot, slot_selected, panel, hotbar_slot.png` (purpurová → průhledná, 96 px). Look: volba „Use the style's ready-made pictures“ (zapnuto) – při výběru stylu se obrázky zkopírují do `res://items/skins/<styl>/` a nastaví do vzhledu (9-slice okraj podle stylu); vypnutí je odebere. Seznam předmětů bez ikony ukazuje ikonu kategorie.
+**Důsledky:** Neověřeno v GUI (test lootr_tool_test OK, screenshoty stylů s obrázky OK).

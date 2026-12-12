@@ -1,5 +1,15 @@
 # Změny
 
+## 2026.12.100
+- ADR-441 Landr: klik bez nástroje vrací do editoru uzlů.
+- ADR-442–444 Landr: modulární silnice, víceproudové silnice, svodidla, mosty, vlastní modely, vypnutí vestavěných.
+- ADR-445 Mattr: oprava ukládání upraveného materiálu.
+- ADR-446 Klay: rozložení režimu kreslení.
+- ADR-447 Brikk: živý 3D náhled při kreslení.
+- ADR-448–452 Brikk: kopírování pater, světla, schody L/U, přesné pokládání, textura přes více stěn.
+- ADR-453–454 Inventář v enginu (APGEItem, APGEInventory, APGEInventoryUI, APGEHeldItem, APGEItemPickup), 5 stylů.
+- ADR-455–457 Nový nástroj Lootr (předměty a inventář) a jeho grafika.
+
 ## 2026.12.99
 - ADR-429 Story: přesouvání questů tažením.
 - ADR-430 Brikk: low-poly modely stylů oken a dveří (obloukové, kruhové okno, arkýř).
