@@ -1,5 +1,15 @@
 # Změny
 
+## 2026.12.99
+- ADR-429 Story: přesouvání questů tažením.
+- ADR-430 Brikk: low-poly modely stylů oken a dveří (obloukové, kruhové okno, arkýř).
+- ADR-431 Embr: předlohy blíž náhledům (Shape › Offset).
+- ADR-432 Klay: šablony podle náhledů, nová šablona Sculpt.
+- ADR-433–437 Terrain editor přejmenován na Landr: nové UI se 7 režimy, pohled shora (M), města, příroda, razítka terénu, pokládání objektů.
+- ADR-438 Landr: křižovatky (kříž, T, rohové chodníky, přechody), chodník jen v úsecích.
+- ADR-439 Silnice kopírují terén a srovnají ho jen pod vozovkou (bez zanořování).
+- ADR-440 Vydání po částech (soubory nad 100 MiB).
+
 ## 2026.12.98
 - ADR-424 Story: zjednodušené UI – storyboard kapitol, chat dialogů, postavy s portréty, lišta režimů.
 - ADR-425 Particles přejmenován na Embr – nový vzhled z Gemini.

@@ -25,7 +25,7 @@ Release API není z cloudové session povolené, proto vydání dělá GitHub Ac
 cd /home/claude/apge                         # klon eda9777cz-gif/apge (add_repo s access push)
 git fetch --depth=1 origin main && git checkout -B upload/<verze> origin/main
 mkdir -p release
-cp <výstup>/APGE-Setup-<verze>.exe <výstup>/APGE-update.zip <výstup>/SHA256SUMS.txt release/
+cp <výstup>/* release/   # instalátor, APGE-update.zip (nebo jejich části *.partNN) a SHA256SUMS.txt
 printf '<verze>' > release/VERSION
 cat > release/NOTES.md <<'EOF'
 Co je nového (stručně česky, z ADR této verze).
@@ -48,5 +48,8 @@ vrací nový `tag_name`. Stará rozpracovaná (draft) vydání smaž.
 
 - Push odmítnut → Claude GitHub App není nainstalovaná na repo `apge` (github.com/apps/claude/installations/select_target)
   nebo GitHub není propojený s Claude (claude.ai → Customize → Connectors). Řekni to uživateli.
-- Soubor > 100 MB → GitHub ho nepřijme; `APGE-update.zip` (~73 MB) a instalátor (~62 MB) jsou pod limitem.
+- Soubor > 100 MiB git nepřijme. Od ADR-440 (12. 12. 2026) `make_release.sh` dělí soubory nad 45 MB na části
+  `<soubor>.part00`, `.part01` … a workflow je před `gh release create` spojí a ověří `sha256sum -c SHA256SUMS.txt`
+  (selže-li kontrola, vydání nevznikne). Do vydání jdou celé soubory – instalátor a aktualizace se nemění.
+  Velikost s Landrem: aktualizace ~102 MB, instalátor ~90 MB.
 - Workflow selže → záložka Actions v repu; vydání jde dokončit i ručně na stránce Releases (uživatel přetáhne soubory).

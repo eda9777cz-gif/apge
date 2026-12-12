@@ -4608,3 +4608,131 @@ Sculptris Pro, klávesové zkratky).
 Test `tests/klay/klay_zbrush_test.gd` (31 kontrol; cloud: projekt vgtest, klay jako `res://addons/apge_klay`),
 všechny dosavadní testy Klay a Brikku beze změny (klay_mesh_test a klay_merge_tile_test selhávají i dřív).
 Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-429: Story – pořadí questů přetažením (2026-12-11)
+Uživatel: „přidej ještě do Story možnost drag and drop přesouvání pořadí questů“. Karty questů na storyboardu
+i v režimu Quests jdou chytit a pustit (`set_drag_forwarding` v `_quest_tile`): před / za jinou kartu (ve sloupci
+kapitoly podle výšky, v mřížce Quests podle šířky), nebo na sloupec kapitoly = na její konec; oranžová čára ukazuje
+místo. `move_quest(qid, target_id, after, chapter)`: quest převezme kapitolu cílového questu; pořadí příběhu je
+řetěz next_quest od start_quest – quest puštěný vedle propojeného questu se do řetězu zapojí (puštěný na začátek se
+stane prvním questem), puštěný mezi nepropojené z něj vypadne; řetěz se přepojí podle nového pořadí, pořadí questů
+v datech se srovná se storyboardem. Krok jde vrátit (Zpět). Test `tests/story/story_dnd_test.gd` (10 kontrol),
+`story_ui_test` beze změny. Skutečné tažení myší neověřeno v GUI. Exe sestavené jako 2026.12.99 (nevydáno).
+
+## ADR-430: Brikk – low-poly modely stylů oken a dveří podle náhledů (2026-12-11)
+Uživatel: „udělej mi nové low-poly modely pro předvolby v Brikku“. Katalog oken a dveří (ADR-419) měl náhledy
+z Gemini, ale 3D modely byly jen rám + výplň a tři náhledy (oblouk, kruh, arkýř) neměly styl vůbec.
+- **Nové styly** (`OPENING_STYLES`, `shape`): `w_arched` (obloukové okno – cihlový oblouk, rám po oblouku, mřížka
+  2 × 3, paprsky v nadsvětlíku), `w_round` (kruhové okno – dřevěný kruh, 8 paprsků, středový kruh), `w_bay`
+  (arkýř – tři prosklené stěny vystupující 0,5 m, podezdívka s kazetami, stříška, konzoly). Otvor ve zdi zůstává
+  obdélník; rohy mezi ním a obloukem / kruhem vyplní zeď (materiály obou stran zdi + ostění) – `_shaped_window`,
+  `_bay_window`, pomocné `_wbox` (šikmý hranol v rovině zdi), `_wtri`; `_cur_wall` = stavěná zeď.
+- **Lepší stávající modely:** venkovní obložení (`casing`), pilastry s římsou (`pediment`: Victorian, Carved),
+  nadsvětlík (`transom`: Victorian), dvoukřídlé dveře se sklem a příčkami a kazetou dole (`double_glazed`), prkenné
+  dveře s drážkami a příčnými prkny (`planks`), stájové dveře se Z-vzpěrou a kolejnicí (`track`), garážová vrata
+  s drážkami a řadou okének (`garage_windows`), kliky / koule / madlo / kruh (`handle`), posuvné okno se dvěma
+  křídly (`sash`), olověné okno s kosočtverečnou mříží a kamenným ostěním (`lattice`), překlad nad malým oknem
+  (`lintel`), parapety u zchátralých oken. 24 stylů.
+Test `tests/brikk/brikk_styles_test.gd` (7 kontrol), všech 12 dosavadních testů Brikku beze změny; snímky všech
+stylů z obou stran zdi (Linux, lavapipe). Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-431: Embr – předlohy blíž náhledům (2026-12-11)
+Uživatel: „zkus přepracovat malinko nějaké particle efekty, aby vypadaly víc jako efekty na obrázcích“. Podle
+porovnání vykreslených předloh s náhledy (`art/thumbs`): `PtLibrary.TUNE` přepisuje hodnoty předloh (a vrstvy)
+pro Campfire (větší jednotlivé plameny z atlasu místo bílé koule, hustší kouř, víc jisker), Torch (fotografický
+plamen + jiskry), Chimney smoke, Car exhaust, Explosion (tmavý kouř, ohnivá koule, větší rázová vlna, víc
+úlomků), Flamethrower (větší plameny, proud do strany), Molotov, Smoke grenade, Toxic gas, Rain, Snow, Falling ash,
+Falling leaves, Fireflies, Dust, Sparks, Waterfall mist, Bubbles, PS1 fire. Nový parametr modulu Shape **Offset**
+(`emission_shape_offset`): déšť, sníh, popel a listí teď padají shora (dřív vznikaly u země a v náhledu nebyly vidět).
+Test `embr_test` upraven (vrstvy podle `PtEffect.layers`). Vzhled ověřen jen snímky v cloudu (lavapipe), neověřeno
+v GUI na Windows. Nevydáno.
+
+## ADR-432: Klay – šablony vypadají jako jejich náhledy (2026-12-11)
+Uživatel: „teď to samé v Klay, chci, aby modely vypadaly jako na obrázku na předlohách“. Porovnání vykreslených
+šablon s náhledy `klay/art/tpl_*.jpg` (snímky skriptem `vgtest/tools/render_klay.gd`), úpravy v
+`KlayDocument.build_template`:
+- **Block:** dál jedna kostka 16 px, stěny namalované jako kámen (2 × 2 bloky, spáry, skvrny – `_paint_stone`).
+- **Humanoid:** dál 6 kostek ve skupinách (rig beze změny); namalované vlasy, oči a ústa, ruce, rukávy, pásek,
+  kolena a boty (`_paint_band`, `_paint_face_px`), modré oblečení.
+- **Tree:** kmen se dvěma větvemi (skupiny s rotací) a pět kulatých korun s fazetkami (`_tpl_blob`, `_tint_faces`).
+- **Pine:** šest zubatých pater od tmavé po světlou zelenou. **Bush:** sedm kulatých chomáčů v několika zelených.
+- **Door (Brikk):** kamenná zárubeň z kvádrů s obloukem z 7 kamenů (`_tpl_arch`), prkenné křídlo s obloukem
+  (`_tpl_arched_slab`, `_paint_planks`), kovové pásové panty a klika; rozměr 0,9 × 2,1 m a počátek beze změny.
+- **Window (Brikk):** dřevěný rám s křížem a příčkami, nadpraží a parapet; 1,0 m šířka beze změny.
+- **Stairs (Brikk):** kamenné stupně se světlými nášlapy a stupňovitými boky; nic nad horním stupněm (2,8 m).
+- **Car (Vehicle):** hatchback se šikmým čelním sklem a zádí (`_tpl_prism`), boční okna (`_tpl_side_window`),
+  modrá kapota a přední dveře jako na náhledu; jména skupin pro APGEVehicle (kola, dveře, světla) beze změny.
+- **Nová šablona Sculpt:** hliněná koule na podstavci k sochání (náhled `tpl_sculpt.jpg` dosud neměl šablonu).
+- Plochy sítí šablon mají normály ven (`_fix_mesh_winding`). Soch: barva vrcholů se v shaderu převádí ze sRGB do
+  lineární (sochy byly vybledlé).
+Test `tests/klay/klay_templates_test.gd` (18 kontrol); `klay_ui_test` – strom má teď víc tvarů (≥ 3); ostatní testy
+Klay beze změny (klay_mesh_test a klay_merge_tile_test selhávají i dřív). Neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-433: Landr – přepracované UI Terrain editoru (2026-12-12)
+Uživatel: „… celkovému UI Terrain editoru rework, aby vše bylo přehlednější a mnohem příjemnější na práci“.
+Panel „Landscape“ se jmenuje **Landr** (logo z Gemini v hlavičce, akcent `#2ec4b6`). Sedm režimů v mřížce 4 × 2
+s ikonami: **Sculpt, Paint, Water, Roads, City, Nature, Objects** (dřívější „Roads“ rozdělen na Water a Roads; volby
+typu a šířky cesty sdílí Roads i řeka). Nástroje mají ikony z Gemini (`landr/icons/Ln*.png`, 72 ikon), editorové
+ikony jen jako záloha. Obrázky jsou vložené v exe (`gen_landr.py` → `apge_landr_files.gen.h`, loader `ln_art`).
+Řez obrázků z Gemini: `cut_landr_gemini.py` (ikony, razítka, náhledy měst, pouliční vybavení, logo, obálky Tools).
+Opraveno i zobrazení textů s diakritikou/pomlčkou (předvolby silnic, tipy štětců) – `String::utf8`.
+
+## ADR-434: Landr – pohled shora (mapa) (2026-12-12)
+Tlačítko mapy v hlavičce a klávesa **M**: první 3D pohled přepne na ortogonální pohled shora (přes veřejné
+`Node3DEditorViewport::set_state`, bez zásahu do enginu), znovu M = zpět do 3D nad stejné místo. V mapě překryv:
+mřížka po „hezkém“ kroku, měřítko (m / km) a kompas (sever = −Z), štítek s ovládáním. Všechny kreslicí nástroje
+(silnice, bloky, plochy) fungují i v mapě.
+
+## ADR-435: Landr – jednoduché pokládání objektů (2026-12-12)
+Režim Objects: nástroje **Place** (jako dřív), **Paint** (rozsyp), **Line** (model podél čáry po rozestupu),
+**Grid** (dva protilehlé rohy → mřížka, max 5000 ks), **Erase** (štětec maže objekty Landr / Props i instance
+MultiMesh z ploch; Ctrl+Z vrací). Štítky knihovny: **Project** (modely projektu), **Street**, **Nature**,
+**Buildings** (vestavěné low-poly modely `landr/core/ln_props.gd`, cesta `landr:<druh>`, sdílené sítě se ukládají
+do `res://landr/props/`, náhledy z Gemini / EditorResourcePreview), **Favorites**.
+
+## ADR-436: Landr – nástroje pro města (2026-12-12)
+Režim City: **City block** (obrys čtvrti → `ln_gen.city`: ulice v mřížce podle nejdelší hrany + obvodová ulice
+jako skutečné silnice APGEWorldPath se srovnáním terénu, parcely, budovy podle zóny residential / commercial /
+industrial / farm / park, pouliční vybavení), 9 **předloh měst** s náhledy (vesnice … park – nastaví zónu, rozestup,
+šířku a zastavěnost), **Street props** (vybavení podél čáry), **Plaza** a **Parking lot** (srovnání a vydláždění
+plochy, lampy, lavičky / zábrany, fontána nebo čáry stání). Výsledek je v uzlu `Landr` ve scéně (silnice v
+`Terrain/Roads`); vše z jednoho kliknutí = jedna akce Undo (uzly + výšky + povrch).
+
+## ADR-437: Landr – příroda a razítka terénu (2026-12-12)
+Režim Nature: **Fill area** (obrys → les / louka / kameny / keře jako MultiMesh, volitelně natřený povrch pod
+nimi) a **Fence / wall** (dřevěný plot, kamenná zeď, živý plot podél čáry). Sculpt: **Stamp** – 16 výškových
+razítek z Gemini (kopec, hora, sopka, kráter, kaňon, duny …), velikost = poloměr štětce, úhel = úhel štětce,
+Shift = vtlačit; zatím jen pro terén z výškové mapy (ne streamované dlaždice).
+Testy: `tests/landr/landr_gen_test.gd` (generátory headless, 0 chyb) a `tests/landr/landr_editor_test.gd`
+(v editoru: město, ulice jako silnice, plocha, plot, náměstí, parkoviště, řada, mřížka, guma + Undo, razítko +
+Undo – 9/9 OK, snímky panelu a mapy). Ověřeno jen v cloudu (Linux, lavapipe), neověřeno v GUI na Windows. Nevydáno.
+
+## ADR-438: Landr – křižovatky a chodníky jen někde (2026-12-12)
+Uživatel: „do Landr možnost vytvářet křižovatky (propojení silnic a chodníků), také možnost dát chodníky jen někam“.
+Nový uzel **APGERoadJunction** (`apge_world_path.*`): ramena = konce silnic APGEWorldPath (`arms` [{path, end}]),
+plocha se staví sama (`apge_build_junction` v `apge_road.cpp`): asfalt mezi konci ramen se zaoblenými rohy,
+rohové obrubníky a chodníky, když chodník mají obě sousední ramena (jinak krajnice a čelo chodníku), kolize;
+přestaví se při každé změně silnice (signál `road_rebuilt`). APGEWorldPath: `road_trim_start` / `road_trim_end`
+(silnice končí před křižovatkou), `road_sidewalk_spans` [{from, to, side 0/1/2, on}] – chodník jen v úsecích
+(s čelem na rozhraní), `sidewalk_at`, `get_road_end`. Landr › Roads: nástroj **Junction** (klik tam, kde se
+silnice potkávají / kříží: procházející se rozdělí, konce zkrátí podle úhlu a šířky, přechody pro chodce na
+ramenech, terén pod křižovatkou srovnaný) a **Sidewalk** (dva body na silnici: přidat / odebrat chodník na
+kliknuté straně nebo obou). Nová silnice se při „Connect to other roads“ napojí sama (konce u jiné silnice a
+křížení); City block dělá křižovatky ulic automaticky. Vše jednou akcí Undo (vlastnosti silnic přes `_ln_set`).
+
+## ADR-439: silnice kopírují terén (bez zanořování) (2026-12-12)
+Uživatel: „oprav clipování do terénu … aby silnice mohla terén kopírovat a případně si ho trošku vyrovnat pod
+vozovkou“. APGEWorldPath `road_follow_ground` (výchozí zapnuto): výška vozovky = terén pod osou lehce vyhlazený
+(±4 m), nikdy pod terénem v ose, a příčný sklon podle terénu po stranách (`APGERoadSample.bank`, max 12 %) –
+dřív niveleta vyhlazená na 40 m a vodorovný průřez, takže se silnice zanořovala do svahů. Nové
+`level_terrain_under()`: terén pod vozovkou (celá šířka s chodníky) srovnaný na její výšku s okrajem do ztracena
+2,5 m, natřený povrch, tráva a les pod ní pryč (s Undo). Kreslení silnice / cesty v Landr to dělá ve výchozím
+stavu; staré chování (hladká niveleta, zářezy a násypy) je volba „Smooth grade“. Ulice města taky.
+
+## ADR-440: vydání po částech (soubory nad 100 MiB) (2026-12-12)
+Balík aktualizace s Landrem má ~102 MB, git nepřijme soubor nad 100 MiB (soubory vydání jdou přes větev
+`upload/<verze>`). `make_release.sh` dělí soubory nad 45 MB na `<soubor>.part00`, `.part01` …; workflow
+`publish-release.yml` je před vytvořením vydání spojí a ověří `sha256sum -c SHA256SUMS.txt`. Do vydání jdou celé
+soubory, instalátor ani aktualizace v enginu se nemění. Ověřeno lokálně (rozdělení + spojení + kontrola SHA);
+workflow na GitHubu se ověří prvním vydáním. Testy Landr v editoru 11/11 (vč. křižovatek v městě, kříže a T),
+neověřeno v GUI na Windows. Nevydáno.
