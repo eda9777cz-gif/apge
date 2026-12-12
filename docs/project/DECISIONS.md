@@ -4859,3 +4859,42 @@ trvá přes 0,25 s (obří budova), náhled se vypne a zůstane průsvitná krab
 **Kontext:** Uživatel nechce v Look stále vidět předlohy stylů; chce inventář vytvořit (při tom vybrat základ vzhledu) a pak ho upravovat.
 **Rozhodnutí:** Look = seznam inventářů (`res://items/inventories/<jméno>.tres`, APGEInventorySkin; starší `res://items/inventory_skin.tres` se ukáže jako „Inventory“) + New inventory / Duplicate / Delete. Dialog **New inventory**: jméno, 5 základních vzhledů s velkými náhledy, „Use the ready-made pictures“. Bez inventáře je uprostřed jen výzva „Create inventory“. Vpravo nová karta **Inventory**: název ve hře, počet slotů, sloupce, hotbar, max. váha, mřížka W×H (metadata `lootr_inventory`), hotové obrázky základního vzhledu (`lootr_base`, `lootr_pics`). Setup: výběr inventáře („Inventory to use“) – hráč dostane jeho vzhled i nastavení slotů; bez inventáře se otevře dialog. Oprava řezání: Blocky slot a vybraný slot byly prohozené.
 **Důsledky:** Neověřeno v GUI (test lootr_tool_test OK, screenshot dialogu OK).
+
+## ADR-459: Únik textur při ukončení editoru opraven (2026-12-12)
+
+**Kontext:** při zavření editoru se vypisovalo 115 chyb „Parameter RenderingServer::get_singleton() is null“ v
+`~ImageTexture` (známý problém z plánu, sekce 11).
+**Příčina:** obrázky karet Landr (`ln_art` v `apge_terrain_editor.cpp`) a Atlass (`wd_art` v `apge_world_editor.cpp`)
+se ukládaly do statických mezipamětí uvnitř funkcí. Ty se ničí až při ukončení procesu, kdy už RenderingServer neběží.
+Ověřeno měřením: s vypnutým úklidem přesně 115× `~ImageTexture`, s úklidem 0.
+**Řešení:** mezipaměti jsou na úrovni souboru (`ln_art_cache`, `wd_art_cache`) a vyprázdní je nové funkce
+`apge_terrain_editor_free_art()` / `apge_world_editor_free_art()`, volané v `uninitialize_apge_module` (úroveň SCENE,
+před ukončením RenderingServeru). Ostatní statické prostředky modulu (tráva, voda, terén, vlasy, listí…) už úklid měly.
+**Ověření:** editor na Linuxu (xvfb), otevření Tools, Brikk, Cutscenes, Klay, Lootr, Mattr, Tinkt, Embr, Sky, Megascans,
+Atlass, Vehicles, Food Chain a 3D, zavření – 0 chyb „RenderingServer is null“ (předtím 115). Vydáno jako 2026.12.102.
+
+## ADR-460: Sky → Nimbr a Cutscenes → Scenr – nový vzhled, grafika z Gemini (2026-12-12)
+
+**Zadání:** plán rozvoje (sekce 9 a 15) – Sky a Cutscenes v novém vzhledu jako ostatní nástroje. Volby uživatele:
+jména **Nimbr** a **Scenr**, akcent nebeská modrá `#5ab4f0` / filmová červená `#e5484d`, grafika z Gemini.
+Prompty: `docs/NIMBR_SCENR_GEMINI_PROMPTY.md` (10 promptů na grafiku + 2 na návrh oken); grafika v
+`Downloads\APGE\Nimbr` a `\Scenr`, řezání `apge_native/cut_nimbr_scenr_gemini.py` (ikony z listu podle komponent
+a pásů titulků, maskot GrabCut v OpenCV, logo = maskot + NÁZEV Montserrat Bold + podtitul v barvě nástroje).
+- **Nimbr** (`sky/ui/sk_screen.gd`, přepsané UI, logika zapečení beze změny): horní lišta (logo, jméno, Open, Undo,
+  Redo, Bake jako hlavní tlačítko, Apply to scene); lišta sekcí vlevo s ikonami (Presets, Sun & time, Clouds,
+  Atmosphere, Night, Horizon, Retro look, Output – `open_section(id)`); velký náhled v zaoblené kartě s plovoucí lištou
+  (Live / Baked, pohled na slunce / horizont / nahoru, „Sun height“ = rychlá denní doba); karta zapečené panoramy;
+  vpravo vlastnosti vybrané sekce s nadpisem, ikonou a vysvětlením; **galerie předvoleb** s náhledy vyrenderovanými
+  enginem (`sky/art/presets/*.jpg`, 9 předvoleb, `preset_thumb`, `apply_preset`); Redo (`_future`), Ctrl+Z / Ctrl+Y;
+  stavový řádek s průběhem. Ikony `sky/icons/Nb*.png` (24), záloha SVG / ikony editoru (`ICON_FALLBACK`).
+- **Scenr** (`cutscene/ui/cs_style.gd`, `cs_screen.gd`): grafitová paleta a červený akcent, zaoblené prvky, logo
+  `art/ScenrLogo.png`, PNG ikony `cutscene/icons/Cut*.png` (36, `_icon` je bere přednostně), New / Duplicate / Delete /
+  Export video jako tlačítka s textem, Play in game jako hlavní červené tlačítko, transport s popisky pod ikonami,
+  velké Play a velký časový kód, stavový řádek dole. Rozložení (náhled, Top view, Details, Sequencer) beze změny.
+- **Jména:** `get_plugin_name` „Nimbr“ / „Scenr“, Tools Library (název, obrazovka, Nimbr „Sky Studio“), ikony nástrojů
+  `tools_hub/icons/tool_sky.png` / `tool_cutscene.png`, obálky `sky_hero/capsule.jpg`, `cutscene_hero/capsule.jpg`.
+  Interně beze změny (id `sky` / `cutscene`, složky, `res://sky`, `res://cutscenes`, soubory a data).
+- `gen_sky.py` / `gen_cutscene.py` balí i .png / .jpg.
+**Ověření:** snímky Nimbru (Presets, Clouds, Horizon) a Scenru (Linux build, xvfb), zapečení všech 9 předvoleb,
+testy `tests/cutscene/cs_fly_test.gd` a `cs_path_test.gd` OK, editor s Tools Library (15 nástrojů). Neověřeno v GUI na
+Windows. Vydáno jako 2026.12.102.

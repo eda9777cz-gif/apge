@@ -10,11 +10,11 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.101** (12. 12. 19:45) – Latest, instalátor + `APGE-update.zip` |
-| Poslední ADR | **458** → další volné **459** |
-| Další verze | **2026.12.102** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.101) |
+| Poslední vydání na GitHubu | **2026.12.102** (12. 12. 21:35) – Latest, instalátor + `APGE-update.zip` (ADR-459, 460) |
+| Poslední ADR | **460** → další volné **461** |
+| Další verze | **2026.12.103** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.102) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | nic – všechno z posledního sezení je hotové, otestované v cloudu a vydané |
+| Rozpracováno | nic – ADR-459 a 460 vydány jako 2026.12.102 |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
 ## 2. Uživatel a pravidla (připomenutí)
@@ -162,8 +162,19 @@ kategorie „Gameplay“ v mapě v `apply_apge_native.py`, SVG ikony v `icons/AP
 | `mttest` | Mattr | `materials/core` jako `res://mtsrc`, `A/tests/materials/mattr_save_lock_test.gd` |
 | `edshot` | Snímky editoru | plugin s `SHOT_SCREENS` (např. `tool=lootr`, `klay=paint`) |
 
-Při ukončení editoru se vypíše ~115 chyb „RenderingServer is null“ v `~ImageTexture` (únik textur). Je to i
-s čistým Tools hubem, ne nová chyba – kandidát na úklid (viz plán, sekce 11).
+Únik ~115 textur při ukončení editoru je opraven (ADR-459): obrázky Landr / Atlass ve statických mezipamětech uvolňuje `uninitialize_apge_module`. Nové statické mezipaměti textur v C++ vždy na úrovni souboru + úklid tam.
+
+## 6b. Sezení 12. 12. večer (ADR-459, 460)
+
+- ADR-459: únik 115 textur při zavření editoru – mezipaměti obrázků Landr / Atlass (`ln_art_cache`, `wd_art_cache`)
+  se vyprázdní v `uninitialize_apge_module`. Měření: plugin editoru v `/tmp/leak` (přepne obrazovky, `tree.quit()`),
+  hledat „RenderingServer is null“ ve výpisu. V editoru nečekat na `RenderingServer.frame_post_draw` (úsporný režim
+  překreslování – zasekne se), stačí `process_frame`.
+- ADR-460: Sky → Nimbr, Cutscenes → Scenr (nový vzhled, grafika z Gemini, `cut_nimbr_scenr_gemini.py`). Náhledy
+  předvoleb oblohy jsou zapečené enginem (skript: pro každou předvolbu `apply_preset(i)` + `await bake_sky()`, výřez
+  pásu nad horizontem do `sky/art/presets/<snake>.jpg`). Návrhy oken z Gemini: `Downloads\APGE\Nimbr|Scenr`
+  (`myzuj5…`, `i56zbk…`) – zbývá z nich: sbalitelné sekce vlastností, záložky Editor / Atmosphere Graph / Baked
+  Library (Nimbr), panel Details s kartami (Scenr).
 
 ## 7. Co dál
 

@@ -75,6 +75,14 @@
 
 ![Materials](docs/images/materials.jpg)
 
+**Nimbr** (dříve Sky) – návrh a zapečení oblohy, galerie předvoleb:
+
+![Nimbr](docs/images/nimbr.jpg)
+
+**Scenr** (dříve Cutscenes) – cutscény s kamerami a sekvencerem:
+
+![Scenr](docs/images/scenr.jpg)
+
 ## Funkce
 
 **Editor**

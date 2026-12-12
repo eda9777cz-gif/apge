@@ -144,8 +144,6 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 ## 9. UI editoru a přístupnost
 
 - Kontextově stylizované UI zbývajících studií:
-  - Sky / Weather – atmosférické studio
-  - Cutscenes
   - Profiler / Debugger
   - Project Export
   - budoucí Audio Studio, Animation Studio a Visual Scripting
@@ -185,8 +183,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Crash recovery: autosave editoru, obnovení scén, záloha před migrací, srozumitelný crash report.
 - Výkonnostní rozpočty pro každou funkci.
 - Reprezentativní projekty: malá 2D hra, stylizovaná 3D hra, realistický interiér, velký otevřený svět.
-- Známý problém: při ukončení editoru unikne ~115 textur (chyby „RenderingServer is null“ v `~ImageTexture`) – je to
-  i bez nových nástrojů, najít původce.
+
 
 ## 12. Export a platformy
 
@@ -201,8 +198,8 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 
 | Fáze | Priorita | Co řešit | Výsledek |
 |---|---|---|---|
-| 0 – Audit a stabilita | P0 | Ověření posledních funkcí v GUI, bug tracker, benchmark baseline, testy, crash recovery, únik textur | Ví se, co funguje a jak měřit |
-| 1 – Přehlednost | P0 | Onboarding, nápověda, Command Palette, layouty, zbývající studia (Sky, Cutscenes) | Nováček se neztratí |
+| 0 – Audit a stabilita | P0 | Ověření posledních funkcí v GUI, bug tracker, benchmark baseline, testy, crash recovery | Ví se, co funguje a jak měřit |
+| 1 – Přehlednost | P0 | Onboarding, nápověda, Command Palette, layouty, zbývající studia | Nováček se neztratí |
 | 2 – Plnohodnotné 2D | P0 | Šablony, Tilemap Studio, 2D viewport, světla, animace, kolize, propojení Pixel Studia | Kompletní 2D hry |
 | 3 – Výkon a profily | P0 | Profiler, Potato / Low, editor vs. hra, shader cache, měření | Slabá i silná PC |
 | 4 – Tvorba obsahu | P1 | Animace, IK, materiálové uzly, asset pipeline, Audio Studio | Rychlejší tvorba |
@@ -227,7 +224,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 
 - Optimalizace enginu: rychlejší start a načítání projektů, nepoužívané nástroje nezatěžují.
 - Grafická pipeline: co nejvyšší výkon i s RT / GI a náročnými efekty, s automatickým škálováním.
-- Sky, Cutscenes (a další studia bez nového vzhledu): modernizovat UI a sjednotit ovládání s ostatními nástroji.
+- Další studia bez nového vzhledu (Profiler, Export…): modernizovat UI a sjednotit ovládání s ostatními nástroji (Sky → Nimbr a Cutscenes → Scenr hotovo, ADR-460).
 - Každá změna: plán integrace, optimalizace, testy, vlastní vydání na GitHubu.
 
 ## 16. Kritéria „APGE je univerzální“

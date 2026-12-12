@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.102
+- ADR-459 Oprava úniku 115 textur při zavření editoru (obrázky karet Landr a Atlass).
+- ADR-460 Sky přejmenován na Nimbr a Cutscenes na Scenr – nový vzhled podle návrhů z Gemini: lišta sekcí, galerie předvoleb oblohy s náhledy, Redo, nové ikony, logo a obálky; Scenr s červeným akcentem, transport s popisky.
+
 ## 2026.12.101
 - ADR-458 Lootr: inventáře se vytvářejí (New inventory s výběrem základního vzhledu), úpravy v Look, víc inventářů v projektu; oprava obrázků stylu Blocky.
 
