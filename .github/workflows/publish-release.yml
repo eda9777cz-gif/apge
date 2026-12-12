@@ -1,5 +1,6 @@
 # APGE: zveřejnění vydání. Claude nahraje soubory do větve upload/<verze> (release/VERSION, NOTES.md,
-# APGE-Setup-<verze>.exe, APGE-update.zip, SHA256SUMS.txt); workflow z nich udělá GitHub Release a větev smaže.
+# APGE-Setup-<verze>.exe, APGE-update.zip, SHA256SUMS.txt; velké soubory po částech *.partNN – ADR-440);
+# workflow části spojí, ověří SHA256, udělá z nich GitHub Release a větev smaže.
 name: Publish APGE release
 on:
   push:
@@ -17,6 +18,16 @@ jobs:
         run: |
           set -e
           VER=$(tr -d '[:space:]' < release/VERSION)
+          # ADR-440: soubory nahrané po částech (*.part00, *.part01 …) spojit a ověřit
+          cd release
+          for p in *.part00; do
+            [ -e "$p" ] || continue
+            f="${p%.part00}"
+            cat "$f".part[0-9][0-9] > "$f"
+            rm "$f".part[0-9][0-9]
+          done
+          sha256sum -c SHA256SUMS.txt
+          cd ..
           gh release create "v$VER" "release/APGE-Setup-$VER.exe" release/APGE-update.zip release/SHA256SUMS.txt \
             --title "APGE $VER" --notes-file release/NOTES.md --target main --latest
       - name: Remove upload branch
