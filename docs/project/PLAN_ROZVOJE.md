@@ -1,0 +1,249 @@
+# APGE – plán rozvoje (zbývající body)
+
+Zdroj: dokument uživatele „APGE – Rozšířený plán rozvoje enginu“ (verze 9. 12. 2026, `Downloads\APGE_Rozsireny_plan_rozvoje_UI_stylizace.docx`).
+Upraveno 12. 12. 2026 (po ADR-458, vydání 2026.12.101): **odstraněno vše, co je hotové**. U bodů, které jsou hotové
+jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
+
+> **Hlavní princip:** APGE má zůstat rozšířeným Godotem, ne nepřehledným balíkem izolovaných funkcí. Každý nový systém
+> musí být volitelný, mít rozumné výchozí nastavení, jít použít bez programování a zároveň nabídnout pokročilé možnosti
+> profesionálům.
+
+## Co bylo z plánu odstraněno jako hotové
+
+| Bod plánu | Kde je hotový |
+|---|---|
+| Kontextově stylizované UI studií: Pixel Studio, Paint (Tinkt), Klay, Brikk, Materials (Mattr), World (Atlass), Landscape (Landr), Story, Particles (Embr) | ADR-384, 408, 409, 412–415, 422–425, 433 |
+| Jednotný vzhled editoru (UE5), prvky UI, Tools Library, správce projektů, logo | ADR-373, 374, 385–387, 389 |
+| Content Browser ve stylu UE, náhledy, plné / prázdné složky, ostré náhledy pixel artu, ikony typů souborů | ADR-375, 376, 400, 410 |
+| Tlak pera a jeho křivka, stabilizace (Paint, Klay, Landscape) | ADR-397 |
+| Terrain editor (Landr): nové UI, pokládání objektů, výběr, příroda a scatter, Undo jedné akce, klik bez nástroje | ADR-433–437, 441 |
+| Silnice: křižovatky, kopírování terénu, víceproudé silnice, svodidla, mosty, vlastní modely | ADR-438, 439, 442–444 |
+| Renderovací předvolby kvality a dynamické rozlišení | ADR-277 (Performance / Balanced / Realistic / Cinematic / Custom) |
+| PS1 / retro vzhled kamery | ADR-313 (Retro FX) |
+| Voda (oceán FFT, řeky, pěna, kaustiky, pohled pod vodu), volumetrická atmosféra a mraky, Sky | ADR-152, 227, 266, 270, 144, 148, 314 |
+| Prostorový zvuk, zóny, portály, zvukové banky | ADR-283 |
+| Hráč FPP / TPP, NPC, interakce (výzva, E / gamepad), questy a dialogy, vozidla | ADR-279, 312, 320, Vehicles |
+| Inventář, pickup, předmět v ruce, truhly, vzhled inventáře bez kódu (Lootr) | ADR-453–458 |
+| Multiplayerové uzly (synchronizace, spawn, menu, události) | ADR-282, 310 |
+| Velké soubory vydání po částech | ADR-440 |
+
+---
+
+## 1. Pravidla vývoje (platí pro každou funkci)
+
+- Zachovat kompatibilitu s Godotem: standardní projekty, uzly, GDScript a běžné workflow musí dál fungovat.
+- Každá větší funkce má jednoduchý i pokročilý režim, ne dvě oddělené implementace.
+- Moduly musí jít vypnout. Malá 2D hra nesmí platit výkonem ani pamětí za systémy otevřeného světa.
+- Nejdřív ověřit, jestli funkce už neexistuje (DECISIONS.md, kód). Rozšiřovat stávající systémy, ne dělat jejich kopie.
+- Plánovat, měřit, testovat, dokumentovat a až potom vydat.
+- Žádné sliby o výkonu bez benchmarku na konkrétním hardwaru (s nastavením a rozlišením).
+
+## 2. Nejvyšší priorita: plnohodnotné 2D
+
+Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a import Aseprite / sprite sheetů
+(ADR-379–384). Chybí propojení do uceleného 2D workflow.
+
+- 2D projektové šablony: Platformer, Top-down, Twin-stick, Metroidvania, Puzzle, RPG, Point-and-click, Isometric, Pixel-art.
+- 2D viewport: mřížka, snap, vodítka, vrstvy, parallax, kamera, oblasti, vizuální ladění kolizí.
+- Tilemap Studio: autotiling, terrain sets, pravidla sousednosti, náhodné varianty, wang tiles, víc vrstev, okamžitý
+  náhled. Navázat na tilemapy Pixel Studia (ADR-381) a TileMap z Godotu.
+- 2D animace: animation tree / state machine, blendování, eventy v animaci, náhled přímo ve scéně.
+- 2D světla a stíny: normálové mapy, occludery, měkké stíny, volumetrické efekty, vypínání náročných efektů.
+- 2D fyzika a kolize: editor tvarů, polygonové kolize, one-way platformy, vizualizace raycastů, ladicí režim.
+- Parallax a vrstvené pozadí (rychlost, hloubka, nekonečné opakování) jednoduše nastavitelné.
+- Pixel-perfect režim hry: integer scaling, stabilní kamera, správné filtrování, pixel snap, kontrola rozmazání.
+- 2D částice a VFX: hotové předlohy v Embru (dnes hlavně 3D), editace v náhledu, export do scény.
+- Propojení Pixel Studia s animacemi, tilemapami, UI a atlasy bez ručního převádění souborů.
+- Jednoduchý pohyb hráče pro 2D (platformer, top-down) a létání – 3D FPP / TPP už existuje (APGECharacter).
+
+## 3. Jednotné nástroje 2D / 3D
+
+- Content Browser: tagy, licence, přehled závislostí (kdo soubor používá), bezpečné přejmenování a přesun, kontrola
+  chybějících souborů. Náhledy, kolekce a oblíbené už existují (ADR-375).
+- Jednotný import, přejmenování, přesun, duplikování a verzování assetů.
+- Stejné ovládání ve všech studiích (výběr, transformace, undo / redo, hledání, kontextové nabídky) – projít a sjednotit
+  rozdíly mezi Tinkt, Pixel Studio, Klay, Brikk, Mattr, Landr, Lootr.
+- Drag-and-drop mezi nástroji: sprite do scény, materiál na model (z části hotovo: textura na plochu v Klay, ADR-362),
+  model do Brikku, asset na terén, efekt do timeline.
+
+## 4. 3D grafika
+
+### 4.1 Škálování a profily
+- Doplnit předvolby o Potato / Low (dnes Performance / Balanced / Realistic / Cinematic, ADR-277) s jasným popisem, co
+  každá nastaví (stíny, GI, odrazy, volumetrika, LOD, post-process).
+- Oddělit kvalitu editoru od kvality běžící hry.
+- FSR a další upscaling podle platformy; zobrazit render scale a skutečné rozlišení.
+- Adaptivní rozpočet GPU (při poklesu FPS ubírat méně důležité efekty), jde vypnout.
+- Profiler renderingu: GPU / CPU frame time, draw calls, overdraw, VRAM, světla, shadow casters, GI, streaming.
+- Benchmarkové scény: město, interiér, voda, hustá vegetace, otevřený svět, 2D scéna (dnes je projekt
+  `apge_benchmark` s lesem, ADR-233, 239, 244).
+
+### 4.2 Fotorealismus
+- PBR kontrola: barevná správa, HDR, tone mapping, expozice, kontrola fyzikálně správných hodnot materiálů.
+- Kvalitnější TAA / upscaling, denoising RT, stabilita odrazů a stínů v pohybu.
+- Pokročilý materiálový editor v Mattru: vrstvení, masky, procedurální uzly, triplanar, displacement, detail maps,
+  náhled pod různým osvětlením.
+- Import a validace velkých scén: automatické LOD, lightmap UV, kolizní síť, komprese textur, kontrola měřítka.
+
+### 4.3 Stylizace
+- Stylization Profiles: cel shading, hand-painted, toon, outline, low-poly, clay, pastel, watercolor, comic
+  (PS1 / retro už je – Retro FX, ADR-313).
+- Toon shader: rampa světla, stínová pásma, obrysy, rim light, kombinace 2D / 3D.
+- Obrysy ruční i procedurální (tloušťka podle vzdálenosti a rozlišení).
+- Workflow s vertex colors, gradienty, ručně malovanými maskami, stylizovaná vegetace.
+- Styl pro celý projekt s přepisem na úrovni materiálu, objektu nebo kamery; nedestruktivně, bez ručních úprav shaderů.
+
+## 5. Animace a postavy
+
+- Animation Studio pro 2D i 3D: timeline, state machine, blend spaces, eventy, retargeting, náhled.
+- Humanoidní retargeting mezi kostrami, kontrola kostí a oprava orientace (dnes jen převod Mixamo složky na
+  AnimationLibrary v APGECharacter).
+- IK rukou a nohou, foot placement na terénu, procedural look-at.
+- Volitelně motion matching nebo pokročilé vrstvení animací.
+- Obličejová animace, blend shapes, lip-sync z audia, jednoduché emoce NPC.
+- Editor interakcí a animovaných akcí bez kódu (s možností přepsat skriptem).
+- Ladění root motion a kolizí animací přímo v editoru.
+
+## 6. Svět, terén a prostředí
+
+- Náhled před potvrzením u destruktivních operací v Landru.
+- Scatter: ověřit a doplnit masky podle sklonu, výšky, povrchu, biomu, vzdálenosti od silnice a ručně malovaných
+  oblastí; deterministický seed (část je v Landr › Nature, ADR-437).
+- Procedurální pravidla pro lesy, města a interiéry s ručním přepsáním výsledku (města a příroda v Landru jsou základ;
+  budovy z Brikku místo zástupných modelů).
+- Streamování světa: priorita podle kamery a hráče, přednačítání, limity paměti, diagnostika chybějících regionů,
+  plynulé přechody LOD.
+- Jednoduchý režim bez streamování pro běžné malé hry.
+- Voda, počasí, sníh, bláto, stopy a vegetace na jednom systému událostí a fyzikálních interakcí.
+- Editor světových dat: souřadnice, jednotky, projekce, výškové rozsahy, chybějící dlaždice, licence zdrojů.
+- Silnice (nápady z ADR-438–444): kruhový objezd, odbočovací pruhy, semafory a značky, tunely, nájezdy a sjezdy dálnic.
+
+## 7. Hratelnost bez programování
+
+- Visual Scripting / Node Graph pro běžné události: vstup, podmínka, proměnná, signál, interakce, animace, zvuk, UI.
+- Prefabs / komponenty: checkpoint, zbraň, zdraví, nepřítel (hráč, NPC, interakce, dveře s teleportem, pickup,
+  inventář a dialog už existují).
+- Gameplay Framework jako volitelné balíčky: mapování vstupu, nastavení, checkpointy – napojit na existující inventář
+  (Lootr) a questy (Story).
+- AI editor: behavior tree / state machine, navigace, vnímání, hluk, patrol, cover, skupiny, debug pohled
+  (dnes NPC s hlídkou a sledováním, zvířata Food Chain).
+- Multiplayer: lobby, server browser, autorita, replikace animací, test více instancí (uzly APGENetwork* už jsou).
+- Save System: sloty, autosave, migrace verzí, zálohy a napojení na questy a inventář (dnes `APGEStory.save_game`,
+  `APGEInventory.to_dict` zvlášť).
+- Interakce: priorita, ikona ovládání, dotykové ovládání (klávesnice a gamepad už fungují).
+- Všechny systémy bez kódu mají tlačítko Open script / Advanced.
+
+## 8. Zvuk a hudba
+
+- Audio Studio: přehledné sběrnice, mixážní pult, efekty, snapshoty, náhled.
+- Occlusion a automatické přechody interiér / exteriér ověřit a doplnit (zóny a portály jsou, ADR-283).
+- Audio events: náhodný výběr, variace, cooldown, vrstvy.
+- Synchronizace zvuku s animací, cutscénou, questem a herní událostí.
+- Optimalizace: streaming hudby, komprese, limit hlasů, diagnostika.
+
+## 9. UI editoru a přístupnost
+
+- Kontextově stylizované UI zbývajících studií:
+  - Sky / Weather – atmosférické studio
+  - Cutscenes
+  - Profiler / Debugger
+  - Project Export
+  - budoucí Audio Studio, Animation Studio a Visual Scripting
+- Ke stylizaci všech studií:
+  - světlý režim
+  - vysoký kontrast
+  - přepínač „neutrální jednotný vzhled APGE“
+  - nastavení intenzity stylizace, akcentní barvy a hustoty UI
+- Každé studio: základní volby nahoře, pokročilé sbalené, hledání, krátké vysvětlení.
+- Průvodce prvním spuštěním: projekt, 2D / 3D šablona, import, scéna, spuštění hry.
+- Interaktivní tutoriály v editoru (přeskočit, zopakovat, vypnout).
+- Command Palette pro vyhledání libovolné akce (příkazový řádek ve spodní liště už je, ADR-374) a bezpečné návrhy.
+- Kontextová nápověda u důležitých vlastností: co dělá, kdy ji použít, dopad na výkon.
+- Uložené layouty editoru (2D, 3D, animace, terén, skriptování, malé displeje).
+- Přístupnost editoru i her: škálování, kontrast, barvoslepé režimy, ovládání klávesnicí, gamepadem a tabletem
+  (UI Theme pro hry už má přístupnost, ADR-364).
+- Chyby s vysvětlením a cestou k opravě (tlačítko na příslušné nastavení).
+- Každé studio: screenshotový / UI review checklist a test s uživateli.
+
+## 10. Content Browser a správa projektu
+
+- Náhledy zvuků, animací, scén a fontů (textury a modely už jsou) – generování na pozadí s cache.
+- Asset dependency viewer, bezpečné přejmenování a přesun.
+- Import presets pro FBX, glTF, OBJ, SVG, PNG, audio, fonty, Aseprite.
+- Kontroly: velikost textur, nekomprimované assety, duplicity, chybějící a nepoužité soubory.
+- Filtry podle rozměru, polygonů, velikosti a licence.
+- Projektový dashboard: poslední scény, nedávné assety, chyby, build profil, výkon.
+
+## 11. Výkon, stabilita a kvalita
+
+- Benchmarky startu editoru, otevření projektu, importu, kompilace shaderů, načítání scény a běhu hry.
+- Měřit CPU, GPU, RAM, VRAM, disk, vlákna, draw calls a čas subsystémů.
+- Nepoužívané nástroje nesmí běžet na pozadí (lazy initialization, uvolnění cache) – projít všechna studia.
+- Asynchronní import a načítání s průběhem, zrušením a bezpečným návratem po chybě.
+- Shader cache a předkompilace pro cílovou platformu (méně trhání při prvním efektu).
+- Automatické testy: regrese, ukládání / načítání, import / export, starší projekty, základní interakce v UI.
+- Crash recovery: autosave editoru, obnovení scén, záloha před migrací, srozumitelný crash report.
+- Výkonnostní rozpočty pro každou funkci.
+- Reprezentativní projekty: malá 2D hra, stylizovaná 3D hra, realistický interiér, velký otevřený svět.
+- Známý problém: při ukončení editoru unikne ~115 textur (chyby „RenderingServer is null“ v `~ImageTexture`) – je to
+  i bez nových nástrojů, najít původce.
+
+## 12. Export a platformy
+
+- Export wizard: Windows, Linux, macOS, Android, iOS, Web (podle reálné podpory).
+- Build profily Development / Debug / Release / Distribution (ikony, název, splash, verze).
+- Kontrola před exportem: chybějící pluginy, assety, oprávnění, rozlišení, nastavení platformy.
+- Dedikovaný server build pro multiplayer, oddělené asset bundly.
+- Menší balíčky: komprese textur podle GPU, streamované balíčky obsahu.
+- Exportní log s vysvětlením chyb a doporučenou opravou.
+
+## 13. Doporučené pořadí
+
+| Fáze | Priorita | Co řešit | Výsledek |
+|---|---|---|---|
+| 0 – Audit a stabilita | P0 | Ověření posledních funkcí v GUI, bug tracker, benchmark baseline, testy, crash recovery, únik textur | Ví se, co funguje a jak měřit |
+| 1 – Přehlednost | P0 | Onboarding, nápověda, Command Palette, layouty, zbývající studia (Sky, Cutscenes) | Nováček se neztratí |
+| 2 – Plnohodnotné 2D | P0 | Šablony, Tilemap Studio, 2D viewport, světla, animace, kolize, propojení Pixel Studia | Kompletní 2D hry |
+| 3 – Výkon a profily | P0 | Profiler, Potato / Low, editor vs. hra, shader cache, měření | Slabá i silná PC |
+| 4 – Tvorba obsahu | P1 | Animace, IK, materiálové uzly, asset pipeline, Audio Studio | Rychlejší tvorba |
+| 5 – Hratelnost bez kódu | P1 | Visual scripting, prefabs, AI editor, Save System | Prototyp bez kódu |
+| 6 – Pokročilé 3D | P1 | Stylization profiles, kvalita RT / GI, vegetace, velké světy | Realistické i stylizované 3D |
+| 7 – Multiplayer a export | P2 | Testovací nástroje, server buildy, export wizard | Distribuce her |
+
+## 14. Postup u každé funkce
+
+1. Prozkoumat existující kód, ADR (`docs/DECISIONS.md`), dokumentaci a testy.
+2. Krátký plán: problém, uživatel, UI / API, technické řešení, dopad na výkon, rizika, testy.
+3. Malé kroky: nejdřív funkční základ, pak optimalizace a pokročilé možnosti.
+4. Měřitelná kritéria úspěchu a výchozí benchmark.
+5. Architektura APGE: výkonově citlivé systémy v C++, nástroje a workflow v GDScriptu, datové úlohy v Pythonu.
+6. Kompatibilita s Godotem, každý nový systém jde vypnout.
+7. Testy běžných i hraničních případů, starší projekty, ukládání / načítání, undo / redo, chyby.
+8. GUI na Windows a výkon na skutečném GPU; když to nejde, napsat „neověřeno v GUI“ / „neověřeno na GPU“.
+9. Dokumentace (ADR, APGE.md, HANDBOOK, předávací dokument), testy; vydání na GitHub až na pokyn uživatele.
+10. Prototyp ani neotestovanou funkci neoznačovat za hotovou.
+
+## 15. Původní požadavky uživatele, které ještě platí
+
+- Optimalizace enginu: rychlejší start a načítání projektů, nepoužívané nástroje nezatěžují.
+- Grafická pipeline: co nejvyšší výkon i s RT / GI a náročnými efekty, s automatickým škálováním.
+- Sky, Cutscenes (a další studia bez nového vzhledu): modernizovat UI a sjednotit ovládání s ostatními nástroji.
+- Každá změna: plán integrace, optimalizace, testy, vlastní vydání na GitHubu.
+
+## 16. Kritéria „APGE je univerzální“
+
+- Začátečník udělá jednoduchou 2D hru ze šablony bez kódu a bez návodů mimo editor.
+- Začátečník udělá 3D scénu s postavou, světlem, materiálem, kolizí a spustí hru.
+- Pokročilý uživatel rozšíří stejné systémy GDScriptem nebo nativním kódem.
+- Stylizovaný projekt nemusí obcházet realistické výchozí nastavení a naopak.
+- Malý projekt má nízkou spotřebu paměti a rychlý start.
+- Velký svět se načítá plynule, s měřitelnými limity a diagnostikou.
+- Každý důležitý nástroj má konzistentní ovládání, undo / redo, nápovědu a bezpečné ukládání.
+- Každé vydání má changelog, testy a známé limity.
+
+## 17. Závěr
+
+Největší přínos teď není další izolovaný AAA efekt, ale dokončit a propojit základ: plnohodnotné 2D, přehledné
+UI, měřitelný výkon a tvorbu her bez kódu. Na tom stavět pokročilé 3D, animace, AI a multiplayer.
+
+Před realizací každého bodu porovnat s aktuálním stavem kódu a ADR – dokument není audit kódu.
