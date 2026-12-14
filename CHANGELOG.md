@@ -1,5 +1,12 @@
 # Změny
 
+## 2026.12.105
+- ADR-465 Landr: bloky čtvrtí se napojí na existující silnice (žádné zdvojené ulice, křižovatky s nimi).
+- ADR-466 Persona – nový nástroj: tvůrce low-poly PS1 postav ve stylu MetaHuman (síť a tvary z MakeHuman CC0, předlohy, Blend, značky na obličeji, hlava ze 4 fotek s vousy / obočím / duhovkami / vráskami, vlasy, vlastní textury, animace, Open in Klay, Add to scene).
+- ADR-467 Klay: obrázek přetažený na model se posouvá, zvětšuje, roztahuje a otáčí úchyty, pak se vpálí do textury.
+- ADR-468 Persona: oblečení ze střihů – barva, vzor (látka) a barva lemů zvlášť; předek, záda, rukávy a boty z vlastních obrázků; vlastní střihy.
+- ADR-469 Persona: malování a vkládání obrázků přímo na model (štětec, guma, obrázek); malba je vrstva, která zůstane i po změnách postavy.
+
 ## 2026.12.104
 - ADR-462 Landr: úprava položených silnic (tah bodů, přidání / smazání bodu, prodloužení, rozdělení, smazání úseku), přichycení a napojování silnic, hotové křižovatky +/T/L/Y, kruhový objezd, živý 3D náhled; opravy rohů a výšky křižovatek.
 - ADR-463 Landr: bloky čtvrtí (nástroj Blocks), uzavřené smyčky kolem domů, ostré rohy ulic.

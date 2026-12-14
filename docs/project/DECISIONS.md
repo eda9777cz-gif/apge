@@ -4980,3 +4980,82 @@ obrovské zaoblené rohy). **Řešení** (`module/apge_terrain_editor.*`):
 - Grafika z Gemini doplněna (24 ikon `landr/icons/`, 10 náhledů `landr/art/roads/`; ikony i u voleb Shape terrain,
   Street corners, Connect, Crosswalks a akcí Edit roads). Test: 22/22 OK + snímky panelu. Neověřeno v GUI.
 - Vydáno 2026.12.104 (s ADR-462 a ADR-463).
+
+## ADR-465: Landr – bloky čtvrtí se napojí na existující silnice (2026-12-12)
+
+**Zadání:** „napojování silnic do bloků je stále rozbité“ (screenshot: blok položený přes existující silnici – prostřední
+ulice vedle ní zdvojená, křižovatky přes sebe). **Řešení** (`_blocks_lines`, `_place_blocks`, náhled Blocks):
+- Řada ulic mřížky, jejíž ulice leží skoro na existující rovnoběžné silnici (do poloviny šířek + 3 m), se posune přesně
+  na ni.
+- Ulice mřížky, kterou z ≥ 60 % pokrývá existující silnice, se nevytvoří (ani v náhledu); v jejích kříženích s ostatními
+  ulicemi vzniknou křižovatky, existující silnice se v nich rozdělí. Platí i pro blok položený znovu přes starý.
+- Test `landr_roads_test.gd`: blok 2×2 na silnici – žádná zdvojená ulice, 3 křižovatky na silnici; 24/24 OK, render
+  zkontrolován. Neověřeno v GUI. Nevydáno.
+
+## ADR-466: Persona – tvůrce PS1 postav ve stylu MetaHuman (2026-12-14)
+
+**Zadání:** „nástroj ve stylu MetaHuman, low-poly PS1 postavy, úprava a customizace vzhledu, vzhled pak upravit v Klay“
++ „modely spíš jako ukázka (PS1 John)“, „kompletní customizace včetně textur, nahradit i výchozí a přidávat nové“.
+Volby: jméno Persona, jedna základní síť + tvary, v1 = obličej a tělo, kůže / oči / vlasy / vousy, oblečení, kostra
+a animace; fotografické textury v nízkém rozlišení. Návrh `docs/NAVRH_Persona.md`, prompty `docs/PERSONA_GEMINI_PROMPTY.md`.
+**Řešení** (`apge_native/persona/`, karta „Persona“ v Tools, C++ `module/apge_persona_editor.*`, `gen_persona.py`):
+- **Základ jako MetaHuman:** síť a morfy z MakeHuman (CC0 – síť, targety, váhy kostí; kód AGPL se nepoužívá):
+  `persona_src/make_base.py` (Blender bpy decimate se symetrií → ~2 300 trojúhelníků, přenos 108 targetů na low-poly
+  vrcholy barycentricky, díly pro tuhé PS1 kosti, rovné hranice trup / krk / pánev, UV po dílech, orientační vrcholy)
+  → `persona/core/base.json` + `base.bin`. `pe_base.gd`: tvar = základ + Σ váha × změna (makro pohlaví × věk × svaly ×
+  váha, výška; místní nos, čelist, oči, ramena…). Ruce z A-pózy dolů a nohy k sobě plynule podle vah kostí.
+- **Úpravy:** předlohy (9), Blend tří předloh v trojúhelníku (celek / oblast), značky na obličeji (tah, omezení na rozsah
+  předloh), slidery obličeje a těla, náhodná postava, Undo / Redo, uložení `res://characters/<jméno>.persona`.
+- **Vzhled:** hlava ze 4 fotek (`pe_head.gd`: přední, oba profily, záda → rasterizace trojúhelníků hlavy v UV, každý
+  pixel = bod neutrální hlavy → fotka podle úhlu), nebo fotka obličeje zepředu, nebo kreslený obličej; vrstvy vousy /
+  obočí / duhovky / vrásky podle věku (`persona/overlays/`), tón pleti přebarvením, kůže těla z dlaždic (`persona/skin/`);
+  vlasy = slupka z hlavy (10 účesů) + vlasová linie v textuře; oblečení z fotek (`persona/garments/`: předek z fotky,
+  záda a rukávy z pásu látky z boku fotky, lem bundy podle obrysu na fotce), boty z boku, látky, barvy („Photo colours“
+  vyp. = přebarvit fotku), límec, kapuce, sukně, čepice, brýle, hodinky.
+- **Textury vlastní:** `res://persona_lib/<faces|heads|fabrics|garments|hair|accessories|skin|overlays>/` – stejné jméno
+  nahradí výchozí, nové se přidá (tlačítka Replace / Add / Reset); sekce Textures: náhrada textury libovolného dílu,
+  export celé textury do PNG a načtení namalované zpět.
+- **Výstup:** Open in Klay (`.klay` – díly = sítě, kosti = skupiny, atlas 512 px, animace idle / walk / run / talk /
+  wave / sit / jump; hladké stínování přes `smooth` v `klay_builder.gd`), Add to scene (`.tscn` se Skeleton3D a
+  AnimationPlayer, Undo). Oprava: Brikk / Persona hledají obrazovku Klay o úroveň níž (`_klay_screen`).
+- Test `tests/persona/persona_test.gd` (editor plugin, `RT_TEST=1`): obrazovka, stavba, značky, Open in Klay, Add to
+  scene, animace – vše OK; náhledy `tests/persona/persona_render.gd`. Neověřeno v GUI. Nevydáno.
+
+## ADR-467: Klay – obrázek na model s úchyty (2026-12-14)
+
+**Zadání:** „v Klay drag & drop jakékoliv textury nebo obrázku na model a jednoduše ho posouvat, zvětšovat, roztahovat“.
+**Řešení** (`klay/ui/klay_viewport.gd` `begin_place` / `_place_*` / `apply_place`, `klay_screen.gd`): puštěný obrázek
+(z panelu Textures nebo soubor z Průzkumníka) se položí jako průhledný náhled s úchyty – tah uvnitř = posun po povrchu,
+rohy = zvětšit, strany = roztáhnout (Shift = poměr), kroužek = otočit; kolečko = velikost, Shift+kolečko / Q / E = otočit,
+F = převrátit, krytí; Enter / Apply = vpálit do textury (`stamp_decal`, Undo), Esc = zrušit. Ctrl+puštění = jako dřív na
+plochu, Shift+puštění = celý díl. Test v `persona_test.gd`: OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-468: Persona – oblečení ze střihů (barva, vzor, lemy) (2026-12-15)
+
+**Zadání:** „modely jsou stále broke, nové prompty pro oblečení, nahradí staré, chci upravovat vzhled a barvu“.
+**Řešení:** grafika z Gemini (prompty 15–20 v `docs/PERSONA_GEMINI_PROMPTY.md`): každý kus bílý s tyrkysovými lemy na
+purpurovém pozadí, zvlášť předek, záda a rukáv (boty bok / shora / zezadu); 16 šedých látek. `cut_persona_kits.py`
+(kusy podle obrysu, bez pozadí a černého obrysu, barva okraje roztažená ven) → `persona/kits/`, `cut_persona_fabrics.py`
+→ `persona/fabrics/`. Nový `persona/core/pe_kit.gd`: barva bodu = bílá látka × barva × vzor (látka) × stínování z
+obrázku, tyrkysová → barva lemů (`top_trim` / `bottom_trim` / `shoe_trim`, Auto = odstín kusu); trup kolem válce
+z předku a zad (šířka trupu = nejužší úsek obrysu nad lemem), rukáv z `_sleeve`, nohavice z předku / zad kalhot od
+rozkroku, lem horního dílu přes pas podle vyhlazeného spodního okraje, sukně podle obrysu po řádcích, boty vršek shora a
+boky z boku. Pod sukní a v překryvu trup / pánev stejná barva (bez zubů a prosvítání). Bunda je zapnutá (nový střih),
+sako s košilí a kravatou ve výstřihu. UI Clothing: náhledy pohledů + Replace… (vlastní střih do `res://persona_lib/kits/`,
+purpurová → průhledná) / Reset, barva, látka (vzor), barva lemů. Staré `persona/garments/` a fotky bot zrušeny
+(přesunuty do `temp/_to_delete/`). Barva bez alfy se při uložení zachová (Auto lem = alfa 0).
+Test: `tests/persona/persona_kits_render.gd` (10 kombinací zepředu / zezadu), `persona_test.gd` OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-469: Persona – malování a obrázky přímo na model (2026-12-15)
+
+**Zadání:** „dokreslovat přímo na textury na modelu, přidávat detaily, nebo vkládat obrázky na textury“.
+**Řešení:** sekce **Paint** v Personě (`pe_screen.gd` `_build_paint`, `pick_model`, `paint_begin/at/end`): nástroje
+Brush (barva, velikost v m, krytí, měkký kulatý štětec), Eraser a Image (Choose picture… nebo obrázek přetažený
+z FileSystemu / Průzkumníka na náhled; velikost, otočení, převrácení, krytí; kliknutí = vložení). Při malování stojí
+postava v klidové póze, zásah = paprsek proti sítím dokumentu, promítání z pohledu kamery přes
+`KlayDocument.stamp_decal_to` (nové: kreslí do vrstvy s rovnou alfou, guma snižuje alfu). Malba je **vrstva po
+dílech** (`ch["paint"]`: díl atlasu → obrázek), `PeBuilder.compose_paint` ji po každé stavbě položí přes atlas podle
+nových obdélníků → zůstane i po změně tvaru, barev a oblečení. Ukládá se jako PNG po dílech do
+`res://characters/<jméno>_paint/` (`paint_files` v `.persona`), Undo po tazích, Clear painting. Open in Klay / Add to
+scene / Export PNG malbu obsahují. Test `persona_test.gd` (zásah, tah štětcem, obrázek, vrstva po přestavbě, uložení): OK.
+Neověřeno v GUI. Nevydáno.

@@ -10,11 +10,11 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.104** (12. 12. 23:30) – Latest, instalátor + `APGE-update.zip` (ADR-462–464) |
-| Poslední ADR | **464** → další volné **465** |
-| Další verze | **2026.12.105** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.104) |
+| Poslední vydání na GitHubu | **2026.12.105** (15. 12. 00:45) – Latest, instalátor + `APGE-update.zip` (ADR-465–469) |
+| Poslední ADR | **469** → další volné **470** |
+| Další verze | **2026.12.106** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.105) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | nic. Vše vydáno v 2026.12.104 (Landr – silnice, křižovatky, bloky, nový panel s grafikou z Gemini); čeká se na hlášení z GUI |
+| Rozpracováno | **Persona** (ADR-466, oblečení ze střihů ADR-468, malování na model ADR-469) a Klay obrázek s úchyty (ADR-467) – vydáno 2026.12.105 (s ADR-465). Další grafika: víc listů hlav (prompt 10) |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
 ## 2. Uživatel a pravidla (připomenutí)
@@ -189,6 +189,15 @@ kategorie „Gameplay“ v mapě v `apply_apge_native.py`, SVG ikony v `icons/AP
   (`ln_loop_seam`). ADR-464: panel silnic – `_fill_road_types`, `_draw_road_section`, `jp_shape_row` / `rb_arms_row`,
   karta Edit roads (`_re_update_info`, `_re_apply_type`, `_re_reverse`, `_re_delete_road`), test hook `_pick_tool`.
   Grafika z Gemini rozřezána `cut_landr_roads_gemini.py <ikony> <silnice> <apge_native>` + `gen_landr.py`.
+
+- ADR-466 Persona: `apge_native/persona/` (core: `pe_params` předlohy / Blend / značky, `pe_base` morfy, `pe_builder`
+  díly + atlas + Klay dokument, `pe_tex` textury a knihovna `res://persona_lib`, `pe_head` hlava ze 4 fotek, `pe_anim`;
+  ui: `pe_screen.gd`), `gen_persona.py` přibalí i `klay/core` jako `klay_core/` – **po změně Klay core spustit i
+  `gen_persona.py`**. Základ: `persona_src/make_base.py` (MakeHuman data z GitHubu `makehumancommunity/makehuman`
+  `makehuman/data` – CC0, `pip install bpy`, `PE_W=0.5,0.5,4.0 python3 make_base.py ../persona/core 0.085`).
+  Grafika: `cut_persona_gemini.py <Downloads/APGE/Persona> <apge_native>` (mapa souborů FILES, nové listy hlav do
+  HEAD_SHEETS). Hlavní obrazovky Tools se přepínají přes `APGEToolsEditorPlugin.open_tool` (skryté tlačítko jinak
+  `set_main_screen_editor` nepřepne).
 
 ## 7. Co dál
 
