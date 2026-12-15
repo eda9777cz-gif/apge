@@ -5148,3 +5148,111 @@ mezipaměť textury držela jen jednu postavu, náhledy ji vytlačily → i kaž
 **Řešení:** stavba až při prvním zobrazení karty (`_init_screen` na `visibility_changed`); náhledy předloh na disku
 `res://.godot/apge/persona_thumbs/` (podle obsahu předlohy a verze Persony) – podruhé se jen načtou; mezipaměť textur pro
 16 postav (`PeBuilder._atlas_cache`); `PeTex.gen` (nahrazený obrázek → nová textura). Neověřeno v GUI. Nevydáno.
+
+## ADR-475: Grafika APGE (ikona, logo, úvodní obrazovka) ve vydáních z cloudu (2026-12-15)
+
+**Zadání:** „vždy zmizí grafika APGE a používá se stále ta stará (logo atd.); ve Windows ve spodní liště nová ikona a to
+samé loga v enginu“.
+**Příčina:** vydání se stavějí v cloudovém stromu Godotu, kam se brand aplikoval naposledy 30. 11. (stará ikona s listem
+v Godot robotovi); nová grafika z 8. 12. (`tools/engine_build/brand`: modré „A“) se tam nepřenesla. Navíc scons nesleduje
+změnu `.ico` → i po výměně ikony zůstal v exe starý prostředek `godot_res`.
+**Řešení:** cloudový strom má nový brand (apge_icon.ico, app_icon.png, Logo / TitleBarLogo / Godot / DefaultProjectIcon
+.svg, splash.png); ověřeno v exe (všech 10 velikostí ikony, logo, ikona okna, úvodní obrazovka). `apply_apge_brand.py`:
+po kopii ikon smaže `bin/obj/platform/windows/godot_res*.o` a vygenerované `app_icon / splash / editor_icons .gen.h`,
+pozná novější úpravy `main.cpp` a motivu (`done_if`) a nevloží je podruhé. **Postup vydání:** před buildem v cloudu
+vždy stáhnout z PC `tools/engine_build/brand` + `apply_apge_*.py` a spustit `apply_apge_brand.py <strom> <brand>`
+(viz RELEASING). Ikona ve spodní liště Windows se může ukázat až po odepnutí / připnutí (mezipaměť ikon Windows).
+Platí od 2026.12.107. Neověřeno v GUI.
+
+## ADR-476: Persona – plynulost, hlavy ze 4 stran místo fotek zepředu, barva pleti, okno Add garment (2026-12-15)
+
+**Zadání:** „persona se sekne při každé změně, načítání a náhledy předloh dlouho; upravit okno přidávání oblečení;
+odstranit předlohy obličejů jen zepředu; prompt na hlavy ze všech stran; normálně upravovat barvu pleti“.
+- **Plynulost:** stavba postavy běží ve vlákně (`WorkerThreadPool`, `_rebuild_async` / `_pump_jobs`) – UI nezamrzne,
+  rychlé změny se sloučí, náhledy předloh jdou stejnou frontou (hlavní postava má přednost); `PeTex.image` pod zámkem.
+  Mezipaměť po dílech textury (`PeBuilder.RECT_DEPS` / `LOOK_GROUPS`): barva trika přemaluje jen trup a rukávy
+  (1,2 s → 0,7 s, a to na pozadí), vlasy 0,3 s, boty 0,1 s, návrat k dřívější barvě ~30 ms, tvar ~40 ms.
+- **Hlavy:** prompty 38–41 (2 lidé na list, 4 pohledy) → `persona/heads/h02a…h05b` (HEAD_SHEETS); předlohy mají
+  každá svou hlavu; vestavěné fotky obličejů jen zepředu (m01–m12, f01–f12) zrušeny (→ `temp/_to_delete/old_faces`),
+  sekce „Face photo“ se ukáže jen pro vlastní fotky v persona_lib.
+- **Barva pleti:** hlavy z fotek se přebarvují plně (výchozí `face_tint` 1, posuvník „Tint photos to skin tone“);
+  `PeTex.retone` pozná kůži podle odstínu (ne jasu), zachová stínování (poměr jasu^0,6) a rty / oči mění jen málo –
+  dřív se při výchozím nastavení barva pleti na hlavě vůbec neprojevila.
+- **Okno Add garment:** ve stylu Persony – tvar jako karty s náhledem, velká pole obrázků s náhledem bílého střihu
+  (klik nebo přetažení souborů), přepínač fotka, Cancel / Add garment.
+Test `persona_test.gd` (+ stavba na pozadí bez zamrznutí): 28 OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-477: Persona – vousy, obočí, brýle z Gemini podle 3D hlavy; textury těla a oblečení se neperou (2026-12-15)
+
+**Zadání:** „pohrát si s vizuálem facial hair, pleše, brýlí, postavy víc polishnuté; textury těla a oblečení se bijí“.
+- **Grafika (prompty 42–45):** `cut_persona_polish.py` → vousy zepředu i z boku (12 druhů: stubble, heavy_stubble,
+  moustache, chevron, handlebar, goatee, circle, anchor, short, full, muttonchops, chinstrap) `overlays/beard_<id>[_side].png`,
+  obočí 12 tvarů `overlays/brow_<id>.png`, brýle 8 druhů `accessories/glasses_<id>.png` (purpurová → průhledná,
+  skla bez nádechu). Prompt 46 (pleš / strniště / póry) zatím nevygenerován.
+- **Na hlavách ze 4 stran** se vrstvy kreslí podle 3D bodu neutrální hlavy (`PeTex.head_overlay`), ne podle bodů staré
+  fotky zepředu: vousy kalibrované obrysem obrázku (spodní okraj = brada, u knírů horní ret; šířka podle druhu),
+  zepředu a z boku plynule podle úhlu; obočí ve výšce 0,585 hlavy; brýle obroučky přes oči + stranice na boku;
+  rtěnka jen na načervenalé pixely rtů; vrásky podle věku. Look: výběr druhu brýlí (`glasses_style`), galerie vousů a
+  obočí ukazují nové obrázky.
+- **Textury se neperou:** sukně / šaty mají plynulé skinování pánev → stehna (nohy při chůzi neprostupují látkou);
+  rozkrok kalhot se hledá zespodu (kraťasy dřív mapovaly na pánev jen pas → šedé pruhy); šířka pánve u pasu; tílko bez
+  zubatých výřezů zad; slabší ztmavení dílů u kloubů (pruhy u kolen a loktů).
+Kontrola `tests/persona/persona_faces_render.gd`; `persona_test.gd` 28 OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-478: Klay – přehlednější UI podle návrhu (nástroje v pohledu, sklopný panel, jeden náhled textury) (2026-12-15)
+
+**Zadání:** „pohrát si s UI Klay, pohodlnější a přehlednější, maximálně user friendly“; volby: větší 3D pohled, nástroje
+svisle v pohledu (jako Blender), uklizené lišty s popisky; návrh Gemini (prompt 36, režim Model; 37 Paint nebyl).
+- **Nástroje v pohledu:** svislá lišta vlevo v 3D pohledu (`_build_view_overlay`): Move / Resize / Rotate / Pivot
+  (V S R P), výběr Vertex / Edge / Face / Object (1–4), v Model Cut rectangle, Inset (I), Extrude (E), Deepen, Raise;
+  klávesa pod ikonou, celý popis v tooltipu. Nahoře v pohledu čipy Front / Side / Top / Ortho / Focus + přichycení;
+  dřívější lišta nad pohledem skrytá → pohled je vyšší.
+- **Sklopný levý panel** (‹ / ›, úzký proužek), **v Paint jen jeden náhled textury** (vlevo atlas skrytý),
+  **knihovna textur ve výchozím stavu sbalená**, **lišta štětce na jednom řádku** (rozšířené volby pod „More ▾“),
+  **plovoucí lišta Inset** dole v pohledu (šířka rámu, Apply, Cancel).
+Test `persona_test.gd` (+ snímky Klay Model / Paint / sklopený panel, lišta v pohledu): 29 OK;
+`klay_inset_window_test.gd` OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-479: Persona – holá hlava bez švů a „vejce“, oblečení na krku (2026-12-15)
+
+**Zadání:** „lidi bez vlasů vypadají strašně divně“, „ty přechody stále vypadají hrozně“, „oblečení se na krku bugguje“.
+- **Tvar lebky:** `PeBuilder._round_skull` – vrcholy hlavy nad obočím se přitáhnou k elipsoidu podle šířky a hloubky
+  hlavy (temeno o 6 % níž); low-poly hlava z MakeHuman byla nahoře protáhlá do špičky.
+- **Přechody pohledů (`pe_head.gd`):** vzorek mimo obrys hlavy na fotce (šedé pozadí, i okraj obrysu) má váhu 0 –
+  dřív se za týlem míchalo pozadí boční fotky → ostrý světlý šev; pohledy se tónem sladí na přední fotku (průměr kůže
+  v pásu čelo / temeno, `_gain`); širší prolínání (cos^1,5); temeno do průměrného tónu kůže (bez světlé skvrny).
+- **Přesah textury hlavy (uscale 1,25):** nepokryté texely se doplní kopií z druhého konce obvodu a od sousedů
+  (`_fill_gaps`) – dřív plná barva bez detailu.
+- **Krk:** horní řádky trupu (leží na krku) jsou kůže dokola; ve výstřihu nad lemem (tyrkysový) kůže místo vnitřku zad
+  ze střihu (`PeKit.is_trim_at`) – bez šedého „náhrdelníku“ a cípů oblečení na krku.
+Kontrola `tests/persona/persona_bald_render.gd`; `persona_test.gd` 29 OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-480: Persona – čistá pusa (hloubkový test při rasterizaci hlavy) (2026-12-15)
+
+**Zadání:** „zkus ještě něco udělat s tou pusou“ (bloky a skvrny kolem rtů a pod pusou).
+**Příčina:** síť hlavy z MakeHuman má rty a vnitřek pusy, které sdílejí stejné místo textury; při rasterizaci
+(`pe_head.gd` `raster`) vyhrál první vykreslený trojúhelník – často vnitřek pusy nebo zadní strana rtu.
+**Řešení:** hloubkový test v prostoru textury – na sdíleném texelu vyhraje bod nejvíc vpředu (ten je na tváři vidět).
+Zmizely i bloky pod rty a svislá linka uprostřed brady. `persona_test.gd` 29 OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-481: Persona – celistvá textura hlavy (bez švů mezi pohledy) (2026-12-15)
+
+**Zadání:** „udělej ještě texturu více litou, celistvou“.
+**Řešení:** `pe_head.gd`: váha pohledu podle vzdálenosti od okraje obrysu na fotce (chamfer, ~1,2 cm náběh) – boční
+fotka ke kraji plynule slábne a přechází do zadní (dřív ostrá hrana za uchem); `PeBuilder._even_tone`: velké světlé /
+tmavé skvrny (různé světlo fotek) se na bocích a vzadu hlavy z 45 % srovnají k průměru dílu, jemný detail kůže zůstane; čelo v obličejové části se na stejný tón napojí plynule k obočí (`PeTex._even_forehead`, bez vodorovného rozhraní na čele).
+`persona_test.gd` 29 OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-482: Persona – oči (kontrast, barva duhovky), atlas bez průhlednosti (2026-12-15)
+
+**Zadání:** „uprav vizuál očí“, „oči jsou stále rozbité“.
+- `PeTex.head_overlay`: v očích víc kontrastu jen pro bělmo a duhovku (kůže kolem beze změny), barva duhovky z Eyes
+  (`eye_color`) i u hlav ze 4 stran; `_dechecker` (střídání pixelů v textuře obličeje).
+- Atlas Persony celý neprůhledný (průhledné pixely přepnuly materiál v Klay na oboustranný → zadní strany víček viditelné).
+- `pe_head.raster`: šikmé plochy (spodní víčko) a přední plochy v dílu hlavy dostanou klidný tón kůže; dvojité plochy
+  v důlcích (< 1,8 mm) se vynechají; přední plochy kolem očí mapované do dílu hlavy → UV na kůži tváře.
+- **Zbývá:** u vnitřních koutků očí trčí z obličeje malé cípy (geometrie decimované sítě MakeHuman – vnitřek důlku
+  a víčka po decimaci a deformaci vyčnívají). Pokusy v builderu (posun koutků, Laplace) nefungovaly → **další krok:
+  přegenerovat `persona_src/make_base.py` s oblastí očí chráněnou před decimací (vyšší váha / odstranit vnitřek důlku
+  před decimací).**
+`persona_test.gd` 29 OK. Neověřeno v GUI. Vydáno 2026.12.107.

@@ -53,3 +53,9 @@ vrací nový `tag_name`. Stará rozpracovaná (draft) vydání smaž.
   (selže-li kontrola, vydání nevznikne). Do vydání jdou celé soubory – instalátor a aktualizace se nemění.
   Velikost s Landrem: aktualizace ~102 MB, instalátor ~90 MB.
 - Workflow selže → záložka Actions v repu; vydání jde dokončit i ručně na stránce Releases (uživatel přetáhne soubory).
+
+## Grafika APGE před buildem v cloudu (ADR-475)
+Cloudový strom Godotu nemá jistě aktuální brand. Před každým buildem vydání v cloudu: stáhnout z PC
+`tools/engine_build/brand/` a `tools/engine_build/apply_apge_*.py`, spustit
+`python3 apply_apge_brand.py <strom_godotu> <brand>` (smaže i starý prostředek ikony a vygenerované hlavičky), pak build.
+Kontrola: ikona v exe = `brand/apge_icon.ico` (pefile), logo a splash uvnitř exe.

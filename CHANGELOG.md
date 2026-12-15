@@ -1,5 +1,14 @@
 # Změny
 
+## 2026.12.107
+- ADR-475 Nová ikona a logo APGE ve Windows (spodní lišta, exe) i v enginu, nová úvodní obrazovka.
+- ADR-476 Persona plynulejší (stavba na pozadí, mezipaměť po dílech textury, náhledy předloh na disku), 10 hlav ze 4 stran, funkční barva pleti, nové okno přidání oblečení.
+- ADR-477 Persona: nové vousy (zepředu i z boku), obočí a brýle podle 3D hlavy; sukně se hýbe s nohama, bez prolínání textur.
+- ADR-478 Klay: přehlednější UI – nástroje svisle v 3D pohledu, sklopný panel, jeden náhled textury v Paint, štětec na jednom řádku.
+- ADR-479–481 Persona: holá hlava bez švů a špičky, čistý krk, celistvá textura hlavy včetně čela.
+- ADR-480 Persona: čistá pusa.
+- ADR-482 Persona: výraznější oči, barva duhovky.
+
 ## 2026.12.106
 - ADR-470 Persona: plynulé skinování (klouby se při animaci neroztrhají), vlasy bez zubů; Klay: posun sítí gizmem opraven.
 - ADR-471 Persona: doplňky na kostech (batoh, brašna… z Klay / .glb), průvodce vlastním oblečením z fotek, účesy z Klay (předloha Hairstyle), živější obličeje, nové ikony a textury vlasů.

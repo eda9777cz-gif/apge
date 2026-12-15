@@ -10,11 +10,11 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.106** (15. 12. 20:50) – Latest, instalátor + `APGE-update.zip` (ADR-470–474) |
-| Poslední ADR | **474** → další volné **475** |
-| Další verze | **2026.12.107** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.106) |
+| Poslední vydání na GitHubu | **2026.12.107** (15. 12. 23:20) – Latest, instalátor + `APGE-update.zip` (ADR-470–482) |
+| Poslední ADR | **482** → další volné **483** |
+| Další verze | **2026.12.108** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.107); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | ADR-470–474 vydáno 2026.12.106. Brikk „přidání interiéru k modelům nefunguje“ – čeká na upřesnění od uživatele. Grafika: prompty 24–31 (hlavy ze 4 stran → HEAD_SHEETS) a 27 (ikony sekcí) zatím nejsou |
+| Rozpracováno | Vše do ADR-482 vydáno 2026.12.107. Další: cípy u vnitřních koutků očí → přegenerovat základní síť (`persona_src/make_base.py`, oblast očí chránit). Brikk „přidání interiéru k modelům“ – čeká na upřesnění. Prompt 46 (pleš) a 37 (Klay Paint) nevygenerovány |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
 ## 2. Uživatel a pravidla (připomenutí)
