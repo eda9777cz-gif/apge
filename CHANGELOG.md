@@ -1,5 +1,12 @@
 # Změny
 
+## 2026.12.106
+- ADR-470 Persona: plynulé skinování (klouby se při animaci neroztrhají), vlasy bez zubů; Klay: posun sítí gizmem opraven.
+- ADR-471 Persona: doplňky na kostech (batoh, brašna… z Klay / .glb), průvodce vlastním oblečením z fotek, účesy z Klay (předloha Hairstyle), živější obličeje, nové ikony a textury vlasů.
+- ADR-472 Postavy z Persony animovatelné v Klay (plynulá deformace v náhledu, Export all, úpravy animací se zachovají).
+- ADR-473 Klay: okna a dveře – výřez i na kostce, Inset (I), prohloubení / vystoupení, obrázek jen na vybrané plochy (Fit).
+- ADR-474 Rychlejší start editoru (Persona se staví až při otevření, náhledy předloh na disku, mezipaměť textur).
+
 ## 2026.12.105
 - ADR-465 Landr: bloky čtvrtí se napojí na existující silnice (žádné zdvojené ulice, křižovatky s nimi).
 - ADR-466 Persona – nový nástroj: tvůrce low-poly PS1 postav ve stylu MetaHuman (síť a tvary z MakeHuman CC0, předlohy, Blend, značky na obličeji, hlava ze 4 fotek s vousy / obočím / duhovkami / vráskami, vlasy, vlastní textury, animace, Open in Klay, Add to scene).

@@ -5059,3 +5059,92 @@ nových obdélníků → zůstane i po změně tvaru, barev a oblečení. Uklád
 `res://characters/<jméno>_paint/` (`paint_files` v `.persona`), Undo po tazích, Clear painting. Open in Klay / Add to
 scene / Export PNG malbu obsahují. Test `persona_test.gd` (zásah, tah štětcem, obrázek, vrstva po přestavbě, uložení): OK.
 Neověřeno v GUI. Nevydáno.
+
+## ADR-470: Persona – plynulé skinování, vlasy bez zubů; Klay – posun sítí gizmem (2026-12-15)
+
+**Zadání:** „animace a samotný model jsou stále rozbité“, „v Klay oprav posouvání celého objektu pomocí gizma“.
+**Klay gizmo:** při tahu se před každým pohybem myši vracel jen `from` / `to` / `pivot` / `rotation`, ne vrcholy sítí
+(`verts`, `s_verts`) – síť (postava z Persony, většina modelů) se posouvala znovu s každým pohybem a „ulétala“
+(3,5× víc než kostka). `klay_viewport.gd` `_restore` vrací i vrcholy (mimo úpravu vrcholů); totéž pro posun G.
+Test `tests/klay/klay_gizmo_mesh_test.gd` (síť i kostka o stejný kus) OK.
+**Plynulé skinování:** síť v Klay může mít `"skin"` = po vrcholech `[id skupiny, váha, …]` (až 4 kosti);
+`KlayBuilder.build_mesh` pak dá vrcholům váhy místo tuhé kosti (jinak beze změny, ADR-319). Persona plní `skin`
+z vah MakeHuman (váhy dílů na vrchol, normalizované) → boky, kolena, ramena a lokty se při chůzi / běhu / mávání ohýbají
+bez děr. Ukládá se v `.klay`, platí i pro Add to scene a hru.
+**Vlasy:** slupka se ořízne přesně podle linie vlasů (pole výšky nad linií, body na hranách sdílené) → hladký okraj
+bez zubů a děr; mikádo a dlouhé vlasy = okraj slupky za ušima protažený dolů (dřív odtržený „závěs“).
+**Oblečení:** tílko má hladký průramek (křivka, bez lemu z obrázku); pod sukní / šaty se pánev a stehna mírně
+zmenší (neprostupují). Renderové kontroly `tests/persona/persona_anim_render.gd`, `persona_presets_render.gd`;
+`persona_test.gd` OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-471: Persona – doplňky na kostech, vlastní oblečení (průvodce), účesy z Klay, živější obličeje (2026-12-15)
+
+**Zadání:** „pohrát si s texturami oblečení, bledé obličeje, nástroj na přidávání variant oblečení / obličejů, do Klay
+předlohy pro účesy a doplňky, přidat menší model (batoh, brašnu)“. Volby uživatele: doplňky z Klay / .glb připnuté ke
+kosti; předlohy účesů na hlavě Persony; průvodce „Add…“ pro oblečení.
+- **Doplňky (sekce Props, `core/pe_attach.gd`):** `look.attach = [{path, bone, pos, rot, scale}]` – model .klay / .glb /
+  .gltf / .tscn na kosti (záda, bok, hlava, ruce, paže, nohy) přes `BoneAttachment3D`; posuvníky posun / otočení /
+  velikost (živě bez přestavby), výchozí polohy (batoh na zádech, brašna na boku…). V náhledu, v Add to scene
+  (.glb / .tscn jako odkaz na scénu, .klay vloženě) a ve hře; do Open in Klay se nepřenáší.
+- **Průvodce Add garment (Clothing):** jméno, tvar podle existujícího kusu, obrázky předek / záda / rukáv (boty bok / shora /
+  zezadu) – fotka i kresba; `PeKit.make_kit` odstraní pozadí od okrajů (barva okraje nebo purpurová), ořízne a převede
+  na bílou se stínováním (tyrkysové lemy zůstanou), chybějící záda = zrcadlený předek, rukáv = z předlohy.
+  Uloží `res://persona_lib/kits/<id>_*.png` + `res://persona_lib/garments.json`; `PeParams.find / all / base_of` je
+  zahrnou do galerií a stavby (vlastnosti z předlohy). Tlačítko Delete pro vlastní kusy.
+- **Účesy z Klay:** Hair › „Edit in Klay…“ a v Klay předloha „Hairstyle (Persona)“ (`klay_home.gd`, `klay_screen.gd`
+  zavolá Persona `make_hair_template`) → `res://persona_lib/hair_models/<jméno>.klay` = hlava postavy ve skupině
+  `_reference` (jen měřítko) + účes jako sítě se šedou texturou. Uložený účes je v galerii účesů jako `custom:<cesta>`;
+  `PeBuilder._custom_hair` ho přizpůsobí velikosti hlavy (poměr obalů hlav) a texturu přenese do atlasu (šedá → barva
+  vlasů, barevná zůstane).
+- **Obličeje:** tón boků hlavy z okraje tváře (ne ze středu), okraj fotky plynule splyne s boky, pozadí fotky plynule
+  pryč, `PeTex.photo_pop` (kontrast + sytost 1,12) u fotek i hlav ze 4 stran; číro jen nad čelem.
+- **Oblečení:** výraznější záhyby ze střihů (`PeKit.col`: 0,26 + 0,78 · s^1,2).
+- **Grafika (prompty 21–23, 32–34):** ikony účesů (`persona/icons/hair/`), vousů a obočí (`icons/beard/`), 8 nových
+  obličejů m09–m12 / f09–f12, šedé textury vlasů (`persona/hair/`: straight, wavy, curly, coily, buzz, cornrows, slicked,
+  messy – staré barevné zrušeny, výběr podle účesu), ikony PeProps / PeAddGarment / PeEditHair / …, náhled
+  `klay/art/tpl_personahair.jpg`. `cut_persona_gemini.py` už nepřepisuje látky ani střihy ADR-468 (staré listy vyřazeny).
+  Prompty 24–31 (hlavy ze 4 stran) a 27 (ikony sekcí) zatím nebyly vygenerovány.
+Test `persona_test.gd` (+ průvodce, předloha účesu, vlastní účes, doplněk na kosti a v uložené scéně): vše OK.
+Neověřeno v GUI. Nevydáno.
+
+## ADR-472: Postavy z Persony animovatelné v Klay (plynulé skinování v náhledu, export všech, zachování úprav) (2026-12-15)
+
+**Zadání:** „chci, abych mohl animovat veškeré vytvořené charaktery přímo v Klay po exportování postavy“.
+- **Náhled v Klay:** v Rig / Animate se síť s `"skin"` (ADR-470) deformuje váženě i v náhledu (LBS na CPU v
+  `KlayBuilder._world_verts`, normály z deformovaných ploch `_face_n`); dřív se v Klay ukazovaly tuhé díly a při pózování
+  se postava trhala. Export (skinned) beze změny – deformace jen v náhledu s pózou.
+- **Export:** Persona › Animation › „Animate in Klay“ (= Open in Klay) a „Export all“ (`export_all_to_klay`: každá
+  `res://characters/*.persona` → `.klay` vedle ní, i s malbou). Do .klay jdou vždy všechny animace (idle, walk, run, talk,
+  wave, sit, jump), nejen zaškrtnuté.
+- **Úpravy se neztratí:** vygenerované animace nesou otisk klíčů (`persona_hash`); `PeBuilder.keep_klay_anims` při novém
+  exportu z Persony zachová animace upravené nebo přidané v Klay (stopy přemapované podle jmen kostí), neupravené nahradí
+  novými. Add to scene z Persony použije i animace z .klay postavy.
+Test `persona_test.gd` (export všech, plynulá deformace v póze, zachování upravené / vlastní animace): OK.
+Neověřeno v GUI. Nevydáno.
+
+## ADR-473: Klay – okna a dveře jako v Blenderu: výřez na kostce, Inset (I), obrázek jen na vybrané plochy (2026-12-15)
+
+**Zadání:** „jednoduše vyříznout čtverec / obdélník, prohloubit nebo vystoupit (okna…), jako v Blenderu, ale jednoduše;
+obrázek na označené plochy, posouvat ho a nepřekračoval hranici (textury oken, dveří)“.
+- **Výřez (Cut rectangle / Cut shape):** funguje i na kostce – při prvním tahu se kostka sama převede na síť
+  (`klay_viewport.gd` `_zone_start`); dřív hláška „Convert to Mesh first“.
+- **Inset (klávesa I nebo tlačítko v kartě Zone):** `KlayDocument.mesh_inset(id, plochy, d)` – v každé ploše menší plocha
+  odsazená o d od okrajů (stejně široký rám, přes `mesh_cut_zone`); ve 3D pohledu `begin_inset` – tah myši ke středu =
+  šířka rámu (krok 5 mm), klik / Enter = hotovo, Esc / pravé tlačítko = zpět; nová plocha je vybraná → tažení nebo
+  Deepen / Raise (ikony).
+- **Obrázek na vybrané plochy:** jsou-li vybrané plochy (Face mode) při puštění obrázku, `stamp_decal` maluje jen do nich
+  (`KlayDocument.decal_only`), obrázek začne přesně na nich (`fit_place`: rovina a rozměr podle obrysu, nahoru = svisle),
+  posun je po jejich rovině, náhled se kreslí rovnou do textury (oříznutý, `decal_quiet`), tlačítko Fit v liště.
+- Ikony z Gemini (prompt 35 ve stylu Klay: bílé čáry + tyrkys #4AB5C4) → `klay/icons/MeshCutRect, MeshInset, MeshDeepen,
+  MeshRaise, MeshCutShape, DecalFaces, DecalMove, WindowsDoors` (`cut_klay_gemini.py`).
+Test `tests/klay/klay_inset_window_test.gd` (inset rám 0,3 m, prohloubení, obrázek jen na ploše, interaktivní inset,
+Fit): OK. Neověřeno v GUI. Nevydáno.
+
+## ADR-474: Persona – pomalý start editoru (2026-12-15)
+
+**Zadání:** „od doby, co přibyla Persona, engine při zapnutí hrozně seká, třeba minutu“.
+**Příčina:** obrazovka Persony při vzniku hned stavěla postavu (~1,1 s) a 9 náhledů předloh (~1,1 s každý, GDScript);
+mezipaměť textury držela jen jednu postavu, náhledy ji vytlačily → i každá změna posuvníku malovala celou texturu znovu.
+**Řešení:** stavba až při prvním zobrazení karty (`_init_screen` na `visibility_changed`); náhledy předloh na disku
+`res://.godot/apge/persona_thumbs/` (podle obsahu předlohy a verze Persony) – podruhé se jen načtou; mezipaměť textur pro
+16 postav (`PeBuilder._atlas_cache`); `PeTex.gen` (nahrazený obrázek → nová textura). Neověřeno v GUI. Nevydáno.

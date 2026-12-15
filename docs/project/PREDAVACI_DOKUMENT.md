@@ -10,11 +10,11 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.105** (15. 12. 00:45) – Latest, instalátor + `APGE-update.zip` (ADR-465–469) |
-| Poslední ADR | **469** → další volné **470** |
-| Další verze | **2026.12.106** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.105) |
+| Poslední vydání na GitHubu | **2026.12.106** (15. 12. 20:50) – Latest, instalátor + `APGE-update.zip` (ADR-470–474) |
+| Poslední ADR | **474** → další volné **475** |
+| Další verze | **2026.12.107** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.106) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | **Persona** (ADR-466, oblečení ze střihů ADR-468, malování na model ADR-469) a Klay obrázek s úchyty (ADR-467) – vydáno 2026.12.105 (s ADR-465). Další grafika: víc listů hlav (prompt 10) |
+| Rozpracováno | ADR-470–474 vydáno 2026.12.106. Brikk „přidání interiéru k modelům nefunguje“ – čeká na upřesnění od uživatele. Grafika: prompty 24–31 (hlavy ze 4 stran → HEAD_SHEETS) a 27 (ikony sekcí) zatím nejsou |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
 ## 2. Uživatel a pravidla (připomenutí)
@@ -198,6 +198,27 @@ kategorie „Gameplay“ v mapě v `apply_apge_native.py`, SVG ikony v `icons/AP
   Grafika: `cut_persona_gemini.py <Downloads/APGE/Persona> <apge_native>` (mapa souborů FILES, nové listy hlav do
   HEAD_SHEETS). Hlavní obrazovky Tools se přepínají přes `APGEToolsEditorPlugin.open_tool` (skryté tlačítko jinak
   `set_main_screen_editor` nepřepne).
+
+## 6c. Pomůcky pro Clauda a šetření tokeny (pro další modely)
+
+**Pluginy (claude.ai › plugin catalog; zapnutý zatím jen `code-review`):**
+- `code-review` (Anthropic) – vícenásobná kontrola změn (`/code-review`); vhodné před vydáním.
+- `session-handoff` – /handoff a /resume, hook PreCompact nedovolí shrnutí kontextu bez čerstvé předávky.
+- `Cairn Memory` – udržuje CLAUDE.md / AGENTS.md / docs pravdivé a krátké (fakta do nejlevnější vrstvy).
+- `token-usage` – kde se tokeny spotřebovaly (po příkazech / skillech), pro ladění postupu.
+Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
+
+**Jak pracovat dlouho bez plýtvání kontextem (ověřeno na tomto projektu):**
+- Číst jen potřebné části: `grep -n` + `sed -n od,do`, ne celé soubory (pe_screen.gd ~2600 řádků, DECISIONS.md ~5000).
+- Výstupy buildů a testů vždy přes `| tail -N` / `grep -E "^OK|FAIL|DONE|SCRIPT ERROR"`; scons jen poslední řádek.
+- Úpravy kódu dávkově jedním Python skriptem (`s.replace(a, b)` s `assert a in s`) místo mnoha malých Editů.
+- Vizuální kontrola: jeden renderový skript → jeden obrázek s více pohledy (`tests/persona/persona_*_render.gd`),
+  zmenšit / oříznout PIL, ne posílat celé 4K snímky.
+- Grafika z Gemini: náhledy více obrázků složit do jednoho listu (PIL), ne číst každý zvlášť.
+- Synchronizace na PC: jeden tar `pNNN.tgz` + jeden Python skript na dokumentaci (`dNNN.py`), ne soubor po souboru.
+- Dlouhé příkazy (Godot test ~4 min, Windows build) v popředí s `timeout 540`; nespouštět stejný příkaz dvakrát.
+- Po každé funkci hned zapsat ADR + předávku (tento dokument) – po zkrácení kontextu je to jediná paměť.
+- Gemini prompty: jeden prompt = jeden obrázek, mřížka s mezerami #1E1E1E bez textu → řezačka `tiles()`.
 
 ## 7. Co dál
 
