@@ -10,9 +10,9 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.118** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-509) |
-| Poslední ADR | **509** → další volné **510** |
-| Další verze | **2026.12.119** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.118); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
+| Poslední vydání na GitHubu | **2026.12.119** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-510) |
+| Poslední ADR | **510** → další volné **511** |
+| Další verze | **2026.12.120** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.119); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
 | Rozpracováno | **Mimikr** (mocap z videa, ADR-500–501) vydán 2026.12.110, neověřeno v GUI – viz dodatek na konci. Dříve: Mocap – fáze 0 hotová (oddíl 10 v `docs/NAVRH_Mocap.md`: BlazePose v ONNX ~11 ms/snímek, Media Foundation na video, měřicí skripty `tools/engine_build/apge_native/tests/mocap`, model `.../mocap/models`); čeká na souhlas s fází 1; nástroj Mocap z videa – návrh v `docs/NAVRH_Mocap.md` (čeká na souhlas uživatele s fází 1), cípy u koutků očí (Persona, základní síť), Brikk interiér – čeká na upřesnění, Persona prompt 46 (holá hlava) nevygenerován |
 | Návrh Mocap z videa | [`docs/NAVRH_Mocap.md`](NAVRH_Mocap.md) (na GitHubu `docs/project/NAVRH_Mocap.md`) – pipeline video → póza (MediaPipe) → retarget na 15 kostí Persony → vyhlazení + foot lock → klíče Klay; fáze 0–4, rizika, licence. Fáze 0 hotová (oddíl 9 rozhodnutí uživatele, oddíl 10 výsledky); v enginu zatím nic, čeká na souhlas s fází 1 |
@@ -245,3 +245,4 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
 - ADR-507 (vydáno 2026.12.116): Persona – mužské doladění tvaru (`PeBase.MASC_ADJUST`). Neověřeno v GUI.
 - ADR-508 (vydáno 2026.12.117): Persona – narovnání zad v základní síti (`PeBase._straighten_back`, `POSTURE`). Neověřeno v GUI.
 - ADR-509 (vydáno 2026.12.118): Landr – přesnější napojování silnic. Test `tests/landr/landr_roads_test.gd` (projekt: addons/rt/plugin.gd = test, main.tscn z landr_make_scene.gd, RT_TEST=1 godot -e). Neověřeno v GUI.
+- ADR-510 (vydáno 2026.12.119): Landr – elektrické vedení (`APGEPowerLine`, TOOL_POWER_LINE 94). Prompty ikon `docs/LANDR_POWERLINE_GEMINI_PROMPTY.md` (4. ikona LnWirePoints zatím chybí). Test `tests/landr/landr_powerline_test.gd`. Neověřeno v GUI.

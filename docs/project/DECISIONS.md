@@ -5540,3 +5540,26 @@ na konec zakrácený do existující křižovatky), T napojení šikmo a těsně
 **Ověření:** `tests/landr/landr_roads_test.gd` (RT_TEST, editor v xvfb) – všech 30 kontrol OK (T z přichyceného začátku,
 kolmý bod, pokračování z volného konce, bloky, křižovatky bez chyb). Nové chování přichycení / Shift / Ctrl neověřeno v GUI.
 Vydáno 2026.12.118.
+
+## ADR-510: Landr – elektrické vedení (sloupy + dráty k bodům Wire…) (2026-12-16)
+
+**Kontext:** Uživatel: „chci mít v Landr nástroj pro pokládání elektrických sloupů a samotného vedení, dráty by se dynamicky
+propojovaly s body, které bych na modelu nastavil“ + prompty pro Gemini na ikony.
+
+**Rozhodnutí:**
+- Nový uzel `APGEPowerLine` (`module/apge_power_line.*`, kategorie World, ikona `icons/APGEPowerLine.svg`): sloupy = přímé
+  děti Node3D (uloží se se scénou, dají se posouvat / otáčet / duplikovat); body drátů = uzly s názvem „Wire…“ (Marker3D)
+  nebo ve skupině `apge_wire`, seřazené přirozeně podle jména. Dráty = vnitřní MeshInstance3D „Wires“ (neukládá se):
+  trubka (5 stran) po parabole s průhybem `wire_sag` × rozpětí, `wire_segments`, `wire_thickness`, `wire_color` /
+  `wire_material`, `close_loop`. V editoru se každý snímek porovná hash poloh bodů drátů → při změně přestavba.
+  Sloup otočený o 180° (opačné pořadí bodů) se napojí „křížem“, aby se dráty nekřížily.
+- Vestavěný sloup (bez `pole_scene`): dřevěný kůl (`pole_height`, výchozí 9 m), příčník 2,2 m, 3 izolátory, Marker3D Wire1–3.
+- Landr › Roads › **Utilities › Power line** (TOOL_POWER_LINE = 94, kreslicí nástroj): sloupy v kliknutých bodech
+  a rovnoměrně po rozestupu (výchozí 35 m, 0 = jen kliky), výška terénu, natočení příčníku napříč vedení (`align_poles`);
+  volby: rozestup, výška, průhyb, model sloupu (PackedScene). Skupina „Utilities“ pod terénem, Undo celé vedení.
+- Ikony z Gemini (`docs/LANDR_POWERLINE_GEMINI_PROMPTY.md`): LnPowerLine, LnPoleSpacing, LnWireSag (96 px); 4. ikona
+  (vlastní model a body drátů) nedodána – zatím nepoužita.
+
+**Ověření:** `tests/landr/landr_powerline_test.gd` (editor, RT_TEST): 7 sloupů na trase 3 bodů, 18 drátů, sloupy a body
+uložené se scénou, sloup na terénu, posun sloupu i bodu Wire2 přestaví dráty, vlastní model se 2 body → 6 drátů, otočení
+o 180° → stále 2 dráty na rozpětí; snímek z editoru OK. Neověřeno v GUI na Windows. Vydáno 2026.12.119.

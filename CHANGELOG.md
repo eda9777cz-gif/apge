@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.119
+- ADR-510 Landr: nástroj Power line – elektrické sloupy a dráty; vlastní model sloupu s body Wire1, Wire2…; dráty se při posunu sloupů / bodů samy přepočítají (uzel APGEPowerLine).
+
 ## 2026.12.118
 - ADR-509 Landr: přesnější napojování silnic – jen volné konce, T napojení mimo křižovatky, delší kolmý nájezd, Shift = 15°, Ctrl = bez přichycení, délka a úhel u kurzoru.
 
