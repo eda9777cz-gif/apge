@@ -5256,3 +5256,73 @@ tmavé skvrny (různé světlo fotek) se na bocích a vzadu hlavy z 45 % srovnaj
   přegenerovat `persona_src/make_base.py` s oblastí očí chráněnou před decimací (vyšší váha / odstranit vnitřek důlku
   před decimací).**
 `persona_test.gd` 29 OK. Neověřeno v GUI. Vydáno 2026.12.107.
+
+## ADR-483: Hra vždy v samostatném okně (2026-12-16)
+U uživatele se hra pořád vkládala do karty Game. `game_view_plugin.cpp` (přes `apply_apge_native.py`): jednorázový reset
+`game_embed_mode = -1` znovu (značka `apge_separate_window_applied_2`) a `embed_on_play` projektu na false; volba
+„Embed game on next play“ při vypnutém vkládání nic nezapne. Vkládání jde zapnout v Editor Settings › Run › Window Placement.
+
+## ADR-484: Postava z Klay / Persony jako hráč není otočená obráceně (2026-12-16)
+Klay / Persona dělají postavy čelem k −Z (Godot), APGECharacter čeká +Z (Mixamo). `KlayBuilder.build_scene` dá kořeni
+meta `apge_forward = "-z"`; `APGECharacter` při `model_yaw_offset_deg = 0` otočí model o 180° (podle meta nebo kostí
+Persony Body + RightForearm v .glb). Ruční natočení má přednost.
+
+## ADR-485: Klay – lišta nástrojů v pohledu se vejde (2026-12-16)
+Tlačítka jen s ikonou (klávesa v tooltipu); když je lišta delší než pohled, rozdělí se do dvou sloupců.
+
+## ADR-486: Tools – beta nástroje jen na polici Experimental (2026-12-16)
+`th_screen.gd`: výběr All nezobrazuje nástroje s `experimental` (BETA) – jen police Experimental.
+
+## ADR-487: Landr – volná kamera i s aktivním nástrojem; zaseknutý ortogonální pohled (2026-12-16)
+Pravé / prostřední tlačítko (pohyb i stisk) a kolečko bez modifikátorů se propouští kameře editoru (dřív nástroj spolkl pohyb
+myši → nešlo létat WASD + pravé tlačítko). M ze zaseknutého ortogonálního pohledu (bez značky mapy) vrátí perspektivu.
+
+## ADR-488: První osoba – vidět vlastní tělo (2026-12-16)
+APGECharacter v FPP: model viditelný (dřív jen stín), kost hlavy se zmenší (`_fp_head`, po AnimationPlayeru –
+process_priority 10), kamera při pohledu dolů kousek dopředu (trup a nohy, ne vnitřek hrudi), near 0,03, pohled dolů až −85°.
+
+## ADR-489: APGEAmbientZone – zóny ambientních zvuků s plynulým přechodem (2026-12-16)
+Nový uzel (C++): kvádr / koule, smyčky (`sounds`, `volume_db`), náhodné jednorázové zvuky (`one_shots`, interval,
+na náhodném místě v zóně), `blend_distance` (smoothstep podle vzdálenosti kamery od okraje), `priority` (vyšší ztlumí
+nižší), `bus`; vyhlazení 0,4 s; v editoru drátěný obrys zóny a přechodu. Ikona `icons/APGEAmbientZone.svg`.
+Test: uprostřed 0,98, v půlce přechodu 0,49, venku 0; vnitřní zóna s prioritou ztlumí vnější.
+
+## ADR-490: Tinkt – guma / štětec na velkém obrázku nesekají (2026-12-16)
+Snímek vrstvy pro Zpět se dřív četl z GPU synchronně na začátku každého tahu (desítky ms u velkého screenshotu);
+teď se připraví ve volné chvíli po tahu (`PtLayer.prepare_snapshot` / `undo_snapshot`), další tah ho jen převezme.
+
+## ADR-491: Landr – Blockout (rozvržení mapy šedými bloky) (2026-12-16)
+Nový režim Blockout: Box, Wall, Floor, Ramp, Stairs, Tower, Building – tah po terénu (zeď / rampa / schody podél čáry),
+výška posuvníkem nebo Shift+kolečko, přichycení 1 m, náhled obrysu se štítkem rozměrů; blok = šedý materiál s mřížkou
+1 m + kolize (`ln_gen.gd` `blockout`), do uzlu „Blockout“, Undo. Ikony z Gemini (prompt 52). Test
+`tests/landr/landr_blockout_test.gd`: 7 bloků, kolize, 10 × 10 × 8 m, Undo – OK.
+
+## ADR-492: Landr – rychlejší sochání terénu (2026-12-16)
+`APGETerrain.update_region` v editoru jen označí dlaždice; síť se postaví jednou za snímek (stávající uzel, jen nová síť),
+kolize (HeightMapShape) až po 0,4 s klidu (štětec míří podle výšek). Dřív se po každém otisku stavěly nové uzly i kolize.
+
+## ADR-493: Klay – Scale prvku, šipky polí bez skoků (2026-12-16)
+Prvek má měřítko (`scale`, kolem pivotu, dědí se na obsah skupiny; v panelu Scale X / Y / Z; ukládá se). Pole X / Y / Z:
+tah myší po stisku šipky (Godot) vypnutý – dělal skoky ±10 a zpět; šipky mění hodnotu přesně o krok.
+
+## ADR-494: Klay / Landr – minimalistické ikony (2026-12-16)
+`cut_min_icons.py` (čárové ikony z Gemini, tmavé pozadí → průhledné). Klay: transformace, výběr, pohled (prompt 47) a
+malování / textury (49); Landr: blockout (52). Prompty 48, 50, 51 (modelování, sochání a režimy, ostatní) zatím nejsou.
+
+## ADR-495: Klay – posun sochy (2026-12-16)
+Posun sochy (stovky tisíc vrcholů) už vrcholy nepřepisuje: prvek má `offset` v transformaci (`world_transform`), sochání
+s ním počítá; hotové pole sochy v mezipaměti (`KlayBuilder._sculpt_cache`, podle obsahu) a převod polohy hromadně
+v enginu – přestavba po posunu 3 ms místo celé sochy. Test `tests/klay/klay_sculpt_move_test.gd` OK.
+
+## ADR-496: Klay – paměť historie Zpět (2026-12-16)
+Snímek pro Zpět ukládal celý dokument jako base64 text – socha s 500 tis. trojúhelníky = desítky MB na krok × 80 kroků
+(uživatel: 6,5 GB). Teď `to_dict(raw)`: pole zůstanou jako pole a sdílejí paměť, dokud se nezmění; u velké sochy kratší
+historie (6 mil. vrcholů / velikost sochy, 8–80 kroků).
+Vše: neověřeno v GUI. Nevydáno.
+
+## ADR-497: Landr – přehlednější ovládání, ikony Klay dokončeny (2026-12-16)
+Pod režimy Landr je řádek nápovědy: název a popis vybraného nástroje, klávesa a „Esc = bez nástroje, RMB + WASD =
+létání“; bez nástroje popis režimu. U nástrojů Blockout se skryje panel štětce a kruh poloměru, HUD ukazuje výšku,
+přichycení a ovládání (tažení = blok, Shift+kolečko = výška, Esc, M = mapa). Doplněny minimalistické ikony Klay
+z listů 48, 50 a 51 (ADR-494 tím hotové).
+Test `tests/landr/landr_blockout_test.gd` OK. Vše: neověřeno v GUI. Vydáno 2026.12.108 (ADR-483–497).

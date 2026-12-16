@@ -26,6 +26,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Inventář, pickup, předmět v ruce, truhly, vzhled inventáře bez kódu (Lootr) | ADR-453–458 |
 | Multiplayerové uzly (synchronizace, spawn, menu, události) | ADR-282, 310 |
 | Velké soubory vydání po částech | ADR-440 |
+| Ambientní zvukové zóny s plynulým přechodem (APGEAmbientZone), Landr Blockout (rychlé vyblokování levelu) | ADR-489, 491, 497 |
 
 ---
 

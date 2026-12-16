@@ -1,5 +1,21 @@
 # Změny
 
+## 2026.12.108
+- ADR-483 Hra se spouští v samostatném okně (ne uvnitř editoru).
+- ADR-484 Postava z Persony / Klay použitá jako hráč už není otočená obráceně.
+- ADR-485, 494, 497 Klay: opravená lišta nástrojů, nové minimalistické ikony.
+- ADR-486 Tools: experimentální (beta) nástroje jen v kategorii Experimental.
+- ADR-487 Landr: létání kamerou (RMB + WASD) opět funguje.
+- ADR-488 První osoba: vidíš své ruce, trup a nohy, kamera neleze do těla.
+- ADR-489 Nový uzel APGEAmbientZone – zóny ambientních zvuků s plynulým přechodem.
+- ADR-490 Tinkt: guma a štětec na velkém obrázku se už nesekají.
+- ADR-491 Landr Blockout – rychlé vyblokování levelu (kostka, zeď, podlaha, rampa, schody, věž, dům).
+- ADR-492 Landr: rychlejší sochání terénu na slabších PC.
+- ADR-493 Klay: pole Scale; číselná pole už při klikání neskáčou.
+- ADR-495 Klay: posun sochy opraven a rychlý.
+- ADR-496 Klay: mnohem menší spotřeba paměti historie Zpět u velkých soch.
+- ADR-497 Landr: přehlednější ovládání (nápověda k vybranému nástroji, HUD Blockout).
+
 ## 2026.12.107
 - ADR-475 Nová ikona a logo APGE ve Windows (spodní lišta, exe) i v enginu, nová úvodní obrazovka.
 - ADR-476 Persona plynulejší (stavba na pozadí, mezipaměť po dílech textury, náhledy předloh na disku), 10 hlav ze 4 stran, funkční barva pleti, nové okno přidání oblečení.
