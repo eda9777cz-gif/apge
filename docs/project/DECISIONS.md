@@ -5387,3 +5387,25 @@ přirezáno `cut_mimikr_gemini.py`: 24 ikon Mk*, maskot, logo, obálky, tipy, pr
 
 **Ověření:** `tests/mk_ui_test.gd` (Linux, xvfb): prázdný stav, nalezení postavy, otevření, analýza 50 snímků (1,8 s),
 přepočet, uložení do .klay – OK. Windows build přeložen. **Neověřeno v GUI** na Windows, Media Foundation neověřeno.
+
+## ADR-502: Mimikr – video se načítá na pozadí, výběr přes okno Windows, nedávná videa (2026-12-16)
+
+**Kontext:** Uživatel (2026.12.110): po nahrání videa editor po chvilce kompletně zamrzne. Příčina: `APGEVideoReader.get_frame`
+skákal ve videu (Media Foundation `SetCurrentPosition` → dekódování od klíčového snímku, až 600 snímků v plném rozlišení,
+na hlavním vlákně) – 12 náhledů časové osy = 12 skoků, u videa z mobilu (1080p/4K, H.265) to trvá minuty.
+Dále chtěl náhledy videí a lepší výběr souboru „jako Průzkumník Windows“.
+
+**Rozhodnutí:**
+- `APGEVideoReader` dekóduje celé video **jednou, po sobě, ve vlákně** (vlastní COM/MF, `ENABLE_ADVANCED_VIDEO_PROCESSING`,
+  RGB32 rovnou v cílové velikosti, jinak v původní; `IMF2DBuffer::Lock2D` pro správný krok řádku) do paměti jako JPG (q 0,9,
+  šířka max 720 px). `open()` jen přečte údaje (ms), `get_frame(i)` vrací hotový snímek nebo null. Proměnná frekvence
+  (mobil): podle časové značky se doplní vynechané snímky, aby index = čas × fps. Limit 3 min (`max_frames`).
+  Nové: `is_loading`, `get_loaded_count`, `get_load_progress`, `set_max_frames`. Sekvence obrázků jde stejnou cestou.
+- Mimikr: během načítání průběh ve stavovém řádku, první snímek a náhledy hned, Analyze až po načtení.
+- Výběr videa: `FileDialog` s `use_native_dialog` = okno Windows (Průzkumník: náhledy videí, oblíbené, hledání);
+  vybraný obrázek otevře celou složku jako sekvenci. Otevře se ve složce posledního videa.
+- Nedávná videa (12, s náhledem z 30 % videa) v `cache/APGE/mocap/recent` – mřížka na úvodní obrazovce (klik = otevřít).
+
+**Ověření:** `mk_core_test` (open() 4 ms, načtení ve vlákně, analýza OK), `mk_ui_test` (Analyze zakázané při načítání,
+náhledy, nedávná videa, analýza, uložení) – OK na Linuxu; Windows build přeložen. Media Foundation a nativní okno
+**neověřeno v GUI** (jen Windows). Vydáno 2026.12.111.

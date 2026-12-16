@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.111
+- ADR-502 Mimikr: editor po otevření videa nezamrzá (video se načte jednou na pozadí), výběr videa přes okno Windows s náhledy, nedávná videa s náhledy.
+
 ## 2026.12.110
 - ADR-500 Mimikr – jádro mocapu z videa: MediaPipe BlazePose přes ONNX Runtime přímo v enginu (offline), čtení videa (Windows Media Foundation, nebo složka obrázků), převod pohybu na kostru Persony s vyhlazením, foot lockem a limity kloubů.
 - ADR-501 Mimikr – nový nástroj v Tools (Experimental): video s kostrou, výběr úseku, 3D náhled postavy, nastavení, uložení animace do .klay a otevření v Klay.
