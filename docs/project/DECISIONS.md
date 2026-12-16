@@ -5430,3 +5430,21 @@ na uvolněném objektu). Příčina pádu: instance modelu měla cestu ke scén�
 **Ověření:** `tests/mocap/mk_sync_test.gd`: uložení z Mimikru → .tscn má novou animaci, APGECharacter ji má po přestavbě
 modelu, `anim_walk` ji dohledá, po smazání modelu „za zády“ zadávání jmen nespadne a model se postaví znovu – OK (Linux).
 Mk core / UI testy OK. Windows build přeložen. Neověřeno v GUI. Vydáno 2026.12.112.
+
+## ADR-504: Mimikr – analýza ve vlákně, víc animací z jednoho videa, Find loop (2026-12-16)
+
+**Kontext:** Uživatel: „zkus ještě nějak zdokonalit Mimikr“.
+
+**Rozhodnutí:**
+- Analýza běží v GDScript `Thread` (APGEMocap ve vlákně, `APGEVideoReader.get_frame` je thread-safe); hlavní vlákno jen
+  sbírá výsledky přes `Mutex`, ukazuje průběh a snímek. Analyze ↔ **Stop** (výsledky zůstanou). Zavření / nové video vlákno zastaví.
+- Výsledky se pamatují po snímcích: Analyze zpracuje jen chybějící snímky úseku; změna úseku nad analyzovanými snímky
+  přepočítá animaci hned. Změna rámečku osoby výsledky zahodí. → Jedno video = víc animací (úsek + jméno + Save).
+- Po začátku sledování (i po skoku ve snímcích) se první snímek zpracuje dvakrát (podruhé s výřezem kolem osoby).
+- **Find loop**: póza = světové body ramen/loktů/zápěstí/kyčlí/kolen/kotníků vůči pánvi bez natočení; hledá dvojici
+  (začátek v prvních 0,5 s, konec ≥ 0,4 s dál) s nejmenším rozdílem pózy i o 2 snímky dál (směr pohybu), z téměř
+  stejně dobrých bere nejkratší (jeden cyklus); nastaví úsek a zapne Loop.
+
+**Ověření:** `mk_ui_test`: analýza ve vlákně, doanalyzování jen 10 chybějících snímků, Find loop na renderované chůzi
+najde cyklus 30 snímků (= skutečná perioda, rozdíl 0,01), uložení OK; `mk_core_test`, `mk_sync_test` OK (Linux).
+Windows build přeložen. Neověřeno v GUI. Vydáno 2026.12.113.

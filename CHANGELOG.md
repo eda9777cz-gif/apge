@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.113
+- ADR-504 Mimikr: analýza na pozadí (Stop), víc animací z jednoho videa bez nové analýzy, Find loop pro plynulé cykly chůze / běhu.
+
 ## 2026.12.112
 - ADR-503 Mimikr: animace se uloží i do hotové scény / .glb postavy, takže ji má i hráč; oprava pádu editoru při zadání jména animace hráči.
 
