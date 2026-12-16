@@ -10,9 +10,9 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.115** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-506) |
-| Poslední ADR | **507** → další volné **508** |
-| Další verze | **2026.12.116** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.115); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
+| Poslední vydání na GitHubu | **2026.12.117** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-508; 2026.12.116 = ADR-507) |
+| Poslední ADR | **508** → další volné **509** |
+| Další verze | **2026.12.118** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.117); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
 | Rozpracováno | **Mimikr** (mocap z videa, ADR-500–501) vydán 2026.12.110, neověřeno v GUI – viz dodatek na konci. Dříve: Mocap – fáze 0 hotová (oddíl 10 v `docs/NAVRH_Mocap.md`: BlazePose v ONNX ~11 ms/snímek, Media Foundation na video, měřicí skripty `tools/engine_build/apge_native/tests/mocap`, model `.../mocap/models`); čeká na souhlas s fází 1; nástroj Mocap z videa – návrh v `docs/NAVRH_Mocap.md` (čeká na souhlas uživatele s fází 1), cípy u koutků očí (Persona, základní síť), Brikk interiér – čeká na upřesnění, Persona prompt 46 (holá hlava) nevygenerován |
 | Návrh Mocap z videa | [`docs/NAVRH_Mocap.md`](NAVRH_Mocap.md) (na GitHubu `docs/project/NAVRH_Mocap.md`) – pipeline video → póza (MediaPipe) → retarget na 15 kostí Persony → vyhlazení + foot lock → klíče Klay; fáze 0–4, rizika, licence. Fáze 0 hotová (oddíl 9 rozhodnutí uživatele, oddíl 10 výsledky); v enginu zatím nic, čeká na souhlas s fází 1 |
@@ -242,4 +242,5 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
 - ADR-504 (2026.12.113): Mimikr – analýza ve vlákně (Analyze/Stop), výsledky po snímcích se znovu používají (víc animací z jednoho videa), Find loop. Neověřeno v GUI.
 - ADR-505 (vydáno 2026.12.114): Mimikr – Play animace na modelu v náhledu, náhled Persony s kostrou, solver bez pulzování; APGECharacter `anim_preview`. Neověřeno v GUI.
 - ADR-506 (vydáno 2026.12.115): Mimikr – Side video fix (končetiny pod tělem u videa z boku), Body parts + Merge into existing animation. Testovací video uživatele: Downloads/mixkit-young-man-walking-…-4855-hd-ready.mp4. Neověřeno v GUI.
-- ADR-507 (nevydáno, v kódu na PC): Persona – mužské doladění tvaru (`PeBase.MASC_ADJUST`). Neověřeno v GUI.
+- ADR-507 (vydáno 2026.12.116): Persona – mužské doladění tvaru (`PeBase.MASC_ADJUST`). Neověřeno v GUI.
+- ADR-508 (vydáno 2026.12.117): Persona – narovnání zad v základní síti (`PeBase._straighten_back`, `POSTURE`). Neověřeno v GUI.

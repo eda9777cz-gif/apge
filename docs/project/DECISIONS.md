@@ -5506,4 +5506,19 @@ s hodnotami uživatele). Ženské postavy beze změny. Náhledy předloh se pře
 Hotové postavy se změní až po novém uložení v Personě (Open in Klay / Add to scene).
 
 **Ověření:** `tests/mocap/pe_masc_render.gd` – před / po (Alex, Dre, Nerd ze 3 stran): širší ramena, užší pánev a stehna,
-bez artefaktů. Neověřeno v GUI. Nevydáno.
+bez artefaktů. Neověřeno v GUI. Vydáno 2026.12.116.
+
+## ADR-508: Persona – postavy bez prohnutých zad (2026-12-16)
+
+**Kontext:** Uživatel: „postavy mají strašně prohnutá záda“.
+
+**Zjištění:** Profil zad základní sítě (Alex, záda = +Z): hýždě +0,096 m (0,90 m), bedra +0,021 m (1,10–1,15 m),
+horní záda +0,051 m → bedra propadlá 7,5 cm za hýžděmi (silná lordóza).
+
+**Rozhodnutí:** `PeBase._straighten_back` po vyhodnocení morfů (síla `POSTURE` × 1 u mužů … 0,6 u žen): jen zadní strana
+(z > z kloubu pánve) v pásmu −0,22…+0,42 m od pánve, bez vrcholů rukou a hlavy (váhy vrcholů); hýždě: odstup od osy
+× (1 − 0,25·bump), bump se středem 3 cm pod pánví; bedra: +2,2 cm·bump (střed +0,19 m) jen u zadní plochy.
+
+**Ověření:** profil po úpravě: hýždě +0,070, bedra +0,040, horní záda +0,051 (`tests/mocap/pe_back_profile.gd`);
+render z boku a ze 3/4 (`tests/mocap/pe_back_render.gd`, Dre): rovnější bedra, menší hýždě, bez artefaktů. Neověřeno v GUI.
+Vydáno 2026.12.117 (ADR-507 vydáno 2026.12.116).

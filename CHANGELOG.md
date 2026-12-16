@@ -1,5 +1,11 @@
 # Změny
 
+## 2026.12.117
+- ADR-508 Persona: postavy bez prohnutých zad (menší hýždě, vyplněná bedra).
+
+## 2026.12.116
+- ADR-507 Persona: mužské postavy méně „ženské“ (širší ramena a krk, užší pánev a stehna).
+
 ## 2026.12.115
 - ADR-506 Mimikr: video z boku bez zkřížených / rozkročených nohou (Side video fix), jen vybrané části těla (Body parts), sloučení do existující animace.
 
