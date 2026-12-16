@@ -1,6 +1,6 @@
 # Návrh: Mocap z videa (pracovní název „Mimikr“)
 
-Stav: **fáze 0 hotová** (rešerše + měření, 2026-12-16), v enginu zatím nic. Sepsáno 2026-12-16 po vydání 2026.12.108.
+Stav: **fáze 0–3 hotové v kódu** (2026-12-16): nástroj **Mimikr** v Tools (Experimental), ADR-500–501; neověřeno v GUI. Fáze 0: rešerše + měření. Sepsáno 2026-12-16 po vydání 2026.12.108.
 Před fází 1 potvrdit s uživatelem.
 
 ## 1. Cíl
@@ -104,7 +104,7 @@ Nový nástroj v Tools, nejdřív v kategorii **Experimental** (ADR-486). Okno m
   - kořen „na místě“ / „s pohybem“;
   - tlačítka **Analyze** a **Send to Klay**.
 
-Ikony a vzhled se dodělají přes prompty Gemini (jeden obrázek na prompt), jako u ostatních nástrojů.
+Ikony a vzhled: prompty pro Gemini jsou v `docs/MIMIKR_GEMINI_PROMPTY.md` (8 promptů, akcent #9B7BFF; obrázky do `Downloads/APGE/Mimikr/`).
 
 ## 5. Fáze
 

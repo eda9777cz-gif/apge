@@ -5347,3 +5347,43 @@ a `APGEHeldItem` dá předmět do dlaně (natočení podle pohledu, `hand_offset
 Houpání, výměna a použití posouvají ruku i s předmětem. Plynulý náběh / pokles ruky; bez předmětu ruka zpět do animace.
 Vypnutí: `APGECharacter.hold_pose = false` (pak staré chování). Postava bez kostí ruky = staré chování.
 Test `tests/player/held_item_hand_test.gd` (snímky FPP / TPP). Vše: neověřeno v GUI. Vydáno 2026.12.109 (ADR-498–499).
+
+## ADR-500: Mimikr – jádro mocapu z videa (ONNX Runtime, čtení videa, retarget) (2026-12-16)
+
+**Kontext:** Fáze 1–2 návrhu `docs/NAVRH_Mocap.md` – uživatel chce animace postav z obyčejného videa, offline, bez Pythonu.
+
+**Rozhodnutí:**
+- C++ `APGEMocap` (modul apge_native): ONNX Runtime 1.20.1 (MIT) se načítá za běhu; knihovny (Windows: onnxruntime.dll +
+  MSVC runtime vcruntime140/_1, msvcp140/_1; Linux: libonnxruntime.so) a model MediaPipe BlazePose GHUM full (Apache 2.0)
+  jsou vložené v enginu zlib (`apge_mocap_data.gen.h`, model 7,6 MB, Windows 4,7 MB) a rozbalí se do
+  `user cache/APGE/mocap/ort-1.20.1/`. `process(Image)` → 33 bodů v pixelech, 33 bodů ve světě (m), viditelnost,
+  presence; výřez osoby (ROI) se sleduje ze snímku na snímek. ~19 ms/snímek (1 vlákno, cloud CPU).
+- C++ `APGEVideoReader`: video přes Windows Media Foundation (MP4/MOV/AVI/WMV…, RGB32, posun na snímek), na všech
+  platformách složka s obrázky (sekvence, nastavitelné FPS). Max šířka 960 px.
+- GDScript `mocap/core/mk_solver.gd`: retarget na 15 kostí Persony/Klay (swing rodič→dítě z klidových směrů, báze pánve
+  a hrudi z linií kyčlí/ramen, hlava z uší a nosu), One Euro filtr, doplnění výpadků, natočení dopředu, omezení kolen,
+  uvolnění zakrytých končetin podle viditelnosti, kořen (výška nad nohou, pohyb z nohy na zemi), smyčka, zrcadlo,
+  redukce klíčů (RDP). Výstup = animace formátu Klay.
+
+**Ověření:** `tests/mk_core_test.gd` na renderované chůzi z boku (60 snímků): osoba ve všech snímcích, odchylka úhlů
+kloubů proti skutečnosti P koleno 5,6°, L koleno 12,5°, P loket 5,6°, zakrytý L loket 19,7°; uložení do .klay a načtení OK.
+Media Foundation (Windows) **neověřeno** (v cloudu jen sekvence obrázků); neověřeno v GUI.
+
+## ADR-501: Mimikr – nástroj v Tools (karta „Mimikr“, Experimental) (2026-12-16)
+
+**Rozhodnutí:** Nová karta editoru **Mimikr** (`APGEMocapEditorPlugin`, vzor Lootr; soubory rozbalené do
+`res://.godot/apge/mocap/<hash>/`), v Tools jako **experimental** (ADR-486), grafika z Gemini (`docs/MIMIKR_GEMINI_PROMPTY.md`,
+přirezáno `cut_mimikr_gemini.py`: 24 ikon Mk*, maskot, logo, obálky, tipy, prázdný stav).
+- Horní lišta: jméno animace, Open video, **Analyze** (fialová #9B7BFF), Save to character.
+- VIDEO: snímek s kostrou (zelená/žlutá/červená = jistota), tažením obdélník kolem osoby, časová osa s náhledy, úsek
+  (závorky, From here / To here, I/O), přehrávání (mezerník, `,` `.`). Prázdný stav: přetáhni video + 6 tipů k natáčení.
+- CHARACTER: 3D náhled postavy (KlayBuilder) s výslednou animací synchronně s videem, pohled zepředu/z boku.
+- Vpravo: Target (.klay s kostrou Persony, kontrola `bind`), Capture (FPS sekvence, úsek), Cleanup (vyhlazení, foot lock,
+  limity kloubů), Motion (na místě / s pohybem, natočit dopředu, smyčka, zrcadlo), Output (redukce klíčů, smazat video
+  z projektu po uložení – do koše).
+- Analýza běží po kouscích v `_process` (editor nezamrzne); změna nastavení přepočítá animaci bez nové analýzy.
+- Uložení: animace se zapíše do .klay postavy (stejné jméno se přepíše) a otevře se Klay.
+- Video lze přetáhnout z FileSystemu i z Průzkumníka (files_dropped).
+
+**Ověření:** `tests/mk_ui_test.gd` (Linux, xvfb): prázdný stav, nalezení postavy, otevření, analýza 50 snímků (1,8 s),
+přepočet, uložení do .klay – OK. Windows build přeložen. **Neověřeno v GUI** na Windows, Media Foundation neověřeno.

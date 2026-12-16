@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.110
+- ADR-500 Mimikr – jádro mocapu z videa: MediaPipe BlazePose přes ONNX Runtime přímo v enginu (offline), čtení videa (Windows Media Foundation, nebo složka obrázků), převod pohybu na kostru Persony s vyhlazením, foot lockem a limity kloubů.
+- ADR-501 Mimikr – nový nástroj v Tools (Experimental): video s kostrou, výběr úseku, 3D náhled postavy, nastavení, uložení animace do .klay a otevření v Klay.
+
 ## 2026.12.109
 - ADR-498 Landr: křižovatky se slučují (nová silnice nebo bloky přes existující křižovatku už nedělají rohy přes vozovku); Klay: výřez zóny (dveře, okno) u hrany plochy nebo přes víc ploch se už nezruší.
 - ADR-499 Předmět je opravdu v ruce postavy – v první i třetí osobě se zvedne pravá ruka a předmět drží v dlani.

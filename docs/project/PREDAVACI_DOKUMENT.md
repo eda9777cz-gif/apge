@@ -10,11 +10,11 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.109** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-498–499) |
-| Poslední ADR | **499** → další volné **500** |
-| Další verze | **2026.12.110** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.109); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
+| Poslední vydání na GitHubu | **2026.12.110** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-500–501, Mimikr) |
+| Poslední ADR | **501** → další volné **502** |
+| Další verze | **2026.12.111** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.110); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | Nic rozdělaného v kódu. Další: Mocap – fáze 0 hotová (oddíl 10 v `docs/NAVRH_Mocap.md`: BlazePose v ONNX ~11 ms/snímek, Media Foundation na video, měřicí skripty `tools/engine_build/apge_native/tests/mocap`, model `.../mocap/models`); čeká na souhlas s fází 1; nástroj Mocap z videa – návrh v `docs/NAVRH_Mocap.md` (čeká na souhlas uživatele s fází 1), cípy u koutků očí (Persona, základní síť), Brikk interiér – čeká na upřesnění, Persona prompt 46 (holá hlava) nevygenerován |
+| Rozpracováno | **Mimikr** (mocap z videa, ADR-500–501) vydán 2026.12.110, neověřeno v GUI – viz dodatek na konci. Dříve: Mocap – fáze 0 hotová (oddíl 10 v `docs/NAVRH_Mocap.md`: BlazePose v ONNX ~11 ms/snímek, Media Foundation na video, měřicí skripty `tools/engine_build/apge_native/tests/mocap`, model `.../mocap/models`); čeká na souhlas s fází 1; nástroj Mocap z videa – návrh v `docs/NAVRH_Mocap.md` (čeká na souhlas uživatele s fází 1), cípy u koutků očí (Persona, základní síť), Brikk interiér – čeká na upřesnění, Persona prompt 46 (holá hlava) nevygenerován |
 | Návrh Mocap z videa | [`docs/NAVRH_Mocap.md`](NAVRH_Mocap.md) (na GitHubu `docs/project/NAVRH_Mocap.md`) – pipeline video → póza (MediaPipe) → retarget na 15 kostí Persony → vyhlazení + foot lock → klíče Klay; fáze 0–4, rizika, licence. Fáze 0 hotová (oddíl 9 rozhodnutí uživatele, oddíl 10 výsledky); v enginu zatím nic, čeká na souhlas s fází 1 |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
@@ -227,3 +227,13 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
 2. Další práce podle `docs/PLAN_ROZVOJE.md` – pořadí fází v sekci 13. P0: ověření a stabilita, přehlednost
    (onboarding, Command Palette, Sky a Cutscenes v novém vzhledu), plnohodnotné 2D, výkon a profily.
 3. Před velkou funkcí navrhni uživateli možnosti (AskUserQuestion), ale počítej s tím, že neodpoví – zvol výchozí a napiš to.
+
+## Dodatek 2026-12-16 – Mimikr (ADR-500–501, vydáno 2026.12.110)
+
+- Nový nástroj **Mimikr** (mocap z videa) v Tools jako Experimental. Kód: `tools/engine_build/apge_native/module/apge_mocap.*`
+  (ONNX Runtime + čtení videa), `apge_mocap_editor.*` (karta), `mocap/core/mk_solver.gd` (retarget), `mocap/ui/mk_screen.gd`
+  (UI), `gen_mocap.py` (balí UI + model + runtime do gen.h; spustit před buildem), runtime v `mocap/runtime/` (licence u něj).
+- Testy: `tests/mocap/mk_core_test.gd`, `tests/mocap/mk_ui_test.gd` (projekt s persona/ + mocap/ + characters/*.klay).
+- Neověřeno: GUI na Windows, Media Foundation (MP4) – v cloudu jen sekvence obrázků. Při chybě čtení videa zkontrolovat
+  `APGEVideoReader.get_error()`; při chybě runtime `APGEMocap.get_error()` (DLL v cache `APGE/mocap/ort-1.20.1`).
+- Další fáze (NAVRH_Mocap): ruce/prsty, víc osob, ruční korekce klíčů přímo v Mimikru.
