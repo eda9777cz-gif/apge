@@ -5470,3 +5470,40 @@ uživatele (patrik.klay): první snímek propadlý do dřepu, výška pánve kol
 **Ověření:** `tests/mocap/mk_pulse_test.gd` na patrik.klay: kmitání výšky pánve 0,0016 m/snímek², první snímek v normální
 výšce, 3 chybné snímky zahozeny, nabídka 8 animací, výsledek i idle hrají na modelu, pauza OK; core / UI / sync testy OK.
 Windows build přeložen. Neověřeno v GUI. Vydáno 2026.12.114.
+
+## ADR-506: Mimikr – video z boku bez zkřížených nohou, jen vybrané části těla (2026-12-16)
+
+**Kontext:** Uživatel (screenshot, video chůze z boku, kamera jede s člověkem): „proč vypadá animace tak divně z tohoto videa?“
+a „ať si můžu vybrat, že si z animace vezmu třeba jen animaci ruky“.
+
+**Zjištění:** Na jeho videu (mixkit 4855, 1280×720, 29,97 fps) MediaPipe strany nepletl, ale video je z boku (natočení 76°):
+směr „do strany“ postavy je pro kameru hloubka a ta je z jedné kamery nejistá → nohy se rozjížděly / křížily do stran,
+pánev a ramena se kroutily (render pohledu zezadu na patrik.klay).
+
+**Rozhodnutí:**
+- Solver: natočení pohledu se počítá vždy; síla korekce `w = clamp((|sin(yaw)| − 0,35) / 0,5) × side_view_fix`.
+  Ve srovnaném prostoru (X = do strany postavy): boční odchylka kolen / kotníků / pat / špiček od své kyčle × (1 − 0,85 w),
+  loktů / zápěstí / prstů od ramene × (1 − 0,4 w), hloubkový rozdíl stran pánve a ramen × (1 − 0,7 w). Volba
+  „Side video fix“ (Motion, výchozí zapnuto). Bez Face forward se body otočí zpět.
+- Části těla: `solver.parts` (hips + root, spine, head, arm_l/r, leg_l/r) → `_to_anim` zapíše jen vybrané kosti.
+  Panel „Body parts“: zaškrtávátka + rychlé volby All / Arms / Upper body / Legs. „Merge into existing animation“
+  (výchozí zapnuto): při částečném výběru zůstanou ostatní kosti z existující animace stejného jména (délka = delší z obou).
+
+**Ověření:** `tests/mocap/mk_parts_test.gd` na videu uživatele (snímky 14–46) a patrik.klay: kotníky max. 3,6 cm do strany
+od kyčle (předtím viditelně rozkročené), jen ruce → 6 kostí, sloučení do walk ponechá 9 kostí nohou / těla; core
+(koleno 5,5° / 12,6°, loket 8,2° / 19,7°), UI, sync a pulse testy OK. Neověřeno v GUI. Vydáno 2026.12.115.
+
+## ADR-507: Persona – mužské postavy méně „ženské“ (2026-12-16)
+
+**Kontext:** Uživatel: „postavy mužů vypadají tak jako strašně zženštile“.
+
+**Zjištění:** Render předloh Alex / Dre / Nerd zepředu, z boku a zezadu: široká pánev, plná stehna a hýždě, úzká
+ramena a tenké paže – základní síť MakeHuman (macro male-young-…) působí u mužů měkce.
+
+**Rozhodnutí:** `PeBase.weights` – pro fem < 0,5 přičte k lokálním změnám „V“ tvar o síle (0,5 − fem) × 2 × `MASC_BOOST`:
+shoulders-incr 0,55, hips-decr 0,75, leg_w-decr 0,35, waist-incr 0,25, neck_w-incr 0,35, arm_w-incr 0,3 (sčítá se
+s hodnotami uživatele). Ženské postavy beze změny. Náhledy předloh se přegenerují samy (klíč obsahuje hash souborů Persony).
+Hotové postavy se změní až po novém uložení v Personě (Open in Klay / Add to scene).
+
+**Ověření:** `tests/mocap/pe_masc_render.gd` – před / po (Alex, Dre, Nerd ze 3 stran): širší ramena, užší pánev a stehna,
+bez artefaktů. Neověřeno v GUI. Nevydáno.

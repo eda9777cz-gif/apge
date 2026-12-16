@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.115
+- ADR-506 Mimikr: video z boku bez zkřížených / rozkročených nohou (Side video fix), jen vybrané části těla (Body parts), sloučení do existující animace.
+
 ## 2026.12.114
 - ADR-505 Mimikr: Play animace přímo na modelu v náhledu (výsledek i animace postavy), náhled postavy z Persony se hýbe, postavy bez „pulzování“ (vyhlazená výška pánve, chybné snímky zahozeny); APGECharacter Anim Preview v editoru.
 
