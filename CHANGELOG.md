@@ -1,5 +1,9 @@
 # Změny
 
+## 2026.12.109
+- ADR-498 Landr: křižovatky se slučují (nová silnice nebo bloky přes existující křižovatku už nedělají rohy přes vozovku); Klay: výřez zóny (dveře, okno) u hrany plochy nebo přes víc ploch se už nezruší.
+- ADR-499 Předmět je opravdu v ruce postavy – v první i třetí osobě se zvedne pravá ruka a předmět drží v dlani.
+
 ## 2026.12.108
 - ADR-483 Hra se spouští v samostatném okně (ne uvnitř editoru).
 - ADR-484 Postava z Persony / Klay použitá jako hráč už není otočená obráceně.

@@ -5326,3 +5326,24 @@ létání“; bez nástroje popis režimu. U nástrojů Blockout se skryje panel
 přichycení a ovládání (tažení = blok, Shift+kolečko = výška, Esc, M = mapa). Doplněny minimalistické ikony Klay
 z listů 48, 50 a 51 (ADR-494 tím hotové).
 Test `tests/landr/landr_blockout_test.gd` OK. Vše: neověřeno v GUI. Vydáno 2026.12.108 (ADR-483–497).
+
+## ADR-498: Landr – slučování křižovatek; Klay – výřez zóny přes okraj plochy (2026-12-16)
+Landr: nová silnice nebo bloky přes existující křižovatku vytvářely druhou křižovatku na stejném místě – konec silnice
+patřil dvěma křižovatkám, silnice se ořízly celé a rohové obrubníky vedly přes vozovku. `_make_junction` teď
+křižovatku v dosahu sloučí (její ramena + nové silnice, staré přechody u ramen pryč), konec silnice použitý jinou
+křižovatkou nepoužije znovu (silnice, která tudy vede, se rozdělí) a krátký úsek mezi dvěma křižovatkami se zkrátí
+z obou stran nejvýš do poloviny. Rozbitá křižovatka z dřívějška se opraví kliknutím nástrojem Junction na ni.
+Test `tests/landr/landr_roads_test.gd` (překrývající se bloky, silnice přes křižovatky) OK.
+Klay: výřez zóny (dveře, okno), která se dotýká hrany plochy nebo jde přes ni či přes víc ploch po dřívějším řezu,
+se už nezruší („The zone must lie inside the face“). `mesh_cut_zone_any`: uvnitř plochy čistý výřez jako dřív, jinak
+ořez zóny všemi plochami ve stejné rovině (kus uvnitř + konvexní kusy kolem), body na hranách sousedních ploch se do nich
+vloží (síť zůstane uzavřená, Deepen / Raise funguje). Test `tests/klay/klay_zone_edge_test.gd` OK.
+Vše: neověřeno v GUI. Nevydáno.
+
+## ADR-499: Předmět opravdu v ruce postavy (FPP i TPP) (2026-12-16)
+Předmět z hotbaru visel v FPP u kamery a ruce postavy byly dole. Teď `APGECharacter` zvedne pravou ruku (IK dvou kostí
+RightArm / RightForearm / RightHand, i jména Mixamo) – v FPP k místu vpravo dole před kamerou, v TPP před hrudník –
+a `APGEHeldItem` dá předmět do dlaně (natočení podle pohledu, `hand_offset` / `hand_rotation_deg` předmětu).
+Houpání, výměna a použití posouvají ruku i s předmětem. Plynulý náběh / pokles ruky; bez předmětu ruka zpět do animace.
+Vypnutí: `APGECharacter.hold_pose = false` (pak staré chování). Postava bez kostí ruky = staré chování.
+Test `tests/player/held_item_hand_test.gd` (snímky FPP / TPP). Vše: neověřeno v GUI. Vydáno 2026.12.109 (ADR-498–499).
