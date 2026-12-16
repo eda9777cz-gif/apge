@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.112
+- ADR-503 Mimikr: animace se uloží i do hotové scény / .glb postavy, takže ji má i hráč; oprava pádu editoru při zadání jména animace hráči.
+
 ## 2026.12.111
 - ADR-502 Mimikr: editor po otevření videa nezamrzá (video se načte jednou na pozadí), výběr videa přes okno Windows s náhledy, nedávná videa s náhledy.
 

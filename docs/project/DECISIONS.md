@@ -5409,3 +5409,24 @@ Dále chtěl náhledy videí a lepší výběr souboru „jako Průzkumník Wind
 **Ověření:** `mk_core_test` (open() 4 ms, načtení ve vlákně, analýza OK), `mk_ui_test` (Analyze zakázané při načítání,
 náhledy, nedávná videa, analýza, uložení) – OK na Linuxu; Windows build přeložen. Media Foundation a nativní okno
 **neověřeno v GUI** (jen Windows). Vydáno 2026.12.111.
+
+## ADR-503: Animace z Mimikru i do modelu hráče; oprava pádu při zadání jména animace (2026-12-16)
+
+**Kontext:** Uživatel (2026.12.111): animaci uloženou z Mimikru do .klay hráč nemá – `APGECharacter › character_model`
+je hotová scéna (.tscn z Persony nebo .glb z Klay), ne .klay. A při psaní jména animace hráči (Animations › anim_*) editor
+spadl (signal 11; backtrace: `set_property` → `set_anim_name` → `_resolve_animations` → `AnimationPlayer::get_animation_list`
+na uvolněném objektu). Příčina pádu: instance modelu měla cestu ke scéně, editor ji po změně souboru postavy znovu načetl
+(nahradil uzel) a `anim_player` / `skeleton` / `model_instance` ukazovaly do uvolněné paměti.
+
+**Rozhodnutí:**
+- Mimikr › Save to character: kromě .klay aktualizuje i `<jméno>.tscn` / `.scn` vedle něj (animace se přidá / nahradí
+  v AnimationPlayeru, `mocap/core/mk_sync.gd`) a znovu vyexportuje `.glb` z `export_path` dokumentu (stínování z předchozího
+  exportu: unlit → unshaded, jinak vertex); v editoru `update_file` / `reimport_files`, načtená scéna se nahradí v mezipaměti
+  a dostane signál `changed`. Stav řekne, co se aktualizovalo, a jestli jméno animace hráč použije sám (idle/walk/run…).
+- `APGECharacter`: ukazatele do modelu se ověřují přes `ObjectID` (`_check_parts`) – při zániku se vynulují a model se
+  odloženě postaví znovu; instance modelu nemá `scene_file_path` (editor ji nenahrazuje); změna `character_model`
+  (signál `changed`) → model se postaví znovu.
+
+**Ověření:** `tests/mocap/mk_sync_test.gd`: uložení z Mimikru → .tscn má novou animaci, APGECharacter ji má po přestavbě
+modelu, `anim_walk` ji dohledá, po smazání modelu „za zády“ zadávání jmen nespadne a model se postaví znovu – OK (Linux).
+Mk core / UI testy OK. Windows build přeložen. Neověřeno v GUI. Vydáno 2026.12.112.
