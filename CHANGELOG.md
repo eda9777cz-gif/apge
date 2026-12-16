@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.114
+- ADR-505 Mimikr: Play animace přímo na modelu v náhledu (výsledek i animace postavy), náhled postavy z Persony se hýbe, postavy bez „pulzování“ (vyhlazená výška pánve, chybné snímky zahozeny); APGECharacter Anim Preview v editoru.
+
 ## 2026.12.113
 - ADR-504 Mimikr: analýza na pozadí (Stop), víc animací z jednoho videa bez nové analýzy, Find loop pro plynulé cykly chůze / běhu.
 

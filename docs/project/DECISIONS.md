@@ -5448,3 +5448,25 @@ Mk core / UI testy OK. Windows build přeložen. Neověřeno v GUI. Vydáno 2026
 **Ověření:** `mk_ui_test`: analýza ve vlákně, doanalyzování jen 10 chybějících snímků, Find loop na renderované chůzi
 najde cyklus 30 snímků (= skutečná perioda, rozdíl 0,01), uložení OK; `mk_core_test`, `mk_sync_test` OK (Linux).
 Windows build přeložen. Neověřeno v GUI. Vydáno 2026.12.113.
+
+## ADR-505: Mimikr – přehrávání animací na modelu, postava bez „pulzování“ (2026-12-16)
+
+**Kontext:** Uživatel: „chci aby se animace dala pustit přímo na modelu (preview v Mimikru), také oprav to, že postavy
+z nějakého důvodu vypadají, jako že pulzují“.
+
+**Zjištění:** Náhled postavy v Mimikru se stavěl z dokumentu bez animací → `KlayBuilder.build_scene` u postavy z Persony
+nepostavil kostru ani AnimationPlayer → model v náhledu stál bez pohybu. Render animace walk z Mimikru na postavě
+uživatele (patrik.klay): první snímek propadlý do dřepu, výška pánve kolísala snímek od snímku (šum v hloubce) → „pulzování“.
+
+**Rozhodnutí:**
+- Náhled se staví s animacemi (kostra + AnimationPlayer), přehrávání zastavené; když AnimationPlayer chybí, přidá se.
+- Pod modelem: Play / pauza (smyčka, nezávisle na videu) a výběr animace: výsledek Mimikru (sleduje video) nebo kterákoli
+  animace postavy z .klay (převod `MkSync.make_animation`). Přehrání videa volné přehrávání na modelu vypne.
+- Solver: `_reject_outliers` – snímek, jehož póza (12 kloubů vůči pánvi) se liší od průměru sousedů (±2) víc než
+  max(8 cm, 4× medián), se zahodí a doplní interpolací; výška pánve: medián 5 snímků + klouzavý průměr (~0,15 s podle Smoothing,
+  u smyčky přes konec).
+- APGECharacter: `anim_preview` (jen editor, neukládá se) – vybraná animace hraje na modelu ve scéně.
+
+**Ověření:** `tests/mocap/mk_pulse_test.gd` na patrik.klay: kmitání výšky pánve 0,0016 m/snímek², první snímek v normální
+výšce, 3 chybné snímky zahozeny, nabídka 8 animací, výsledek i idle hrají na modelu, pauza OK; core / UI / sync testy OK.
+Windows build přeložen. Neověřeno v GUI. Vydáno 2026.12.114.

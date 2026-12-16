@@ -10,9 +10,9 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 
 | Co | Hodnota |
 |---|---|
-| Poslední vydání na GitHubu | **2026.12.113** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-504) |
-| Poslední ADR | **504** → další volné **505** |
-| Další verze | **2026.12.114** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.113); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
+| Poslední vydání na GitHubu | **2026.12.114** (16. 12.) – Latest, instalátor + `APGE-update.zip` (ADR-505) |
+| Poslední ADR | **505** → další volné **506** |
+| Další verze | **2026.12.115** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.114); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
 | Rozpracováno | **Mimikr** (mocap z videa, ADR-500–501) vydán 2026.12.110, neověřeno v GUI – viz dodatek na konci. Dříve: Mocap – fáze 0 hotová (oddíl 10 v `docs/NAVRH_Mocap.md`: BlazePose v ONNX ~11 ms/snímek, Media Foundation na video, měřicí skripty `tools/engine_build/apge_native/tests/mocap`, model `.../mocap/models`); čeká na souhlas s fází 1; nástroj Mocap z videa – návrh v `docs/NAVRH_Mocap.md` (čeká na souhlas uživatele s fází 1), cípy u koutků očí (Persona, základní síť), Brikk interiér – čeká na upřesnění, Persona prompt 46 (holá hlava) nevygenerován |
 | Návrh Mocap z videa | [`docs/NAVRH_Mocap.md`](NAVRH_Mocap.md) (na GitHubu `docs/project/NAVRH_Mocap.md`) – pipeline video → póza (MediaPipe) → retarget na 15 kostí Persony → vyhlazení + foot lock → klíče Klay; fáze 0–4, rizika, licence. Fáze 0 hotová (oddíl 9 rozhodnutí uživatele, oddíl 10 výsledky); v enginu zatím nic, čeká na souhlas s fází 1 |
@@ -240,3 +240,4 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
 - ADR-502 (2026.12.111): uživatel hlásil zamrznutí po nahrání videa – příčina skoky ve videu na hlavním vlákně; teď se video dekóduje jednou ve vlákně do paměti (JPG), výběr přes okno Windows, nedávná videa. Neověřeno v GUI.
 - ADR-503 (2026.12.112): Mimikr ukládá animaci i do `<jméno>.tscn` / `.glb` postavy (to používá hráč); APGECharacter ověřuje ukazatele do modelu (pád editoru při psaní jména animace). Neověřeno v GUI. Log pádů editoru projektu: `%APPDATA%\Godot\app_userdata\<projekt>\logs\editor.log` (backtrace jen s adresami – ladit podle řetězců v exe).
 - ADR-504 (2026.12.113): Mimikr – analýza ve vlákně (Analyze/Stop), výsledky po snímcích se znovu používají (víc animací z jednoho videa), Find loop. Neověřeno v GUI.
+- ADR-505 (vydáno 2026.12.114): Mimikr – Play animace na modelu v náhledu, náhled Persony s kostrou, solver bez pulzování; APGECharacter `anim_preview`. Neověřeno v GUI.
