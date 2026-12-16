@@ -5522,3 +5522,21 @@ horní záda +0,051 m → bedra propadlá 7,5 cm za hýžděmi (silná lordóza)
 **Ověření:** profil po úpravě: hýždě +0,070, bedra +0,040, horní záda +0,051 (`tests/mocap/pe_back_profile.gd`);
 render z boku a ze 3/4 (`tests/mocap/pe_back_render.gd`, Dre): rovnější bedra, menší hýždě, bez artefaktů. Neověřeno v GUI.
 Vydáno 2026.12.117 (ADR-507 vydáno 2026.12.116).
+
+## ADR-509: Landr – přesnější napojování silnic (2026-12-16)
+
+**Kontext:** Uživatel (3 screenshoty): napojení na konec silnice u křižovatky dělalo zmatek (nová silnice se napojila
+na konec zakrácený do existující křižovatky), T napojení šikmo a těsně u přechodu / křižovatky; „ať můžu přesněji napojovat silnice“.
+
+**Rozhodnutí (`apge_terrain_editor.cpp`):**
+- `_road_snap`: „konec“ (kind 1) jen u volného konce (trim < 0,05 m) → „Continue this road“; konec zakrácený do křižovatky
+  se nenabízí. T (kind 2): bod se drží ≥ polovina šířky nové silnice + 3 m od zakrácení do křižovatky (posune se na nejbližší
+  volné místo, poloha i směr se dopočítají z křivky).
+- `_road_aligned_points`: kolmý nájezd půl šířky cílové + max(6 m, šířka nové + 2 m); pomocný bod od vzdálenosti
+  půl šířky + max(8, šířka + 4).
+- Kreslení: Shift = směr po 15° vůči předchozímu úseku (první úsek vůči ose X) a délka po 0,5 m; Ctrl = bez přichycení.
+  U kurzoru délka úseku a „turn N°“ / „90° to the road“, u T čárkované vodítko kolmého nájezdu.
+
+**Ověření:** `tests/landr/landr_roads_test.gd` (RT_TEST, editor v xvfb) – všech 30 kontrol OK (T z přichyceného začátku,
+kolmý bod, pokračování z volného konce, bloky, křižovatky bez chyb). Nové chování přichycení / Shift / Ctrl neověřeno v GUI.
+Vydáno 2026.12.118.

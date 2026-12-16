@@ -1,5 +1,8 @@
 # Změny
 
+## 2026.12.118
+- ADR-509 Landr: přesnější napojování silnic – jen volné konce, T napojení mimo křižovatky, delší kolmý nájezd, Shift = 15°, Ctrl = bez přichycení, délka a úhel u kurzoru.
+
 ## 2026.12.117
 - ADR-508 Persona: postavy bez prohnutých zad (menší hýždě, vyplněná bedra).
 
