@@ -14,8 +14,8 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 | Poslední ADR | **499** → další volné **500** |
 | Další verze | **2026.12.110** – před buildem zapsat do `tools/engine_build/apge_native/module/apge_release_version.gen.h` (teď je tam 2026.12.109); před buildem v cloudu aplikovat brand (RELEASING, ADR-475) |
 | APGE.exe na PC | **nepřepisovat** – uživatel (11. 12.): „u mě na PC nepřepisuj, update to udělá“ (Tools → Check for updates) |
-| Rozpracováno | Nic rozdělaného v kódu. Další: Mocap – začíná fáze 0 (rešerše) podle `docs/NAVRH_Mocap.md`; nástroj Mocap z videa – návrh v `docs/NAVRH_Mocap.md` (čeká na souhlas uživatele s fází 1), cípy u koutků očí (Persona, základní síť), Brikk interiér – čeká na upřesnění, Persona prompt 46 (holá hlava) nevygenerován |
-| Návrh Mocap z videa | [`docs/NAVRH_Mocap.md`](NAVRH_Mocap.md) (na GitHubu `docs/project/NAVRH_Mocap.md`) – pipeline video → póza (MediaPipe) → retarget na 15 kostí Persony → vyhlazení + foot lock → klíče Klay; fáze 0–4, rizika, licence. Nic není naprogramované, čeká na souhlas uživatele s fází 0–1 a testovací videa |
+| Rozpracováno | Nic rozdělaného v kódu. Další: Mocap – fáze 0 hotová (oddíl 10 v `docs/NAVRH_Mocap.md`: BlazePose v ONNX ~11 ms/snímek, Media Foundation na video, měřicí skripty `tools/engine_build/apge_native/tests/mocap`, model `.../mocap/models`); čeká na souhlas s fází 1; nástroj Mocap z videa – návrh v `docs/NAVRH_Mocap.md` (čeká na souhlas uživatele s fází 1), cípy u koutků očí (Persona, základní síť), Brikk interiér – čeká na upřesnění, Persona prompt 46 (holá hlava) nevygenerován |
+| Návrh Mocap z videa | [`docs/NAVRH_Mocap.md`](NAVRH_Mocap.md) (na GitHubu `docs/project/NAVRH_Mocap.md`) – pipeline video → póza (MediaPipe) → retarget na 15 kostí Persony → vyhlazení + foot lock → klíče Klay; fáze 0–4, rizika, licence. Fáze 0 hotová (oddíl 9 rozhodnutí uživatele, oddíl 10 výsledky); v enginu zatím nic, čeká na souhlas s fází 1 |
 | Ověření v GUI | všechno z ADR-433–458 je **neověřeno v GUI** na Windows; uživatel testuje průběžně a hlásí chyby (často se screenshotem) |
 
 ## 2. Uživatel a pravidla (připomenutí)

@@ -1,6 +1,7 @@
 # Návrh: Mocap z videa (pracovní název „Mimikr“)
 
-Stav: **návrh**, nic není naprogramované. Sepsáno 2026-12-16 po vydání 2026.12.108. Před fází 1 potvrdit s uživatelem.
+Stav: **fáze 0 hotová** (rešerše + měření, 2026-12-16), v enginu zatím nic. Sepsáno 2026-12-16 po vydání 2026.12.108.
+Před fází 1 potvrdit s uživatelem.
 
 ## 1. Cíl
 
@@ -139,3 +140,61 @@ Ikony a vzhled se dodělají přes prompty Gemini (jeden obrázek na prompt), ja
 - Animace v Klay a z Persony: ADR-472.
 - Experimentální nástroje v Tools: ADR-486.
 - Předávka: `docs/project/PREDAVACI_DOKUMENT.md` (řádek „Rozpracováno“ odkazuje sem).
+
+## 9. Rozhodnutí uživatele (2026-12-16)
+
+- **Model je součást enginu** (nástroj v APGE, žádné stahování při použití).
+- **Video se vkládá přímo do nástroje.** Po vytvoření a uložení animace se video ze souborů hry (projektu) **smaže** –
+  v projektu zůstane jen animace. (Video se tedy nekopíruje do `res://` natrvalo; nástroj ho drží jen po dobu práce.)
+- Testovací videa: volně licencovaná z webu (viz 10.5).
+
+## 10. Fáze 0 – výsledky (2026-12-16)
+
+### 10.1 Model pózy
+- **MediaPipe BlazePose GHUM (full)** – kód i váhy Apache 2.0, 33 bodů těla + 2D i 3D („world“, metry, střed v pánvi).
+  Soubor `pose_landmark_full.tflite` (6,4 MB) je přímo v balíčku `mediapipe` 0.10.18 (PyPI).
+- Převod do ONNX (`tf2onnx --opset 17`) **funguje**: `pose_landmark_full.onnx` 12,8 MB (fp32), vstup `[1,256,256,3]` RGB 0–1,
+  výstupy: 39×5 bodů v obraze (x, y, z, viditelnost, přítomnost), přítomnost osoby, maska, heatmapy, **39×3 bodů ve světě**.
+- **Detektor osoby** (`pose_detection.tflite`) se převést nepodařilo (chyba tf2onnx). Náhrada: na 1. snímku uživatel
+  potáhne obdélník kolem postavy (nebo celý snímek), dál se výřez sleduje z bodů předchozího snímku – ověřeno, funguje.
+- Alternativa: RTMPose / RTMW (OpenMMLab, Apache 2.0) – přesnější, ale RTMW3D-x má ~370 MB; ponechat jako zálohu.
+
+### 10.2 Běh modelu – ONNX Runtime
+- MIT licence, CPU knihovna několik MB (`onnxruntime.dll` + C API `onnxruntime_c_api.h`).
+- Engine se staví MinGW → ONNX Runtime **načíst za běhu** (`LoadLibrary` + `OrtGetApiBase`, čisté C API – bez problémů
+  s C++ ABI). Když DLL chybí, nástroj jen napíše, že Mocap není k dispozici; zbytek enginu běží.
+- Model 12,8 MB jde do enginu (gen.h / soubor vedle exe); případně fp16 / int8 pro menší velikost (ověřit přesnost).
+
+### 10.3 Měření (cloud, 2 jádra CPU, ONNX Runtime 1.32, Python prototyp)
+- **~11 ms na snímek** (256×256) → 10 s videa při 30 fps (300 snímků) ≈ 3–4 s analýzy. Na slabším PC odhad 2–4× víc, pořád OK.
+- Test se **známou pravdou**: postava z Persony vyrenderovaná v APGE (chůze z boku, běh ze 3/4 zezadu, 60 snímků), úhly
+  kloubů z modelu proti úhlům kostí:
+
+  | Test | Koleno blíž ke kameře | Koleno vzadu (zakryté) | Loket |
+  |---|---|---|---|
+  | Chůze z boku | chyba 5,5°, korelace 0,89 | 11,3°, 0,72 | 7,7°, 0,84 |
+  | Běh ze 3/4 | 16,4°, 0,84 | 24,6°, 0,63 | 8,2° (malý rozsah pohybu) |
+
+  Body sedí na postavě i u PS1 stylu (obrázky `tests/mocap/`). Závěr: průběh pohybu se chytá dobře, absolutní úhly
+  hlavně u zakryté nohy a do hloubky kolísají → **nutné vyhlazení, foot lock a omezení kloubů** (fáze 2).
+- Pozor na strany: u paží Persony vyšla lepší shoda s prohozenou stranou → ve fázi 1 ověřit, které strany kostí
+  odpovídají levé / pravé MediaPipe (zrcadlení pohledu).
+
+### 10.4 Video ve Windows
+- Godot umí jen Ogg Theora (H.264 kvůli patentům ne). Řešení: **Windows Media Foundation** (`IMFSourceReader`,
+  výstup RGB32) – je součástí Windows, dekóduje MP4 / H.264 / HEVC kodeky systému, engine nic nepřibaluje. Hlavičky jsou
+  v MinGW (`mfreadwrite.h`). Linux: zatím jen převedené .ogv (Theora) nebo sekvence obrázků.
+- Alternativa ffmpeg (LGPL DLL, desítky MB) – zbytečně velké.
+
+### 10.5 Testovací videa
+- Cloud nemá přístup na weby s videi; videa stáhne uživatel. Vhodné zdroje s volnou licencí: **Mixkit** (Mixkit License,
+  bez vodoznaku, např. „young man seen in full body in profile walking“), Pexels (Pexels License). Vybírat: celá postava,
+  statická kamera, 5–10 s, z boku nebo ze 3/4.
+- Do té doby slouží jako testovací sada **videa z Persony** (renderované v APGE) – mají přesnou pravdu (kosti), takže jde
+  měřit přesnost každé změny automaticky.
+
+### 10.6 Doporučení pro fázi 1
+1. C++ modul `APGEMocap`: Media Foundation → snímky; ONNX Runtime (dynamicky) → body; sledování výřezu; uložení bodů.
+2. Retarget na 15 kostí Persony (+ Mixamo jména), délky kostí z cílové postavy, kořen z pánve.
+3. Klíče do Klay (formát animací Persony, ADR-472); automatický test na renderech z Persony (chyba úhlů jako dnes).
+4. Video jen dočasně v nástroji; po uložení animace se smaže z projektu (rozhodnutí uživatele).
