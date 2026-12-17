@@ -2,6 +2,10 @@
 
 
 
+
+## 2026.12.122 (2026-12-17)
+- Klay: animování kostmi opraveno – přesné plynulé otáčení (bez sčítání a skoků po 22,5°), gizmo podle kosti, bílý kruh pohledu, volné otáčení, bez obrysů ploch v Animate, panel kosti (ADR-516).
+
 ## 2026.12.121 (2026-12-17)
 - Animace jen vybraných končetin ve vrstvě přes chůzi: Mimikr (části těla), Klay („Body: …“), Lootr (Use animation), APGECharacter.play_layer.
 - Story: nový vzhled (břidlice + tyrkys), nové ikony a obrázky questů, zastavení náhledu zvuku.
