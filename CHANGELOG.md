@@ -1,6 +1,12 @@
 # Změny
 
 
+
+## 2026.12.121 (2026-12-17)
+- Animace jen vybraných končetin ve vrstvě přes chůzi: Mimikr (části těla), Klay („Body: …“), Lootr (Use animation), APGECharacter.play_layer.
+- Story: nový vzhled (břidlice + tyrkys), nové ikony a obrázky questů, zastavení náhledu zvuku.
+- Landr: obrys vybrané volby, nová horní lišta, 16 dalších ikon.
+
 ## 2026.12.120 (2026-12-17)
 - Landr: navazování a odbočky elektrického vedení, Drát k objektu, Replace (i hromadná výměna sloupů), Make building (blok → budova z Brikku), štětec Details, posun posledního objektu šipkami.
 - Náhledy materiálů jako 2D čtverec s malou kuličkou.

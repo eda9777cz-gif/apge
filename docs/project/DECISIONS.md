@@ -5618,3 +5618,29 @@ Zbývající ikony (16, `docs/LANDR_IKONY_ZBYVAJICI_GEMINI.md`): LnWorldMap, LnP
 LnSurfaceGrass/Dirt/Rock/Sand/Auto, LnForestDensity, LnGuardrail, LnLakeDraw, LnModelScene, LnModelMesh, LnSearch,
 LnRecent – v kódu napojené, do jejich nahrání se použije záložní ikona (meta `icon_fallback` / `icon_editor`).
 Bez obrázků kitu zůstává dřívější plochý vzhled. Neověřeno v GUI (v cloudu snímky všech 8 režimů OK).
+
+## ADR-514: Story – vzhled podle UI kitu (břidlice + tyrkys), nové ikony, zastavení náhledu zvuku (2026-12-17)
+
+**Rozhodnutí:** Story přešla z fialové na paletu Landru (ACCENT #4cb9ca, tmavá břidlice). `_apply_theme()` dává celé
+obrazovce téma z dílů kitu (`story/art/ui/kit` = kopie dílů Landru: tlačítka, pole, výběry, zaškrtávátka, tooltip),
+vybraná věc (režim v liště, karta questu, tlačítko) má tyrkysový obrys (`_outline_box`). Lišta režimů má nové ikony
+(StBoard, StQuests2, StDialogues2, StCharacters2, StValidate) a popisky v tooltipu; kapitoly mají nadpis s ikonou
+a tyrkysovou linkou, karty questů pořadové číslo a úchyt pro přetažení (StDrag), kroky jako zaoblené štítky.
+Náhled hudby / hlasu: tlačítko se při hraní změní na Stop (StStopSound), v horní liště se objeví „Stop sound“,
+zastaví i Esc a odchod ze Story (dřív to nešlo vypnout). Tlačítko „Stop“ u hudby (= hudba ztichne) přejmenováno na
+„No music“. Díly Story kitu (`story/art/ui/*.png`, 33 kusů) a 16 ikon nařezány z Gemini (`_drafts/sheets`); díly karet
+a bublin mají v sobě vzorové čárky, proto se zatím kreslí ploše ve stejných barvách. Neověřeno v GUI (snímky v cloudu OK).
+
+## ADR-515: Animace ve vrstvě – jen vybrané končetiny přes chůzi (Mimikr, Klay, Lootr, APGECharacter) (2026-12-17)
+
+**Rozhodnutí:** `APGECharacter.play_layer(animace, fade, speed, loop)` / `stop_layer()` / `is_layer_playing()`, signál
+`layer_finished`. Animace hraje po AnimationPlayeru (process_priority 10) jen na kostech, které má (stopy
+rotace/pozice/měřítka; pozice kořene se nebere), plynule se prolne a jednorázová se na konci sama vrátí k pohybu.
+Základ pod vrstvou se pamatuje, takže kost, kterou základní animace nehýbe, se po skončení vrátí. Jméno se hledá
+i v knihovnách (`lib/name`) a bez ohledu na velikost písmen. Klay: v animaci „Body: …“ (celé tělo / horní polovina /
+obě ruce / pravá ruka / jednotlivé části) → `anim["parts"]`; export (KlayBuilder, Mimikr MkSync) bere jen kosti
+těch částí (`KlayAnim.part_of` podle jména kosti nebo nadřazené kosti – prsty patří k ruce), náhled v Klay hýbe jen
+jimi. Mimikr: vybrané části těla + „Merge…“ vypnuté = uloží se `parts` (animace ve vrstvě). Lootr / APGEItem:
+`use_animation` (+ `use_animation_speed`) – při použití předmětu hraje postava animaci ve vrstvě (výběr z animací
+postav v otevřené scéně). Testy `tests/klay/layer_test.gd` 6/6, `mask_test.gd` (export jen RightArm/Forearm/Hand).
+Neověřeno v GUI.
