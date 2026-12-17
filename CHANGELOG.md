@@ -1,5 +1,11 @@
 # Změny
 
+
+## 2026.12.120 (2026-12-17)
+- Landr: navazování a odbočky elektrického vedení, Drát k objektu, Replace (i hromadná výměna sloupů), Make building (blok → budova z Brikku), štětec Details, posun posledního objektu šipkami.
+- Náhledy materiálů jako 2D čtverec s malou kuličkou.
+- Nový vzhled panelu Landru (tmavá břidlice + tyrkys), nové ikony, větší ikony, opravené popisky.
+
 ## 2026.12.119
 - ADR-510 Landr: nástroj Power line – elektrické sloupy a dráty; vlastní model sloupu s body Wire1, Wire2…; dráty se při posunu sloupů / bodů samy přepočítají (uzel APGEPowerLine).
 

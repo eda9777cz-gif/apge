@@ -5563,3 +5563,58 @@ propojovaly s body, které bych na modelu nastavil“ + prompty pro Gemini na ik
 **Ověření:** `tests/landr/landr_powerline_test.gd` (editor, RT_TEST): 7 sloupů na trase 3 bodů, 18 drátů, sloupy a body
 uložené se scénou, sloup na terénu, posun sloupu i bodu Wire2 přestaví dráty, vlastní model se 2 body → 6 drátů, otočení
 o 180° → stále 2 dráty na rozpětí; snímek z editoru OK. Neověřeno v GUI na Windows. Vydáno 2026.12.119.
+
+## ADR-511: Landr – navázání a odbočky vedení, drát k objektu, nahrazování objektů, budova z bloku, štětec detailů, přesné pokládání (2026-12-17)
+
+**Kontext:** Uživatel: napojovat další sloupy na položené, samostatně napojit drát z vedení na dům / objekt, lepší pokládání
+objektů a nahrazování blockoutu reálnými objekty, z bloku podle velikosti vytvořit model (dům) a blok jím nahradit,
+lepší nástroje na detaily a menší objekty, preciznost, rychlá výměna modelů vedení a obecně replace objektů.
+
+**Rozhodnutí:**
+- `APGEPowerLine`: `start_anchor` / `end_anchor` (NodePath na cizí sloup / objekt) – první / poslední „sloup“ vedení;
+  bez bodů Wire… = jeden bod (všechny dráty do něj); `replace_poles(scene)` + tlačítko v Inspectoru
+  „Replace all poles with Pole Scene“ (poloha, natočení, jména a pořadí zůstanou). Trubka drátu `add_wire_tube` sdílená.
+- Nový `APGEPowerWire` (World): drát z `from_node` do `to_node`, průhyb / tloušťka / barva, v editoru sleduje polohy.
+- Power line: přichycení ke sloupu (3 m, štítek u kurzoru). Začátek na posledním sloupu vedení → vedení se prodlouží
+  (Undo); začátek na jiném sloupu → odbočka (`start_anchor`); konec na sloupu → `end_anchor`.
+- Nástroje: **Wire to object** (Roads › Utilities, TOOL_WIRE_DROP 98): klik na sloup / bod Wire (40 px), pak na objekt →
+  Marker3D „WireAnchor“ jako dítě objektu (pohybuje se s ním) + APGEPowerWire ve skupině Utilities.
+  **Replace** (Objects, TOOL_REPLACE 95): klik na objekt (blok, sloup, položený model) → vybraný model ze seznamu na stejné
+  místo (dno a střed půdorysu); velikost Auto (blok = vepsat se zachováním poměrů, jinak ponechat) / ponechat / vepsat /
+  natáhnout; Shift = všechny stejné (stejná scéna, síť, druh bloku; u sloupu celé vedení). Výběr objektu: paprsek na sítě,
+  kořen = blok / sloup / dítě skupin Props, Blockout, Landr, Utilities nebo kořene scény (silnice a terén ne).
+  **Make building** (Blockout, TOOL_BLOCK_BUILD 96): blok → budova z Brikku (`bk_screen.building_from_box`: patra po ≈3 m,
+  místnost w × d na každém patře, okna po 2,6 m, dveře v přízemí, sedlová / plochá střecha), uloží se do res://buildings
+  a nahradí blok; Shift = všechny bloky Box / Building. Brikk obrazovka se vytvoří i bez otevření karty
+  (`APGEBrikkEditorPlugin::get_screen`). Tlačítko „Replace blocks with a model…“ → Objects › Replace.
+  **Details** (Objects, TOOL_DETAIL 99): štětec – po kapkách (počet na kapku) pokládá vybraný model na terén i objekty
+  (paprsek shora, natočení podle normály), velikost podle Scale min / max, skupina Props/Details, jedna akce Undo na tah.
+- Přesnost: Place – šipky posunou naposledy položený objekt (krok = mřížka nebo 0,1 m, Shift × 10, Alt × 0,1, ve směru
+  kamery přichyceném k osám), PgUp / PgDn výška (Undo, slučuje se). Nápověda dole podle nástroje.
+- Undo: `_ln_begin/_ln_add/_ln_remove/_ln_commit` + nové `ln_moves` (pořadí dětí – sloupy vedení).
+
+**Ověření:** `tests/landr/landr_objects_test.gd` (editor, RT_TEST): prodloužení 3 → 5 sloupů (12 drátů), odbočka ze
+středního sloupu (start_anchor, 6 drátů), blok → model (vepsáno, měřítko 3), blok Building → budova z Brikku (10,8 × 8,8 m,
+výška 9,3 m), drát ze sloupu k budově (kotva v budově), Shift nahrazení všech sloupů vedení, náhled materiálu – vše OK.
+Neověřeno v GUI na Windows.
+
+## ADR-512: Náhledy materiálů jako 2D obrázek s malou koulí (2026-12-17)
+
+**Rozhodnutí:** patch `editor/inspector/editor_preview_plugins.cpp` (apply_apge_native.py): `EditorMaterialPreviewPlugin`
+vyrenderuje materiál na čtverec přes celý náhled (quad 2,6 × 2,6 m, líc ke kameře) a do pravého dolního rohu vloží
+zmenšenou kouli (42 %) na tmavém kruhu → v Contents, FileSystemu i Inspectoru je vidět textura a zároveň je poznat,
+že jde o materiál. Platí pro všechny prostorové materiály (StandardMaterial3D, ShaderMaterial). Ověřeno testem (roh vyplněný).
+
+## ADR-513: Landr – vzhled „tmavá břidlice + tyrkys“ a jednotné ikony (2026-12-17)
+
+**Rozhodnutí:** 108 ikon Landru přegenerováno v jednom stylu (Gemini, `docs/LANDR_IKONY_GEMINI_PROMPTY.md`, nařezáno
+`cut_landr_all.py` podle `landr/icons_manifest.tsv`) + 9 ikon nových nástrojů. UI kit: uživatel zkusil cartoon kit
+(tráva/kámen/dřevo, odloženo v `_drafts/landr_ui_cartoon`) a zvolil tmavý břidlicový kit s tyrkysovou
+(`_drafts/landr_ui_kit_slate.png` → 43 dílů v `landr/art/ui`). `_style_cartoon()`: panel s pruhem hlavičky, kategorie
+i nástroje = dlaždice (vybraná svítí tyrkysově), tlačítka/výběry/pole/zaškrtávátka/přepínače z kitu, světle šedé písmo bez
+obrysu, nadpisy sekcí tyrkysově. Ikony větší (kategorie 34 px, nástroje 36 px), panel 376 px ve všech režimech, bez nástroje
+se schovají volby silnic/měst a štětec (mimo Sculpt/Paint), opravené TTR s ne-ASCII znaky (String::utf8).
+Zbývající ikony (16, `docs/LANDR_IKONY_ZBYVAJICI_GEMINI.md`): LnWorldMap, LnPanels, LnRefresh, LnAddPreset,
+LnSurfaceGrass/Dirt/Rock/Sand/Auto, LnForestDensity, LnGuardrail, LnLakeDraw, LnModelScene, LnModelMesh, LnSearch,
+LnRecent – v kódu napojené, do jejich nahrání se použije záložní ikona (meta `icon_fallback` / `icon_editor`).
+Bez obrázků kitu zůstává dřívější plochý vzhled. Neověřeno v GUI (v cloudu snímky všech 8 režimů OK).
