@@ -3,6 +3,10 @@
 
 
 
+## 2026.12.123 (2026-12-18)
+- Optimalizace (ADR-517): rychlejší start editoru (ikony z cache, bez opakovaného rozbalování nástrojů), nečinný editor nezatěžuje CPU (textová pole), méně práce za snímek v terénu (přesnější LOD), trávě, porostu, vodě, stínech, zvířatech, dopravě, HUD a inventáři.
+- Opravené rozbité znaky v textech (·, ×, –, °, m², ✓), např. „Common · Weapon“ v inventáři.
+
 ## 2026.12.122 (2026-12-17)
 - Klay: animování kostmi opraveno – přesné plynulé otáčení (bez sčítání a skoků po 22,5°), gizmo podle kosti, bílý kruh pohledu, volné otáčení, bez obrysů ploch v Animate, panel kosti (ADR-516).
 

@@ -1,7 +1,7 @@
 # APGE – příručka pro AI modely (předávací dokument)
 
 > Účel: jakýkoli model (Claude, GPT, …) po přečtení tohoto souboru hned ví, **co je APGE, co od něj uživatel chce,
-> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 2026-12-17 (ADR-516).
+> kde je kód, jak ho stavět, testovat, nasazovat a vydávat**, a může plynule navázat. Stav k 2026-12-18 (ADR-517).
 > Podrobný živý stav je v `docs/project/APGE.md` (zrcadlo hlavní dokumentace), rozhodnutí v `docs/project/DECISIONS.md`.
 
 ---
@@ -143,7 +143,9 @@ mv temp/exepartsN temp/_to_delete/
 printf '<verze>' > apge_version.txt
 ```
 
-Číslo N roste (poslední použité: 87 (PC), GitHub 2026.12.122; ADR poslední 516; před buildem vydání nastavit module/apge_release_version.gen.h).
+**Od 2026-12-18 (pokyn uživatele): nové verze jen na GitHub, APGE.exe na PC nenahrávat – aktualizuje se sám přes update.** Zdroj a docs na PC srovnat, až bude přístup.
+
+Číslo N roste (poslední použité: 87 (PC), GitHub 2026.12.123; ADR poslední 517; před buildem vydání nastavit module/apge_release_version.gen.h).
 
 ---
 
