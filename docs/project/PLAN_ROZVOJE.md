@@ -85,6 +85,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Kvalita 3D pohledů editoru oddělená od hry (Full / Balanced / Light / Potato) | ADR-573 |
 | Obrys v pixelech (Screen) a mizení obrysu do dálky (APGEStylize) | ADR-574 |
 | Sebrané předměty a schopnosti přežijí návrat do místnosti i save (2D) | ADR-575 |
+| Počítadla mincí a klíčů v HUD (2D) | ADR-576 |
 
 ---
 
