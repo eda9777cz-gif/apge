@@ -3,6 +3,12 @@
 
 
 
+## 2026.12.125 (2026-12-19)
+- Ladění a QOL (ADR-543–571): kontrola projektu a exportu, výkonový overlay F2, autosave scén, adaptivní efekty, předvolby Potato / Low, save formát 2, kontrolní bod, nepřítel, dotykové ovládání, audio eventy, APGEStylize, APGESceneLoader, dash, wall jump, pohyblivá plošina, nebezpečí a dveře do jiné scény.
+- Kvalita 3D pohledů editoru oddělená od hry (ADR-573); obrys v pixelech a fade (ADR-574).
+- 2D: paměť sebraných předmětů a save (ADR-575), počítadla v HUD (ADR-576), zamčené dveře (ADR-577), vestavěné sprity předmětů (ADR-578), Command Palette Coin / Key / Locked Door (ADR-579), spánek vzdálených nepřátel (ADR-580), levnější kreslení předmětů (ADR-581), mince v šabloně Platformer (ADR-582).
+- Ovládání: prohození kláves při konfliktu, Esc zruší (ADR-583). Ikony z Gemini (ADR-572).
+
 ## 2026.12.124 (2026-12-19)
 - 2D (ADR-518–537): APGECharacter2D (plošinovka, top-down, Grid, létání, plavání, klik), 9 šablon, uzly parallax / voda / rozhovory / střelba / předměty / životy, Pixel Studio (Make 2D Player, autotile 16 / 47, TileSet s kolizemi a stíny, UI theme, normálové mapy), 8 2D efektů v Embru, hranice kamery, Command Palette.
 - Klay Material Layers (ADR-538): vrstvy, chytré materiály, generátory masek, PBR štětec, bake do textur.

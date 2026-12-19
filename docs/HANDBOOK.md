@@ -145,7 +145,7 @@ printf '<verze>' > apge_version.txt
 
 **Od 2026-12-18 (pokyn uživatele): nové verze jen na GitHub, APGE.exe na PC nenahrávat – aktualizuje se sám přes update.** Zdroj a docs na PC srovnat, až bude přístup.
 
-Číslo N roste (poslední použité: 87 (PC), GitHub 2026.12.124; ADR poslední 542; před buildem vydání nastavit module/apge_release_version.gen.h).
+Číslo N roste (poslední použité: 87 (PC), GitHub 2026.12.125; ADR poslední 583; před buildem vydání nastavit module/apge_release_version.gen.h).
 
 ---
 
