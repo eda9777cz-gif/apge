@@ -92,6 +92,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Nepřátelé daleko od hráče spí (výkon velkých 2D levelů) | ADR-580 |
 | Levnější kreslení sběrných předmětů (sdílená textura, překreslení jen při změně) | ADR-581 |
 | Mince v šabloně Platformer 2D | ADR-582 |
+| Přemapování kláves: prohození při konfliktu, Esc = zrušit | ADR-583 |
 
 ---
 
