@@ -281,3 +281,17 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
   ovladače, dotykové ovládání, kontrola před exportem, APGEAudioEvent, varování v editoru, opravy ne-ASCII textů
   v C++ (i šablony Puzzle / Twin-stick). ADR texty: cloud `outputs/adr543_557.md`; zdroj v `opt517_sync.tgz`.
 
+- **2026-12-19 odpoledne (ADR-558–578, nevydáno, Linux testy OK, Windows build OK, neověřeno v GUI):**
+  - APGEStylize (cel / toon / low-poly / pastel / komiks) a obrys v pixelech s mizením do dálky (ADR-574);
+  - APGESceneLoader;
+  - 2D:
+    - dash, wall jump, pohyblivá plošina, bodáky a láva, dveře do jiné scény;
+    - zamčené dveře na klíč (ADR-577);
+    - sebrané předměty a schopnosti přežijí návrat do místnosti i save (ADR-575);
+    - počítadla mincí a klíčů v HUD (ADR-576);
+    - vestavěné sprity předmětů (ADR-578);
+  - kvalita 3D pohledů editoru oddělená od hry, Editor Settings `apge/editor/viewport_quality` (ADR-573);
+  - Gemini prompt 10 (ikony plošiny, nebezpečí, dveří) hotový (ADR-572).
+
+  ADR texty jsou v cloudu v `outputs/adr543_571.md` (průběžně až po ADR-578), zdroj v `opt517_sync.tgz`. Do DECISIONS.md
+  na PC se přenesou se synchronizací. Další vydání jen na pokyn uživatele.
