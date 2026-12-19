@@ -84,6 +84,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Ikony plošiny, nebezpečí a dveří (Gemini prompt 10) | ADR-572 |
 | Kvalita 3D pohledů editoru oddělená od hry (Full / Balanced / Light / Potato) | ADR-573 |
 | Obrys v pixelech (Screen) a mizení obrysu do dálky (APGEStylize) | ADR-574 |
+| Sebrané předměty a schopnosti přežijí návrat do místnosti i save (2D) | ADR-575 |
 
 ---
 
