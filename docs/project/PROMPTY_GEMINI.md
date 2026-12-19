@@ -20,6 +20,7 @@ Přehled:
 | 4 | Náhledy chytrých materiálů (8) | `klay_smart_materials.png` | Klay › Material Layers › Smart (ADR-538) | hotovo (ADR-542) |
 | 5 | Ikony nových akcí Pixel Studia (8) | `pixel_new_actions.png` | Make 2D Player, Autotile, UI theme, normálové mapy… (ADR-518–537) | hotovo (ADR-542) |
 | 6 | Náhledy 2D efektů Embru (8) | `embr_2d_presets.png` | knihovna Embru › 2D & UI (ADR-522) | hotovo (ADR-542) |
+| 9 | Ikony uzlů – doplněk 3 (3) | `icons_nodes_4.png` | styl hry (toon), zvuková událost, dotykové ovládání (ADR-554–558) | hotovo (ADR-559) |
 | 8 | Ikony uzlů – doplněk 2 (4) | `icons_nodes_3.png` | kontrolní bod, nepřítel 2D, přehled výkonu, kontrola projektu (ADR-543–551) | hotovo (ADR-552) |
 | 7 | Ikony 2D uzlů – doplněk (4) | `icons_2d_nodes_2.png` | kvalita světel, ladění F3, akční animace, eventy animace (ADR-539–541) | hotovo (ADR-542) |
 
@@ -187,4 +188,15 @@ Icons, left to right:
 2. 2D enemy – a small round slime-like creature with two eyes and a tiny angry brow, walking with a short motion line.
 3. Performance overlay – a small rectangle panel with three horizontal bars of different lengths and a tiny speedometer needle.
 4. Project check – a folder with a magnifying glass over it and a small check mark.
+```
+
+## 9. Ikony uzlů – doplněk 3 – `icons_nodes_4.png`
+
+```
+Create ONE image: an icon sprite sheet for a game engine editor, 3 icons. Layout: a perfect 3 columns × 1 row grid, 3 equal square cells, image 768×256 or larger. One icon centered in each cell with 12% padding. No grid lines, no borders, no text, no letters, no numbers, no labels. Background: one flat solid color #1E1E1E across the whole image. Style for every icon: flat, minimal, modern dark-UI icon; simple bold geometric silhouette; main shape light grey #D9DDE2 with ONE accent color #8DA5F3 (soft blue); subtle soft shading; same line weight and visual size in all cells; readable at 16×16 px.
+
+Icons, left to right:
+1. Game style (toon) – a sphere shaded in two hard bands (light and accent-colored shadow) with a thick dark outline and a small paintbrush.
+2. Audio event – a loudspeaker with sound waves and a small six-sided die in the corner.
+3. Touch controls – a phone outline with a round virtual joystick on the left and two round buttons on the right.
 ```

@@ -67,6 +67,8 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Kontrola před exportem (log exportu), opravy ne-ASCII textů v C++ | ADR-555 |
 | Zvukové události: náhoda bez opakování, variace, cooldown, limit hlasů, spuštění signálem (APGEAudioEvent) | ADR-556 |
 | Varování v editoru u nových uzlů APGE (AudioEvent, Health2D, Interactable2D, Enemy2D) | ADR-557 |
+| Styl celé hry: cel, toon, měkký toon, plochý, obrysy (APGEStylize) | ADR-558 |
+| Ikony z Gemini: styl hry, zvuková událost, dotykové ovládání | ADR-559 |
 
 ---
 
@@ -119,9 +121,9 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Import a validace velkých scén: automatické LOD, lightmap UV, kolizní síť, komprese textur, kontrola měřítka.
 
 ### 4.3 Stylizace
-- Stylization Profiles: cel shading, hand-painted, toon, outline, low-poly, clay, pastel, watercolor, comic
-  (PS1 / retro už je – Retro FX, ADR-313).
-- Toon shader: rampa světla, stínová pásma, obrysy, rim light, kombinace 2D / 3D.
+- Stylization Profiles: hand-painted, clay, watercolor (PS1 / retro už je – Retro FX, ADR-313;
+  cel, toon, měkký toon, plochý, low-poly, pastel, komiks a obrysy APGEStylize, ADR-558).
+- Toon shader: kombinace 2D / 3D (pásma, obrysy a rim light hotové, ADR-558).
 - Obrysy ruční i procedurální (tloušťka podle vzdálenosti a rozlišení).
 - Workflow s vertex colors, gradienty, ručně malovanými maskami, stylizovaná vegetace.
 - Styl pro celý projekt s přepisem na úrovni materiálu, objektu nebo kamery; nedestruktivně, bez ručních úprav shaderů.
