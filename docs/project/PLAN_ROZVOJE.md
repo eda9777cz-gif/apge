@@ -81,6 +81,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Sjíždění po zdi a odraz od zdi (2D) | ADR-569 |
 | Pohyblivá plošina 2D (APGEMovingPlatform2D) | ADR-570 |
 | Nebezpečí (bodáky, láva) a dveře do jiné scény (2D) | ADR-571 |
+| Ikony plošiny, nebezpečí a dveří (Gemini prompt 10) | ADR-572 |
 
 ---
 
