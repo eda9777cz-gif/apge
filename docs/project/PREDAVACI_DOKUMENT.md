@@ -273,4 +273,11 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
   uživatele, účty přepíná uživatel) a uloženo do `Downloads\APGE\Uzly2D|Klay|PixelStudio|Embr\`; rozřezáno skriptem
   `cut_2d_klay_gemini.py` a zapojeno (ikony tříd, karty šablon, Klay panel vrstev a náhledy Smart, menu Pixel Studia,
   náhledy Embru). Vydána verze **2026.12.124** (ADR-518–542). Na PC zatím nic (aktualizace přes Tools → Check for updates).
+- **2026-12-19 po vydání 124 (ADR-543–557, nevydáno, Linux testy OK, Windows build OK, neověřeno v GUI):**
+  APGE: Check Project (chybějící soubory + oprava přesunutých, možná nepoužité / duplicity / velké soubory),
+  autosave Pixel Studia, dotaz na neuloženou práci ve studiích při zavírání editoru, adaptivní rozpočet efektů,
+  přehled výkonu F2, předvolby Potato / Low, obnova scén po pádu editoru, Save System (inventáře, 2D hráč,
+  skupina apge_save, sloty s náhledy, záloha .bak), APGECheckpoint2D, APGEEnemy2D, priorita interakcí a výzva podle
+  ovladače, dotykové ovládání, kontrola před exportem, APGEAudioEvent, varování v editoru, opravy ne-ASCII textů
+  v C++ (i šablony Puzzle / Twin-stick). ADR texty: cloud `outputs/adr543_557.md`; zdroj v `opt517_sync.tgz`.
 

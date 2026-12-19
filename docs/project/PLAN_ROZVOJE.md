@@ -52,6 +52,21 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | 2D: měkké stíny, vypnutí stínů a rozpočet stínů (APGELightQuality2D) | ADR-540 |
 | 2D: ladicí režim fyziky F3 i v exportu (APGEDebug2D) | ADR-541 |
 | Grafika z Gemini: ikony 2D uzlů, karty šablon, Klay Material Layers, Pixel Studio, Embr 2D | ADR-542 |
+| Kontrola projektu (chybějící soubory), autosave Pixel Studia, dotaz na neuloženou práci ve studiích | ADR-543 |
+| Adaptivní rozpočet efektů (APGEQuality) | ADR-544 |
+| Přehled výkonu F2 za běhu hry (APGEPerfOverlay) | ADR-545 |
+| Předvolby kvality Potato a Low | ADR-546 |
+| Obnova scén po pádu editoru (autosave kopií, dialog Recover scenes) | ADR-547 |
+| Kontrola assetů: možná nepoužité, duplicity, velké soubory | ADR-548 |
+| Save System: inventáře, 2D hráč, skupina apge_save, list_saves / delete_save, náhledy | ADR-549 |
+| 2D kontrolní body a obnova hráče (APGECheckpoint2D) | ADR-550 |
+| 2D nepřítel bez skriptu: hlídka, pronásledování, létání, zašlápnutí (APGEEnemy2D) | ADR-551 |
+| Ikony z Gemini: kontrolní bod, nepřítel, přehled výkonu | ADR-552 |
+| Interakce 2D: priorita, výzva podle ovladače | ADR-553 |
+| Dotykové ovládání pro mobil (APGETouchControls) | ADR-554 |
+| Kontrola před exportem (log exportu), opravy ne-ASCII textů v C++ | ADR-555 |
+| Zvukové události: náhoda bez opakování, variace, cooldown, limit hlasů, spuštění signálem (APGEAudioEvent) | ADR-556 |
+| Varování v editoru u nových uzlů APGE (AudioEvent, Health2D, Interactable2D, Enemy2D) | ADR-557 |
 
 ---
 
@@ -80,7 +95,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 ## 3. Jednotné nástroje 2D / 3D
 
 - Content Browser: tagy, licence, přehled závislostí (kdo soubor používá), bezpečné přejmenování a přesun, kontrola
-  chybějících souborů. Náhledy, kolekce a oblíbené už existují (ADR-375).
+  chybějících souborů (hotovo: APGE: Check Project, ADR-543). Náhledy, kolekce a oblíbené už existují (ADR-375).
 - Jednotný import, přejmenování, přesun, duplikování a verzování assetů.
 - Stejné ovládání ve všech studiích (výběr, transformace, undo / redo, hledání, kontextové nabídky) – projít a sjednotit
   rozdíly mezi Tinkt, Pixel Studio, Klay, Brikk, Mattr, Landr, Lootr.
@@ -90,12 +105,9 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 ## 4. 3D grafika
 
 ### 4.1 Škálování a profily
-- Doplnit předvolby o Potato / Low (dnes Performance / Balanced / Realistic / Cinematic, ADR-277) s jasným popisem, co
-  každá nastaví (stíny, GI, odrazy, volumetrika, LOD, post-process).
 - Oddělit kvalitu editoru od kvality běžící hry.
-- FSR a další upscaling podle platformy; zobrazit render scale a skutečné rozlišení.
-- Adaptivní rozpočet GPU (při poklesu FPS ubírat méně důležité efekty), jde vypnout.
-- Profiler renderingu: GPU / CPU frame time, draw calls, overdraw, VRAM, světla, shadow casters, GI, streaming.
+- FSR a další upscaling podle platformy (render scale a skutečné rozlišení ukazuje přehled F2, ADR-545/546).
+- Profiler renderingu: overdraw, světla, shadow casters, GI, streaming (přehled F2 s FPS, CPU/GPU, draw calls a VRAM hotový, ADR-545).
 - Benchmarkové scény: město, interiér, voda, hustá vegetace, otevřený svět, 2D scéna (dnes je projekt
   `apge_benchmark` s lesem, ADR-233, 239, 244).
 
@@ -142,23 +154,23 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 ## 7. Hratelnost bez programování
 
 - Visual Scripting / Node Graph pro běžné události: vstup, podmínka, proměnná, signál, interakce, animace, zvuk, UI.
-- Prefabs / komponenty: checkpoint, zbraň, zdraví, nepřítel (hráč, NPC, interakce, dveře s teleportem, pickup,
+- Prefabs / komponenty: zbraň (2D checkpoint ADR-550, nepřítel ADR-551, zdraví ADR-534) (hráč, NPC, interakce, dveře s teleportem, pickup,
   inventář a dialog už existují).
 - Gameplay Framework jako volitelné balíčky: mapování vstupu, nastavení, checkpointy – napojit na existující inventář
   (Lootr) a questy (Story).
 - AI editor: behavior tree / state machine, navigace, vnímání, hluk, patrol, cover, skupiny, debug pohled
   (dnes NPC s hlídkou a sledováním, zvířata Food Chain).
 - Multiplayer: lobby, server browser, autorita, replikace animací, test více instancí (uzly APGENetwork* už jsou).
-- Save System: sloty, autosave, migrace verzí, zálohy a napojení na questy a inventář (dnes `APGEStory.save_game`,
-  `APGEInventory.to_dict` zvlášť).
-- Interakce: priorita, ikona ovládání, dotykové ovládání (klávesnice a gamepad už fungují).
+- Save System: migrace verzí a zálohy (jeden save pro příběh, inventáře, 2D hráče a vlastní uzly `apge_save`,
+  seznam slotů s náhledy hotový, ADR-549).
+- Interakce: hotovo – priorita a výzva podle ovladače (2D, ADR-553), dotykové ovládání (ADR-554).
 - Všechny systémy bez kódu mají tlačítko Open script / Advanced.
 
 ## 8. Zvuk a hudba
 
 - Audio Studio: přehledné sběrnice, mixážní pult, efekty, snapshoty, náhled.
 - Occlusion a automatické přechody interiér / exteriér ověřit a doplnit (zóny a portály jsou, ADR-283).
-- Audio events: náhodný výběr, variace, cooldown, vrstvy.
+- Audio events: vrstvy (náhodný výběr, variace, cooldown, limit hlasů a spuštění signálem hotové, ADR-556).
 - Synchronizace zvuku s animací, cutscénou, questem a herní událostí.
 - Optimalizace: streaming hudby, komprese, limit hlasů, diagnostika.
 
@@ -189,7 +201,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Náhledy zvuků, animací, scén a fontů (textury a modely už jsou) – generování na pozadí s cache.
 - Asset dependency viewer, bezpečné přejmenování a přesun.
 - Import presets pro FBX, glTF, OBJ, SVG, PNG, audio, fonty, Aseprite.
-- Kontroly: velikost textur, nekomprimované assety, duplicity, chybějící a nepoužité soubory.
+- Kontroly: rozměry textur, nekomprimované assety (chybějící odkazy ADR-543; nepoužité, duplicity a velké soubory ADR-548 hotové).
 - Filtry podle rozměru, polygonů, velikosti a licence.
 - Projektový dashboard: poslední scény, nedávné assety, chyby, build profil, výkon.
 
@@ -201,7 +213,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Asynchronní import a načítání s průběhem, zrušením a bezpečným návratem po chybě.
 - Shader cache a předkompilace pro cílovou platformu (méně trhání při prvním efektu).
 - Automatické testy: regrese, ukládání / načítání, import / export, starší projekty, základní interakce v UI.
-- Crash recovery: autosave editoru, obnovení scén, záloha před migrací, srozumitelný crash report.
+- Crash recovery: záloha před migrací, srozumitelný crash report (autosave a obnova scén ADR-547, autosave studií ADR-543 hotové).
 - Výkonnostní rozpočty pro každou funkci.
 - Reprezentativní projekty: malá 2D hra, stylizovaná 3D hra, realistický interiér, velký otevřený svět.
 
@@ -210,7 +222,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 
 - Export wizard: Windows, Linux, macOS, Android, iOS, Web (podle reálné podpory).
 - Build profily Development / Debug / Release / Distribution (ikony, název, splash, verze).
-- Kontrola před exportem: chybějící pluginy, assety, oprávnění, rozlišení, nastavení platformy.
+- Kontrola před exportem: chybějící pluginy, oprávnění, rozlišení, nastavení platformy (chybějící soubory, hlavní scéna a velké soubory v logu exportu hotové, ADR-555).
 - Dedikovaný server build pro multiplayer, oddělené asset bundly.
 - Menší balíčky: komprese textur podle GPU, streamované balíčky obsahu.
 - Exportní log s vysvětlením chyb a doporučenou opravou.

@@ -20,6 +20,7 @@ Přehled:
 | 4 | Náhledy chytrých materiálů (8) | `klay_smart_materials.png` | Klay › Material Layers › Smart (ADR-538) | hotovo (ADR-542) |
 | 5 | Ikony nových akcí Pixel Studia (8) | `pixel_new_actions.png` | Make 2D Player, Autotile, UI theme, normálové mapy… (ADR-518–537) | hotovo (ADR-542) |
 | 6 | Náhledy 2D efektů Embru (8) | `embr_2d_presets.png` | knihovna Embru › 2D & UI (ADR-522) | hotovo (ADR-542) |
+| 8 | Ikony uzlů – doplněk 2 (4) | `icons_nodes_3.png` | kontrolní bod, nepřítel 2D, přehled výkonu, kontrola projektu (ADR-543–551) | hotovo (ADR-552) |
 | 7 | Ikony 2D uzlů – doplněk (4) | `icons_2d_nodes_2.png` | kvalita světel, ladění F3, akční animace, eventy animace (ADR-539–541) | hotovo (ADR-542) |
 
 ---
@@ -174,4 +175,16 @@ Icons, left to right:
 2. 2D physics debug view – a rectangle outline and a capsule outline drawn with thin dashed lines, one straight ray line ending in a small dot.
 3. Action animation – a small side-view figure in a sword-swing pose with a curved swoosh arc.
 4. Animation event – a horizontal film strip of four frames with a small lightning-bolt marker above the third frame.
+```
+
+## 8. Ikony uzlů – doplněk 2 – `icons_nodes_3.png`
+
+```
+Create ONE image: an icon sprite sheet for a game engine editor, 4 icons. Layout: a perfect 4 columns × 1 row grid, 4 equal square cells, image 1024×256 or larger. One icon centered in each cell with 12% padding. No grid lines, no borders, no text, no letters, no numbers, no labels. Background: one flat solid color #1E1E1E across the whole image. Style for every icon: flat, minimal, modern dark-UI icon; simple bold geometric silhouette; main shape light grey #D9DDE2 with ONE accent color #8DA5F3 (soft blue); subtle soft shading; same line weight and visual size in all cells; readable at 16×16 px.
+
+Icons, left to right:
+1. Checkpoint – a small flag on a pole standing on a short ground line, the flag in the accent color.
+2. 2D enemy – a small round slime-like creature with two eyes and a tiny angry brow, walking with a short motion line.
+3. Performance overlay – a small rectangle panel with three horizontal bars of different lengths and a tiny speedometer needle.
+4. Project check – a folder with a magnifying glass over it and a small check mark.
 ```
