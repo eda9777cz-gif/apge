@@ -191,6 +191,10 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
   zálohy .bak (ADR-549), migrace verzí a pravidelný autosave (ADR-561).
 - Interakce: hotovo – priorita a výzva podle ovladače (2D, ADR-553), dotykové ovládání (ADR-554).
 - Všechny systémy bez kódu mají tlačítko Open script / Advanced.
+- **Provoz a obyvatelé města (APGE City)** – kompletní návrh v `NAVRH_Provoz_NPC.md` (2026-12-19, schválené
+  zadání: malé měřítko 50 chodců + 20 aut, interiéry jen jako data, semafory / přechody / parkování / MHD,
+  reakce a zločin, multiplayer se serverem jako autoritou, postavy z Persony). Fáze C0–C14 podle oddílu 18,
+  začít C0. Nic z toho zatím není naprogramované.
 
 ## 8. Zvuk a hudba
 

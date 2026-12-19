@@ -296,3 +296,7 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
 
   ADR texty jsou v cloudu v `outputs/adr543_571.md` (průběžně až po ADR-583), zdroj v `opt517_sync.tgz`. Do DECISIONS.md
   na PC se přenesou se synchronizací. Vydáno jako GitHub 2026.12.125 (na PC nenasazeno – uživatel aktualizuje sám přes Check for updates). Další vydání jen na pokyn uživatele.
+- **2026-12-19 večer – návrh APGE City (provoz a obyvatelé):** `docs/project/NAVRH_Provoz_NPC.md`. Zadání uživatele:
+  malé měřítko (50 chodců + 20 aut), NPC v budovách jen jako data, v1 semafory / přechody / parkování / MHD a reakce
+  na zločin, multiplayer (server je autorita), postavy z Persony (8 archetypů × 3 varianty). Další model začne
+  fází C0 (oddíl 18). Otevřené otázky pro uživatele jsou v oddílu 20 a nebrání začít C0–C6. Kód zatím žádný.
