@@ -89,6 +89,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Zamčené dveře na klíč (2D) | ADR-577 |
 | Vestavěné pixelové sprity sběrných předmětů (mince, klíč, srdce, drahokam) | ADR-578 |
 | Command Palette: Add Coin / Key / Locked Door 2D | ADR-579 |
+| Nepřátelé daleko od hráče spí (výkon velkých 2D levelů) | ADR-580 |
 
 ---
 
