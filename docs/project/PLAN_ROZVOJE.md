@@ -83,6 +83,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Nebezpečí (bodáky, láva) a dveře do jiné scény (2D) | ADR-571 |
 | Ikony plošiny, nebezpečí a dveří (Gemini prompt 10) | ADR-572 |
 | Kvalita 3D pohledů editoru oddělená od hry (Full / Balanced / Light / Potato) | ADR-573 |
+| Obrys v pixelech (Screen) a mizení obrysu do dálky (APGEStylize) | ADR-574 |
 
 ---
 
@@ -138,7 +139,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Stylization Profiles: hand-painted, clay, watercolor (PS1 / retro už je – Retro FX, ADR-313;
   cel, toon, měkký toon, plochý, low-poly, pastel, komiks a obrysy APGEStylize, ADR-558).
 - Toon shader: kombinace 2D / 3D (pásma, obrysy a rim light hotové, ADR-558).
-- Obrysy ruční i procedurální (tloušťka podle vzdálenosti a rozlišení).
+- Obrysy ruční (tloušťka podle vzdálenosti a rozlišení hotová, ADR-574; zbývá ručně malovaná maska obrysu).
 - Workflow s vertex colors, gradienty, ručně malovanými maskami, stylizovaná vegetace.
 - Styl pro celý projekt s přepisem na úrovni materiálu, objektu nebo kamery; nedestruktivně, bez ručních úprav shaderů.
 
