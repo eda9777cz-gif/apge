@@ -77,6 +77,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Šablona Platformer 2D: nepřítel, kontrolní bod, životy | ADR-565 |
 | Command Palette: rychlé přidání uzlů APGE | ADR-566 |
 | Otřes kamery při zásahu, barvy vrcholů v APGEStylize | ADR-567 |
+| Úskok (dash) pro 2D postavu | ADR-568 |
 
 ---
 
