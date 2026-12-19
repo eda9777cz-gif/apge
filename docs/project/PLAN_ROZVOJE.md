@@ -73,6 +73,8 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Save System: migrace verzí (save_loading), pravidelný autosave | ADR-561 |
 | Načítání scény na pozadí s obrazovkou průběhu (APGESceneLoader) | ADR-562 |
 | Kontrola PBR hodnot materiálů (Check Project) | ADR-563 |
+| Střílející 2D nepřítel; kontrola ikony a verze před exportem | ADR-564 |
+| Šablona Platformer 2D: nepřítel, kontrolní bod, životy | ADR-565 |
 
 ---
 
