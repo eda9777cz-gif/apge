@@ -87,6 +87,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Sebrané předměty a schopnosti přežijí návrat do místnosti i save (2D) | ADR-575 |
 | Počítadla mincí a klíčů v HUD (2D) | ADR-576 |
 | Zamčené dveře na klíč (2D) | ADR-577 |
+| Vestavěné pixelové sprity sběrných předmětů (mince, klíč, srdce, drahokam) | ADR-578 |
 
 ---
 
