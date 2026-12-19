@@ -82,6 +82,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Pohyblivá plošina 2D (APGEMovingPlatform2D) | ADR-570 |
 | Nebezpečí (bodáky, láva) a dveře do jiné scény (2D) | ADR-571 |
 | Ikony plošiny, nebezpečí a dveří (Gemini prompt 10) | ADR-572 |
+| Kvalita 3D pohledů editoru oddělená od hry (Full / Balanced / Light / Potato) | ADR-573 |
 
 ---
 
@@ -120,7 +121,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 ## 4. 3D grafika
 
 ### 4.1 Škálování a profily
-- Oddělit kvalitu editoru od kvality běžící hry.
+- Oddělit kvalitu editoru od kvality běžící hry: hotovo pro 3D pohledy (ADR-573); zbývá 2D canvas a náhledy studií.
 - FSR a další upscaling podle platformy (render scale a skutečné rozlišení ukazuje přehled F2, ADR-545/546).
 - Profiler renderingu: overdraw, světla, shadow casters, GI, streaming (přehled F2 s FPS, CPU/GPU, draw calls a VRAM hotový, ADR-545).
 - Benchmarkové scény: město, interiér, voda, hustá vegetace, otevřený svět, 2D scéna (dnes je projekt
