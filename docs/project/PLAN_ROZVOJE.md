@@ -79,6 +79,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Otřes kamery při zásahu, barvy vrcholů v APGEStylize | ADR-567 |
 | Úskok (dash) pro 2D postavu | ADR-568 |
 | Sjíždění po zdi a odraz od zdi (2D) | ADR-569 |
+| Pohyblivá plošina 2D (APGEMovingPlatform2D) | ADR-570 |
 
 ---
 
