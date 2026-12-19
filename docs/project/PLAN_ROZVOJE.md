@@ -69,6 +69,7 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Varování v editoru u nových uzlů APGE (AudioEvent, Health2D, Interactable2D, Enemy2D) | ADR-557 |
 | Styl celé hry: cel, toon, měkký toon, plochý, obrysy (APGEStylize) | ADR-558 |
 | Ikony z Gemini: styl hry, zvuková událost, dotykové ovládání | ADR-559 |
+| Třídní reference (F1) pro nové uzly APGE | ADR-560 |
 
 ---
 
@@ -191,7 +192,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Průvodce prvním spuštěním: projekt, 2D / 3D šablona, import, scéna, spuštění hry.
 - Interaktivní tutoriály v editoru (přeskočit, zopakovat, vypnout).
 - Command Palette: bezpečné návrhy v příkazovém řádku (paleta Ctrl+Shift+P se studii APGE je hotová, ADR-520; řádek ve spodní liště ADR-374).
-- Kontextová nápověda u důležitých vlastností: co dělá, kdy ji použít, dopad na výkon.
+- Kontextová nápověda u důležitých vlastností: dopad na výkon (popisy v nápovědě F1 pro nové uzly 2D a hratelnosti hotové, ADR-560).
 - Uložené layouty editoru (2D, 3D, animace, terén, skriptování, malé displeje).
 - Přístupnost editoru i her: škálování, kontrast, barvoslepé režimy, ovládání klávesnicí, gamepadem a tabletem
   (UI Theme pro hry už má přístupnost, ADR-364).
