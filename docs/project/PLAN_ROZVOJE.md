@@ -75,6 +75,8 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Kontrola PBR hodnot materiálů (Check Project) | ADR-563 |
 | Střílející 2D nepřítel; kontrola ikony a verze před exportem | ADR-564 |
 | Šablona Platformer 2D: nepřítel, kontrolní bod, životy | ADR-565 |
+| Command Palette: rychlé přidání uzlů APGE | ADR-566 |
+| Otřes kamery při zásahu, barvy vrcholů v APGEStylize | ADR-567 |
 
 ---
 
