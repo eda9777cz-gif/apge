@@ -30,6 +30,8 @@ Pro dalšího agenta, který projekt zná. Tento dokument tě uvede do děje: co
 - Neobcházet zamítnutí nástrojů.
 - Grafiku dělá uživatel v Gemini: ty napíšeš prompty (každý obrázek jako samostatný prompt – uživatel je tak chce),
   on uloží obrázky do `Downloads\APGE\<Nástroj>\` a ty je rozřežeš skriptem `cut_<nástroj>_gemini.py`.
+- **Seznam promptů pro Gemini** (grafika a ikony nových nástrojů, stav čeká / hotovo): [`PROMPTY_GEMINI.md`](PROMPTY_GEMINI.md).
+  Při každé nové funkci, která potřebuje grafiku, sem přidej prompt a řádek do přehledu.
 
 ## 3. Jak se pracuje (cloud + PC)
 
@@ -248,3 +250,27 @@ Vestavěně: skill `explain-usage` (rozpis tokenů sezení).
 - ADR-510 (vydáno 2026.12.119): Landr – elektrické vedení (`APGEPowerLine`, TOOL_POWER_LINE 94). Prompty ikon `docs/LANDR_POWERLINE_GEMINI_PROMPTY.md` (4. ikona LnWirePoints zatím chybí). Test `tests/landr/landr_powerline_test.gd`. Neověřeno v GUI.
 - ADR-511–513 (vydáno 2026.12.120): Landr – vedení navazuje na sloupy / odbočky, Drát k objektu (APGEPowerWire), Replace, Make building (Brikk `building_from_box`), Details, šipky = posun posledního objektu; náhled materiálu 2D + kulička; vzhled panelu podle břidlicového UI kitu, 108+9 ikon. Další: 16 ikon (prompt v docs/LANDR_IKONY_ZBYVAJICI_GEMINI.md, kód je napojený), pak Story UI (prompty + UX, stop přehrávání zvuku), pak Klay. Neověřeno v GUI.
 - ADR-514–515 (vydáno 2026.12.121): Story vzhled (kit 2 `story/art/ui/kit2`, ikony, obrázky šablon q_wait/q_cutscene), stop náhledu zvuku; vrstvené animace (`APGECharacter.play_layer`, Klay `anim["parts"]` + ikony Bp*, Mimikr dlaždice částí těla, Lootr `use_animation`). Testy `tests/klay/layer_test.gd`, `mask_test.gd`. Rozpracováno: nahrávání cutscén z hraní (pohyb hráče + kamera FPP, úprava rychlosti a vyhlazení), pak Klay (volný posun, pózování jen kostmi, skupiny, pravé tlačítko, škálování jako Blender).
+
+## Dodatek 2026-12-18 (ADR-517 – ADR-538, cloud, PC vypnuté)
+
+- Vydáno **2026.12.123** (ADR-517 optimalizace + oprava UTF-8 textů). Další verze **2026.12.124** jen na pokyn uživatele;
+  návrh poznámek a ADR-518–538 jsou v cloudu (`/mnt/user-data/outputs`), zdroj v synchronizačním balíčku `opt517_sync.tgz`
+  – na PC zatím **nic** (uživatel: aktualizace jen přes GitHub, APGE.exe na PC nepřepisovat).
+- 2D (ADR-518–537): APGECharacter2D (plošinovka, top-down, Grid, létání, plavání, klikání, hranice kamery), uzly
+  APGEParallaxBackground, APGEWater2D, APGEInteractable2D, APGEShooter2D, APGEPickup2D, APGEHealth2D, APGEPixelPerfect;
+  9 šablon ve správci projektů; Pixel Studio: Make 2D Player, autotile (16 / 47 s rohy, varianty), TileSet s kolizemi,
+  plošinami, terénem a stíny, UI theme z slices, normálové mapy; Embr 8 2D efektů; Command Palette se studii.
+- **Klay – Material Layers (ADR-538)**: vrstvy malování (Základ, malovací, výplňové), chytré materiály (8 vlastních
+  předloh APGE), masky z generátorů (hrany, dutiny/AO, horní plochy, spodek, šum) + malovaná maska, materiálový štětec
+  (barva + roughness + metallic + glow), výsledek se vždy zapéká do atlasu (export .glb beze změny). Při změně UV se
+  vrstvy samy zapečou. Neověřeno v GUI na Windows.
+- Grafika pro všechno výše: prompty v [`PROMPTY_GEMINI.md`](PROMPTY_GEMINI.md) (6 obrázků, čekají na vygenerování).
+- **2026-12-19 (ADR-539–541, 2D):** akční animace a eventy v animaci postavy; `APGELightQuality2D` (měkké stíny,
+  vypnutí, rozpočet stínů); `APGEDebug2D` (F3 ladění kolizí a paprsků i v exportu). Linux testy prošly, Windows build OK,
+  neověřeno v GUI. Ikony: prompt 7 v `PROMPTY_GEMINI.md`. Testy s myší/klávesnicí spouštěj s `--path` na projekt
+  (bez něj vstup zachytí správce projektů).
+- **2026-12-19 (ADR-542, vydáno 2026.12.124):** všech 7 obrázků z `PROMPTY_GEMINI.md` vygenerováno v Gemini (Chrome
+  uživatele, účty přepíná uživatel) a uloženo do `Downloads\APGE\Uzly2D|Klay|PixelStudio|Embr\`; rozřezáno skriptem
+  `cut_2d_klay_gemini.py` a zapojeno (ikony tříd, karty šablon, Klay panel vrstev a náhledy Smart, menu Pixel Studia,
+  náhledy Embru). Vydána verze **2026.12.124** (ADR-518–542). Na PC zatím nic (aktualizace přes Tools → Check for updates).
+

@@ -3,6 +3,12 @@
 
 
 
+## 2026.12.124 (2026-12-19)
+- 2D (ADR-518–537): APGECharacter2D (plošinovka, top-down, Grid, létání, plavání, klik), 9 šablon, uzly parallax / voda / rozhovory / střelba / předměty / životy, Pixel Studio (Make 2D Player, autotile 16 / 47, TileSet s kolizemi a stíny, UI theme, normálové mapy), 8 2D efektů v Embru, hranice kamery, Command Palette.
+- Klay Material Layers (ADR-538): vrstvy, chytré materiály, generátory masek, PBR štětec, bake do textur.
+- 2D akční animace a eventy (ADR-539), měkké stíny a rozpočet stínů APGELightQuality2D (ADR-540), ladění fyziky F3 APGEDebug2D (ADR-541).
+- Grafika z Gemini (ADR-542): ikony 2D uzlů, karty šablon, ikony a náhledy Material Layers, ikony Pixel Studia, náhledy 2D efektů.
+
 ## 2026.12.123 (2026-12-18)
 - Optimalizace (ADR-517): rychlejší start editoru (ikony z cache, bez opakovaného rozbalování nástrojů), nečinný editor nezatěžuje CPU (textová pole), méně práce za snímek v terénu (přesnější LOD), trávě, porostu, vodě, stínech, zvířatech, dopravě, HUD a inventáři.
 - Opravené rozbité znaky v textech (·, ×, –, °, m², ✓), např. „Common · Weapon“ v inventáři.

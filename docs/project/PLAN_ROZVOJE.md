@@ -1,7 +1,7 @@
 # APGE – plán rozvoje (zbývající body)
 
 Zdroj: dokument uživatele „APGE – Rozšířený plán rozvoje enginu“ (verze 9. 12. 2026, `Downloads\APGE_Rozsireny_plan_rozvoje_UI_stylizace.docx`).
-Upraveno 12. 12. 2026 (po ADR-458, vydání 2026.12.101): **odstraněno vše, co je hotové**. U bodů, které jsou hotové
+Upraveno 18. 12. 2026 (po ADR-518): **odstraněno vše, co je hotové**. U bodů, které jsou hotové
 jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 
 > **Hlavní princip:** APGE má zůstat rozšířeným Godotem, ne nepřehledným balíkem izolovaných funkcí. Každý nový systém
@@ -27,6 +27,31 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Multiplayerové uzly (synchronizace, spawn, menu, události) | ADR-282, 310 |
 | Velké soubory vydání po částech | ADR-440 |
 | Ambientní zvukové zóny s plynulým přechodem (APGEAmbientZone), Landr Blockout (rychlé vyblokování levelu) | ADR-489, 491, 497 |
+| 2D hráč (plošinovka, top-down) bez kódu, pixel-perfect nastavení projektu, šablony Platformer 2D a Top-down 2D, hráč ze spritu Pixel Studia | ADR-518 |
+| Parallax / vrstvené pozadí jedním uzlem (APGEParallaxBackground) | ADR-519 |
+| Studia APGE a akce v Command Palette (Ctrl+Shift+P) | ADR-520 |
+| TileSet z Pixel Studia s kolizemi a one-way plošinami (vrstva 2 = plošiny) | ADR-521 |
+| Embr: 8 hotových 2D efektů (prach, jiskry, výbuch, kouř, počasí, level up) | ADR-522 |
+| 2D pohyb klikáním myši (top-down, RPG, point-and-click) | ADR-523 |
+| Autotile z jedné dlaždice (Pixel Studio → TileSet s terénem) | ADR-524 |
+| Stíny 2D světel od dlaždic (occludery z Pixel Studia) | ADR-525 |
+| 2D plavání (APGEWater2D) a létání, kamera bez chvění | ADR-526 |
+| Rozhovory ve 2D (APGEInteractable2D) a šablona RPG 2D | ADR-527 |
+| Point-and-click: klik na objekt → hráč dojde a interaguje (šablona RPG 2D) | ADR-528 |
+| Střelba ve 2D (APGEShooter2D) a šablona Twin-stick 2D | ADR-529 |
+| Pohyb po polích (Grid) s posouváním beden, šablona Puzzle 2D | ADR-530 |
+| Sběrné předměty a schopnosti (APGEPickup2D), šablona Metroidvania 2D | ADR-531 |
+| Šablona Isometric 2D (izometrický TileSet, Y-sort) | ADR-532 |
+| Hranice 2D kamery automaticky podle levelu | ADR-533 |
+| Životy, zranění a srdíčka ve 2D (APGEHealth2D) | ADR-534 |
+| UI theme z pixel artu (9-slice ze slices Pixel Studia) | ADR-535 |
+| Normálové mapy z Pixel Studia pro 2D světla | ADR-536 |
+| Autotile s rohy (47 dlaždic, Match Corners and Sides) | ADR-537 |
+| Klay Material Layers: vrstvy, chytré materiály, generátory masek, PBR štětec, bake do textur | ADR-538 |
+| 2D: akční animace (play_action) a eventy v animaci (kroky, zásah) | ADR-539 |
+| 2D: měkké stíny, vypnutí stínů a rozpočet stínů (APGELightQuality2D) | ADR-540 |
+| 2D: ladicí režim fyziky F3 i v exportu (APGEDebug2D) | ADR-541 |
+| Grafika z Gemini: ikony 2D uzlů, karty šablon, Klay Material Layers, Pixel Studio, Embr 2D | ADR-542 |
 
 ---
 
@@ -44,18 +69,13 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a import Aseprite / sprite sheetů
 (ADR-379–384). Chybí propojení do uceleného 2D workflow.
 
-- 2D projektové šablony: Platformer, Top-down, Twin-stick, Metroidvania, Puzzle, RPG, Point-and-click, Isometric, Pixel-art.
-- 2D viewport: mřížka, snap, vodítka, vrstvy, parallax, kamera, oblasti, vizuální ladění kolizí.
-- Tilemap Studio: autotiling, terrain sets, pravidla sousednosti, náhodné varianty, wang tiles, víc vrstev, okamžitý
-  náhled. Navázat na tilemapy Pixel Studia (ADR-381) a TileMap z Godotu.
-- 2D animace: animation tree / state machine, blendování, eventy v animaci, náhled přímo ve scéně.
-- 2D světla a stíny: normálové mapy, occludery, měkké stíny, volumetrické efekty, vypínání náročných efektů.
-- 2D fyzika a kolize: editor tvarů, polygonové kolize, one-way platformy, vizualizace raycastů, ladicí režim.
-- Parallax a vrstvené pozadí (rychlost, hloubka, nekonečné opakování) jednoduše nastavitelné.
-- Pixel-perfect režim hry: integer scaling, stabilní kamera, správné filtrování, pixel snap, kontrola rozmazání.
-- 2D částice a VFX: hotové předlohy v Embru (dnes hlavně 3D), editace v náhledu, export do scény.
-- Propojení Pixel Studia s animacemi, tilemapami, UI a atlasy bez ručního převádění souborů.
-- Jednoduchý pohyb hráče pro 2D (platformer, top-down) a létání – 3D FPP / TPP už existuje (APGECharacter).
+- 2D viewport: mřížka, snap, vodítka, vrstvy, oblasti, vizuální ladění kolizí (parallax ADR-519 a hranice kamery ADR-533 hotové).
+- Tilemap Studio: wang tiles, víc vrstev, okamžitý náhled. Autotile z jedné dlaždice (strany i 47 s rohy) s náhodnými
+  variantami, kolize a stíny z Pixel Studia jsou hotové (ADR-521, 524, 525, 537).
+- 2D animace: blendování, náhled přímo ve scéně (akční animace a eventy v animaci hotové, ADR-539).
+- 2D světla a stíny: volumetrické efekty (occludery dlaždic ADR-525, normálové mapy ADR-536, měkké stíny a rozpočet stínů ADR-540 hotové).
+- 2D fyzika a kolize: editor tvarů, polygonové kolize (one-way plošiny ADR-521 a ladicí režim F3 s paprsky ADR-541 hotové).
+- Propojení Pixel Studia s atlasy (animace ADR-518, tilemapy ADR-521/524/525 a UI ADR-535 hotové).
 
 ## 3. Jednotné nástroje 2D / 3D
 
@@ -156,7 +176,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Každé studio: základní volby nahoře, pokročilé sbalené, hledání, krátké vysvětlení.
 - Průvodce prvním spuštěním: projekt, 2D / 3D šablona, import, scéna, spuštění hry.
 - Interaktivní tutoriály v editoru (přeskočit, zopakovat, vypnout).
-- Command Palette pro vyhledání libovolné akce (příkazový řádek ve spodní liště už je, ADR-374) a bezpečné návrhy.
+- Command Palette: bezpečné návrhy v příkazovém řádku (paleta Ctrl+Shift+P se studii APGE je hotová, ADR-520; řádek ve spodní liště ADR-374).
 - Kontextová nápověda u důležitých vlastností: co dělá, kdy ji použít, dopad na výkon.
 - Uložené layouty editoru (2D, 3D, animace, terén, skriptování, malé displeje).
 - Přístupnost editoru i her: škálování, kontrast, barvoslepé režimy, ovládání klávesnicí, gamepadem a tabletem
