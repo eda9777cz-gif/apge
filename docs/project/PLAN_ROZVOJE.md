@@ -70,6 +70,9 @@ jen zčásti, je napsáno, co už existuje (s číslem ADR) a co zbývá.
 | Styl celé hry: cel, toon, měkký toon, plochý, obrysy (APGEStylize) | ADR-558 |
 | Ikony z Gemini: styl hry, zvuková událost, dotykové ovládání | ADR-559 |
 | Třídní reference (F1) pro nové uzly APGE | ADR-560 |
+| Save System: migrace verzí (save_loading), pravidelný autosave | ADR-561 |
+| Načítání scény na pozadí s obrazovkou průběhu (APGESceneLoader) | ADR-562 |
+| Kontrola PBR hodnot materiálů (Check Project) | ADR-563 |
 
 ---
 
@@ -115,7 +118,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
   `apge_benchmark` s lesem, ADR-233, 239, 244).
 
 ### 4.2 Fotorealismus
-- PBR kontrola: barevná správa, HDR, tone mapping, expozice, kontrola fyzikálně správných hodnot materiálů.
+- PBR kontrola: barevná správa, HDR, tone mapping, expozice (kontrola hodnot materiálů hotová, ADR-563).
 - Kvalitnější TAA / upscaling, denoising RT, stabilita odrazů a stínů v pohybu.
 - Pokročilý materiálový editor v Mattru: vrstvení, masky, procedurální uzly, triplanar, displacement, detail maps,
   náhled pod různým osvětlením.
@@ -164,8 +167,8 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - AI editor: behavior tree / state machine, navigace, vnímání, hluk, patrol, cover, skupiny, debug pohled
   (dnes NPC s hlídkou a sledováním, zvířata Food Chain).
 - Multiplayer: lobby, server browser, autorita, replikace animací, test více instancí (uzly APGENetwork* už jsou).
-- Save System: migrace verzí a zálohy (jeden save pro příběh, inventáře, 2D hráče a vlastní uzly `apge_save`,
-  seznam slotů s náhledy hotový, ADR-549).
+- Save System: hotovo – jeden save pro příběh, inventáře, 2D hráče a vlastní uzly `apge_save`, sloty s náhledy,
+  zálohy .bak (ADR-549), migrace verzí a pravidelný autosave (ADR-561).
 - Interakce: hotovo – priorita a výzva podle ovladače (2D, ADR-553), dotykové ovládání (ADR-554).
 - Všechny systémy bez kódu mají tlačítko Open script / Advanced.
 
@@ -213,7 +216,7 @@ Pixel Studio už umí vrstvy, animaci, tagy, tilemapy, slices, Tiled mode a impo
 - Benchmarky startu editoru, otevření projektu, importu, kompilace shaderů, načítání scény a běhu hry.
 - Měřit CPU, GPU, RAM, VRAM, disk, vlákna, draw calls a čas subsystémů.
 - Nepoužívané nástroje nesmí běžet na pozadí (lazy initialization, uvolnění cache) – projít všechna studia.
-- Asynchronní import a načítání s průběhem, zrušením a bezpečným návratem po chybě.
+- Asynchronní import s průběhem a zrušením (načítání scény ve hře na pozadí s průběhem a návratem po chybě hotové, ADR-562).
 - Shader cache a předkompilace pro cílovou platformu (méně trhání při prvním efektu).
 - Automatické testy: regrese, ukládání / načítání, import / export, starší projekty, základní interakce v UI.
 - Crash recovery: záloha před migrací, srozumitelný crash report (autosave a obnova scén ADR-547, autosave studií ADR-543 hotové).
